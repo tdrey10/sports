@@ -2,62 +2,27 @@
  "ncaaf": {
   "timing": [
    {
-    "market": "moneyline dog",
-    "spot": "fade: 2+ time zones from home",
-    "bets": 108,
-    "open": {
-     "bets": 108,
-     "roi": 0.1339
-    },
-    "close": {
-     "bets": 108,
-     "roi": 0.1492
-    },
-    "moved_our_way": 0.509
-   },
-   {
     "market": "moneyline favorite",
     "spot": "fade: on a 3+ game losing streak",
-    "bets": 103,
+    "bets": 105,
     "open": {
-     "bets": 103,
-     "roi": 0.1547
+     "bets": 105,
+     "roi": 0.1469
     },
     "close": {
-     "bets": 103,
-     "roi": 0.0936
+     "bets": 105,
+     "roi": 0.088
     },
     "moved_our_way": 0.505
    }
   ],
   "stacking": {
    "1 spot": {
-    "bets": 345,
-    "roi": 0.1289
+    "bets": 178,
+    "roi": 0.0773
    }
   },
   "bands": [
-   {
-    "market": "moneyline dog",
-    "spot": "fade: 2+ time zones from home",
-    "odds": "+100 to +149",
-    "bets": 67,
-    "roi": 0.1649
-   },
-   {
-    "market": "moneyline dog",
-    "spot": "fade: 2+ time zones from home",
-    "odds": "+150 to +199",
-    "bets": 42,
-    "roi": 0.2152
-   },
-   {
-    "market": "moneyline dog",
-    "spot": "fade: 2+ time zones from home",
-    "odds": "+200 to +300",
-    "bets": 60,
-    "roi": 0.1703
-   },
    {
     "market": "moneyline favorite",
     "spot": "fade: on a 3+ game losing streak",
@@ -82,18 +47,6 @@
   ],
   "first_half": [
    {
-    "market": "moneyline dog",
-    "spot": "fade: 2+ time zones from home",
-    "in_sample": {
-     "bets": 50,
-     "roi": 0.1421
-    },
-    "blind": {
-     "bets": 107,
-     "roi": 0.0952
-    }
-   },
-   {
     "market": "moneyline favorite",
     "spot": "fade: on a 3+ game losing streak",
     "in_sample": {
@@ -101,8 +54,8 @@
      "roi": 0.0645
     },
     "blind": {
-     "bets": 93,
-     "roi": -0.0352
+     "bets": 94,
+     "roi": -0.0454
     }
    }
   ],
@@ -113,8 +66,8 @@
      "roi": null
     },
     "blind": {
-     "bets": 12,
-     "roi": 0.2066
+     "bets": 9,
+     "roi": 0.3755
     }
    },
    "line moved against us": {
@@ -123,8 +76,8 @@
      "roi": null
     },
     "blind": {
-     "bets": 92,
-     "roi": 0.2237
+     "bets": 43,
+     "roi": 0.162
     }
    },
    "line moved our way": {
@@ -133,30 +86,30 @@
      "roi": null
     },
     "blind": {
-     "bets": 107,
-     "roi": 0.0251
+     "bets": 53,
+     "roi": -0.0208
     }
    }
   },
   "ratings": {
    "ratings close to the price": {
     "in_sample": {
-     "bets": 87,
-     "roi": 0.082
+     "bets": 55,
+     "roi": -0.0356
     },
     "blind": {
-     "bets": 178,
-     "roi": 0.1018
+     "bets": 106,
+     "roi": 0.0768
     }
    },
    "ratings much better than the price": {
     "in_sample": {
-     "bets": 7,
-     "roi": 0.9939
+     "bets": 2,
+     "roi": 0.7887
     },
     "blind": {
-     "bets": 19,
-     "roi": 0.4603
+     "bets": 2,
+     "roi": -0.1875
     }
    },
    "ratings much worse than the price": {
@@ -165,8 +118,8 @@
      "roi": 0.8159
     },
     "blind": {
-     "bets": 9,
-     "roi": 0.3669
+     "bets": 8,
+     "roi": 0.5377
     }
    }
   }
@@ -292,131 +245,6 @@
     "blind": {
      "bets": 17,
      "roi": -0.2105
-    }
-   }
-  }
- },
- "ncaab": {
-  "timing": [
-   {
-    "market": "moneyline favorite",
-    "spot": "back: 2+ time zones from home",
-    "bets": 148,
-    "open": {
-     "bets": 148,
-     "roi": 0.1212
-    },
-    "close": {
-     "bets": 148,
-     "roi": 0.1109
-    },
-    "moved_our_way": 0.547
-   }
-  ],
-  "stacking": {
-   "1 spot": {
-    "bets": 270,
-    "roi": 0.0538
-   }
-  },
-  "bands": [
-   {
-    "market": "moneyline favorite",
-    "spot": "back: 2+ time zones from home",
-    "odds": "-115 to -101",
-    "bets": 63,
-    "roi": 0.2816
-   },
-   {
-    "market": "moneyline favorite",
-    "spot": "back: 2+ time zones from home",
-    "odds": "-130 to -116",
-    "bets": 84,
-    "roi": -0.0085
-   },
-   {
-    "market": "moneyline favorite",
-    "spot": "back: 2+ time zones from home",
-    "odds": "-150 to -131",
-    "bets": 65,
-    "roi": 0.155
-   }
-  ],
-  "first_half": [
-   {
-    "market": "moneyline favorite",
-    "spot": "back: 2+ time zones from home",
-    "in_sample": {
-     "bets": 91,
-     "roi": -0.1225
-    },
-    "blind": {
-     "bets": 158,
-     "roi": 0.0112
-    }
-   }
-  ],
-  "movement": {
-   "line didn't move": {
-    "in_sample": {
-     "bets": 0,
-     "roi": null
-    },
-    "blind": {
-     "bets": 7,
-     "roi": 0.4914
-    }
-   },
-   "line moved against us": {
-    "in_sample": {
-     "bets": 0,
-     "roi": null
-    },
-    "blind": {
-     "bets": 60,
-     "roi": 0.1666
-    }
-   },
-   "line moved our way": {
-    "in_sample": {
-     "bets": 0,
-     "roi": null
-    },
-    "blind": {
-     "bets": 81,
-     "roi": 0.0368
-    }
-   }
-  },
-  "ratings": {
-   "ratings close to the price": {
-    "in_sample": {
-     "bets": 40,
-     "roi": -0.0241
-    },
-    "blind": {
-     "bets": 87,
-     "roi": 0.0329
-    }
-   },
-   "ratings much better than the price": {
-    "in_sample": {
-     "bets": 1,
-     "roi": -1.0
-    },
-    "blind": {
-     "bets": 1,
-     "roi": 0.9259
-    }
-   },
-   "ratings much worse than the price": {
-    "in_sample": {
-     "bets": 18,
-     "roi": -0.075
-    },
-    "blind": {
-     "bets": 33,
-     "roi": -0.0276
     }
    }
   }
