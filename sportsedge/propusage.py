@@ -90,6 +90,11 @@ class Book:
         n = len(games)
         return {p: chances[p] / n / total for p in mins if total and mins[p] / n >= ROTATION_MPG}
 
+    def starter_rate(self, name: str) -> float:
+        """How often he started in his recent games (0 to 1)."""
+        rows = list(self.player[name])
+        return sum(1 for r in rows if r.get("starter")) / len(rows) if rows else 0.0
+
     def project(self, name: str, out: set[str]) -> tuple[float, float] | None:
         """(projected points, the shot share that sat), or None without enough games."""
         rows = list(self.player[name])
@@ -110,13 +115,25 @@ def _graded(root) -> list[dict]:
     return sorted(rows, key=lambda r: r["start"])
 
 
-def variants(proj: float, line: float, gone: float) -> list[tuple[str, str]]:
+CLEAN_UNDER = "usage: a starter, no teammate out, points 1.5+ under the line"
+
+
+def clean_under(gone: float, starter: float) -> bool:
+    """Owner, Nov 29 ("they need to be better"): the unders that lost were bench players (minutes swing
+    game to game) and players with a rotation teammate out (his shots go up, so the under fights that).
+    On the tuning half those went -16% and -4%; the starters with nobody out went +11%, then +15% blind."""
+    return gone == 0 and starter >= 0.5
+
+
+def variants(proj: float, line: float, gone: float, starter: float | None = None) -> list[tuple[str, str]]:
     """(side, variant) for every threshold the projection clears."""
     e = proj - line
     side = "over" if e > 0 else "under"
     out = [(side, f"usage: points {t:g}+ {side} the line") for t in THRESHOLDS if abs(e) >= t]
     if gone > 0 and e >= THRESHOLDS[0]:
         out.append(("over", "usage: a rotation teammate out, points 1.5+ over the line"))
+    if starter is not None and e <= -THRESHOLDS[0] and clean_under(gone, starter):
+        out.append(("under", CLEAN_UNDER))
     return out
 
 
@@ -148,7 +165,7 @@ def run(root="data") -> dict:
             price = {"over": float(r["close_over_price"]), "under": float(r["close_under_price"])}
         except (TypeError, ValueError):
             continue
-        for side, variant in variants(got[0], line, got[1]):
+        for side, variant in variants(got[0], line, got[1], book.starter_rate(r["player"])):
             arm = "in_sample" if r["start"] < half else "blind"
             recs.setdefault((side, variant), {"in_sample": Record(), "blind": Record()})[arm].add(
                 price[side], 1.0 if r["result"] == side else 0.0)
@@ -177,4 +194,4 @@ def current(root="data") -> Book:
     return book
 
 
-__all__ = ["Book", "current", "report", "run", "variants"]
+__all__ = ["CLEAN_UNDER", "Book", "clean_under", "current", "report", "run", "variants"]

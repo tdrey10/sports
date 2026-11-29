@@ -26,16 +26,22 @@ from .tiers import Card
 
 log = logging.getLogger(__name__)
 
-# Owner, Nov 29 ("these prop bets you keep putting are trash"): the NBA points-under spot posts at no money,
-# still tracked, until the owner turns it back on (it was 26-22, +0.3u live when paused).
-PROPS_MONEY = False
+# Owner, Nov 29: "these prop bets you keep putting are trash", then "they don't need to come off but they need
+# to be better". Money only on the clean unders (a starter, no rotation teammate out: propusage.clean_under);
+# the rest post at no money, tracked. PROPS_MONEY = False takes every prop off money.
+PROPS_MONEY = True
 PROPS_PAUSED = "No money: the props spot is paused (owner's call, Nov 29). Tracked only."
+PROPS_NOT_CLEAN = ("No money: props only bet a starter with no teammate out. A bench guy's minutes swing, and with a "
+                   "teammate out he gets more shots, so those unders lost. Tracked only.")
+PROPS_PROOF = ("The proof: NBA points lines we've graded since Oct 20, 2026. Starters with nobody out under their line "
+               "went {tn} bets {tr} on the first half and {bn} bets {br} on the second half. It's only a few weeks of "
+               "lines, so it bets half a unit.")
 
 
-def no_money(card) -> None:
+def no_money(card, why: str = PROPS_PAUSED) -> None:
     """Turn a props money card into a tracked lean."""
     card.units, card.tier, card.best_rank = 0.0, "lean", None
-    card.reasons = [PROPS_PAUSED] + [r for r in card.reasons if not r.startswith("✅ Money play")]
+    card.reasons = [why] + [r for r in card.reasons if not r.startswith("✅ Money play")]
 
 
 UNITS = {"STRONG": 1.0, "PROVEN": 0.5, "CLV": 0.5}  # CLV: beats the close blind (the "or edge" proof)
@@ -161,6 +167,19 @@ def _card(sport_name: str, ctx, pick: Pick, row: dict, label: str) -> Card:
                 evidence={"kind": word, "blind_bets": b["bets"], "blind_roi": b["flat_roi"], "blind_se": b.get("se"),
                           "tune_bets": t["bets"], "tune_roi": t["flat_roi"],
                           "text": _track_record(b, t, word)})
+
+
+def _props_proof(card, row: dict, clean: dict | None) -> None:
+    """Props: graded lines start Oct 20, 2026, so the plain words say that (not 2018), at 1/2u at most."""
+    card.units = min(card.units, 0.5)
+    rec = clean or row
+    t, b = rec["in_sample"], rec["blind"]
+    pct = lambda x: f"{(x.get('flat_roi') or 0) * 100:+.0f}%"  # noqa: E731
+    proof = PROPS_PROOF.format(tn=t["bets"], tr=pct(t), bn=b["bets"], br=pct(b))
+    card.reasons = [f"✅ Money play · {card.units:g}u: {card.reasons[0].split(': ', 1)[-1]}", proof] + card.reasons[2:]
+    card.headline = card.headline.split(" Made ")[0].split(" Lost ")[0] + f" Starter, no teammate out ({t['bets'] + b['bets']} graded lines)."
+    if card.evidence:
+        card.evidence["text"] = proof
 
 
 def _cents(roi: float) -> str:
@@ -378,8 +397,13 @@ def find(scans, now: datetime, root="data") -> list[Card]:
                     if row and p.side == side:
                         label = f"{p.player} projects {got[0]:.1f} points vs a {p.point:g} line"
                         card = _card(scan.sport.name, ctx, p, row, label)
+                        clean = next((r for r in usage if r["variant"] == propusage.CLEAN_UNDER), None)
                         if not PROPS_MONEY:
                             no_money(card)
+                        elif not propusage.clean_under(got[1], book.starter_rate(p.player)):
+                            no_money(card, PROPS_NOT_CLEAN)
+                        else:
+                            _props_proof(card, row, clean)
                         found.append((f"{p.event_id}:{p.player}", card))
         # 6. Injury timing: a player just ruled out, if betting the other team on fresh news passed blind.
         if timing:

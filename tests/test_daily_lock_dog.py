@@ -153,10 +153,12 @@ def test_the_live_dog_lean_becomes_the_dog_of_the_day_and_stays_up():
     assert made["dog"].status == "pending"  # 44% beats its price: withdraw keeps it
 
 
-def test_paused_props_drop_to_no_money_before_their_game():
-    """Owner, Nov 29: 'these prop bets you keep putting are trash.'"""
+def test_paused_props_drop_to_no_money_before_their_game(monkeypatch):
+    """Owner, Nov 29: 'these prop bets you keep putting are trash.' (the off switch)"""
+    from sportsedge import proven
     from sportsedge.runner import _pause_props
 
+    monkeypatch.setattr(proven, "PROPS_MONEY", False)
     c = card(make_pick(market="player_points", side="under", point=12.5, american=-115, player="Somebody"), units=0.5)
     c.reasons = ["✅ Money play · 0.5u: Somebody projects 9.9 points vs a 12.5 line.", "proof"]
     led = Ledger()
