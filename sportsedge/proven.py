@@ -26,6 +26,18 @@ from .tiers import Card
 
 log = logging.getLogger(__name__)
 
+# Owner, Nov 29 ("these prop bets you keep putting are trash"): the NBA points-under spot posts at no money,
+# still tracked, until the owner turns it back on (it was 26-22, +0.3u live when paused).
+PROPS_MONEY = False
+PROPS_PAUSED = "No money: the props spot is paused (owner's call, Nov 29). Tracked only."
+
+
+def no_money(card) -> None:
+    """Turn a props money card into a tracked lean."""
+    card.units, card.tier, card.best_rank = 0.0, "lean", None
+    card.reasons = [PROPS_PAUSED] + [r for r in card.reasons if not r.startswith("✅ Money play")]
+
+
 UNITS = {"STRONG": 1.0, "PROVEN": 0.5, "CLV": 0.5}  # CLV: beats the close blind (the "or edge" proof)
 MAX_FAV = -150  # owner's rule (the studies tested to -170)
 DOG = (100, 300)
@@ -365,7 +377,10 @@ def find(scans, now: datetime, root="data") -> list[Card]:
                     row = next((r for r in usage if (r["market"], r["variant"]) == (side, variant)), None)
                     if row and p.side == side:
                         label = f"{p.player} projects {got[0]:.1f} points vs a {p.point:g} line"
-                        found.append((f"{p.event_id}:{p.player}", _card(scan.sport.name, ctx, p, row, label)))
+                        card = _card(scan.sport.name, ctx, p, row, label)
+                        if not PROPS_MONEY:
+                            no_money(card)
+                        found.append((f"{p.event_id}:{p.player}", card))
         # 6. Injury timing: a player just ruled out, if betting the other team on fresh news passed blind.
         if timing:
             from . import injurytiming
