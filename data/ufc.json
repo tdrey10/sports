@@ -1,5 +1,5 @@
 {
- "ran_at": "2026-11-29T18:24:56.309685+00:00",
+ "ran_at": "2026-11-29T18:54:54.287294+00:00",
  "fights": 4395,
  "called": 3699,
  "accuracy": 0.5806974858069749,
@@ -27,6 +27,22 @@
  },
  "lines_saved": 104,
  "upcoming": [
+  {
+   "fight_id": "401933597",
+   "card": "UFC Fight Night: Adesanya vs Magomedov",
+   "date": "2026-12-05T15:00Z",
+   "weight": "Heavyweight",
+   "a": "Serghei Spivac",
+   "a_record": "18-7-0",
+   "b": "Mario Pinto",
+   "b_record": "13-0-0",
+   "model_a": 0.422,
+   "a_fights": 16,
+   "b_fights": 5,
+   "a_ml": 230.0,
+   "b_ml": -285.0,
+   "market_a": 0.29
+  },
   {
    "fight_id": "401933601",
    "card": "UFC Fight Night: Adesanya vs Magomedov",
@@ -118,22 +134,6 @@
    "market_a": 0.609
   },
   {
-   "fight_id": "401936244",
-   "card": "UFC Fight Night: Adesanya vs Magomedov",
-   "date": "2026-12-05T15:00Z",
-   "weight": "Featherweight",
-   "a": "Luke Riley",
-   "a_record": "14-0-0",
-   "b": "Gabriel Santos",
-   "b_record": "12-2-0",
-   "model_a": 0.576,
-   "a_fights": 3,
-   "b_fights": 4,
-   "a_ml": -135.0,
-   "b_ml": 114.0,
-   "market_a": 0.551
-  },
-  {
    "fight_id": "401936473",
    "card": "UFC Fight Night: Adesanya vs Magomedov",
    "date": "2026-12-05T15:00Z",
@@ -180,22 +180,6 @@
    "a_ml": -162.0,
    "b_ml": 136.0,
    "market_a": 0.593
-  },
-  {
-   "fight_id": "401933597",
-   "card": "UFC Fight Night: Adesanya vs Magomedov",
-   "date": "2026-12-05T18:00Z",
-   "weight": "Heavyweight",
-   "a": "Serghei Spivac",
-   "a_record": "18-7-0",
-   "b": "Mario Pinto",
-   "b_record": "13-0-0",
-   "model_a": 0.422,
-   "a_fights": 16,
-   "b_fights": 5,
-   "a_ml": 230.0,
-   "b_ml": -285.0,
-   "market_a": 0.29
   },
   {
    "fight_id": "401933598",
@@ -246,6 +230,22 @@
    "market_a": 0.622
   },
   {
+   "fight_id": "401936244",
+   "card": "UFC Fight Night: Adesanya vs Magomedov",
+   "date": "2026-12-05T18:00Z",
+   "weight": "Featherweight",
+   "a": "Luke Riley",
+   "a_record": "14-0-0",
+   "b": "Gabriel Santos",
+   "b_record": "12-2-0",
+   "model_a": 0.576,
+   "a_fights": 3,
+   "b_fights": 4,
+   "a_ml": -135.0,
+   "b_ml": 114.0,
+   "market_a": 0.551
+  },
+  {
    "fight_id": "401936140",
    "card": "UFC 335: Oliveira vs. Lopes",
    "date": "2026-12-12T22:00Z",
@@ -274,7 +274,7 @@
   {
    "fight_id": "401930356",
    "card": "UFC 335: Oliveira vs. Lopes",
-   "date": "2026-12-13T00:00Z",
+   "date": "2026-12-12T23:00Z",
    "weight": "Light Heavyweight",
    "a": "Quentin Pasley",
    "a_record": "4-0-0",
