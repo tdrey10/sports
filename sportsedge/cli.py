@@ -1371,7 +1371,7 @@ def build_parser() -> argparse.ArgumentParser:
     ss.add_argument("--data-dir", default="data")
     ss.set_defaults(func=cmd_shop_study)
 
-    pd = sub.add_parser("pdo-study", help="hockey PDO luck (shooting + save %), blind, no units")
+    pd = sub.add_parser("pdo-study", help="hockey PDO luck (shooting + save %%), blind, no units")
     pd.add_argument("--data-dir", default="data")
     pd.set_defaults(func=cmd_pdo_study)
 

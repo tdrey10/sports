@@ -639,5 +639,23 @@
   "luck_control": "100 random tenths of all NHL ML and total bets through the same bar: 0 passed, 0 strong; luck alone gives ~0.09 passes across 14 tries at the ~1-in-150 base rate",
   "verdict": "1 of 14 passed the bar, no units. Dog (+100..+220) on a side whose finishing ran cold (bottom 20% net goals vs shots, last 10): tuning 252 bets +7.3% (se 7.7), blind 296 bets +8.7% (se 6.8), PROVEN not STRONG, profitable every season (2024-25 +7.3% on 252, 2025-26 +6.0% on 226, 2026-27 so far +17.4% on 70). The mirror points the same way (lucky-finishing favorites -11.6% blind on 213; unlucky-finishing favorites +9.0%/+4.5%). But blind z is 1.27, under the engine's luck guard (proven.MIN_Z 1.65), and with only three seasons of box scores the error is wide. Everything else dead: power-play luck flips (unlucky-PP favorites +11.9% tuning, -13.5% blind), unders in hot-finishing matchups -8.6%/-6.1% (615 blind), overs in cold ones -6.1%/+7.9%.",
   "action": "Not wired (no units). Re-tested blind, unchanged, every morning (`hambino pdo-study` -> data/pdo_study.json 'watch'); the file is never read by the live board. If the watch spot's blind z clears 1.65 while still passing the bar, it becomes a candidate money spot for a human look. Not to be tweaked."
+ },
+ {
+  "date": "2026-11-29",
+  "idea": "Head-to-head ownership across seasons: a side's record in its last 3 or 5 meetings with the same opponent (any season, home or away, earlier games only). 'Owns the matchup' = won 3 of last 3, 4+ of last 5 or 5 of 5; 'owned' = the mirror. Bet that side as a +100..+220 dog ML, a -170..-120 lock-price favorite ML, or a spread side (football and hoops), at the real closing price. The Oct 16 rematch study only used the single last meeting.",
+  "sports": [
+   "nfl",
+   "ncaaf",
+   "nba",
+   "ncaab",
+   "mlb",
+   "nhl"
+  ],
+  "data": "data/lines/espn/<sport> (2016+ results feed the head-to-head history; closing lines from 2018) via sportsedge/h2hstudy.py",
+  "tuning": "seasons through 2021 (linestudies.TUNE_LAST)",
+  "blind": "2022 season on, 96 variants",
+  "luck_control": "600 random tenths of all ML and spread bets (100 per sport) through the same bar: 0 passed, 0 strong; luck alone gives ~0.64 passes across 96 tries at the ~1-in-150 base rate",
+  "verdict": "dead: 0 of 96 passed. Matchup ownership is priced in or worse. Backing the side that owns the matchup loses more than the vig in hoops (NCAAB spread 4+ of last 5: -4.2% tuning on 4,213 / -5.8% blind on 4,969; NBA -5.2% / -5.5% on 2,711) and fading it loses the vig too (NCAAB owned side -4.6% / -2.9%), so there's no bet either way. Dogs that own the matchup: NHL -13.8% / -14.7% (3 of 3), MLB -7.0% / -4.2% (4 of 5). The few positive tuning cells flip blind (NFL spread side owning 4 of 5 +17.7% on 182 then -6.9% on 307; MLB owned lock favorites +5.7% then -3.9%).",
+  "action": "Not wired. Dropped, not to be tweaked. Takeaway for the Stats & why cards: head-to-head history is a fine fact to show but carries no betting edge."
  }
 ]
