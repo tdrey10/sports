@@ -413,12 +413,14 @@ class Workspace:
             from . import sharp
 
             if sharp.due(now) or sharp.is_core(now) or getattr(self.args, "sharp_now", False):
-                trust = {k: v["factor"] for k, v in self.ledger.clv_trust(now).items()}
+                clv = self.ledger.clv_trust(now)
+                trust = {k: v["factor"] for k, v in clv.items()}
                 from .insights import add_facts
 
                 value = sharp.run(resolve([",".join(sharp.SPORTS)]), self.provider, now, clv_trust=trust,
                                   force=getattr(self.args, "sharp_now", False))
                 for card in value:
+                    sharp.apply_own_record(card, clv)  # money only on our own beat-the-close record
                     add_facts(card, res.scans)  # records, streaks, form, starters, injuries
                 added = self.ledger.publish(value, now)
                 print(f"sharp value: posted {len(added)}")

@@ -46,13 +46,40 @@ MAX_EV = 0.15  # bigger than this is almost always a stale or wrong price
 # at a 2%+ edge over the other books' consensus, but the 4%+ slice lost in every tuning variant
 # (-20% to -36%): a price that far off is stale or wrong. So football takes 2% to 4% only.
 MAX_EV_BY_SPORT = {"nfl": 0.04, "ncaaf": 0.04}
-# Only football's price shopping has passed the blind test (shopstudy: 2%+ over the other books,
-# 75-86 blind bets, +20% to +40%); the other sports' value bets post at 0u until theirs does.
-SHOP_PROVEN = {k: "Football price shopping (2%+ over the other books): PROVEN blind" for k in ("nfl", "ncaaf")}
-SHOP_EVIDENCE = {"kind": "PROVEN", "blind_bets": 75, "blind_roi": 0.198, "blind_se": 0.177, "tune_bets": 261,
-                 "tune_roi": 0.021, "text": "Price-shopping study, NFL + college football 2020 on: the best price 2%+ over "
-                 "the other books' consensus, 1h before kickoff. Blind 75 bets +19.8% (SE 17.7%); tuning 261 bets +2.1%.",
-                 "risk": "Built on a public multi-book archive, not yet re-proven on our own saved prices."}
+# Owner, Nov 29 ("make sure everything is backed by actual data"): the old proof was a price-shopping study on a
+# borrowed archive (Devon's repo) that never beat luck (75 blind bets, +19.8%, swing 17.7%: z 1.1). Now a sport's
+# value bets carry money only on OUR OWN record: our posted picks beat the closing line often enough that it isn't
+# luck (OWN_MIN_PICKS+ picks, beat-the-close share z >= OWN_MIN_Z vs a coin flip, average CLV above zero).
+SHOP_PROVEN = {k: "Price shopping: our own picks beat the closing line" for k in ("nfl", "ncaaf")}
+OWN_MIN_PICKS = 10
+OWN_MIN_Z = 1.65
+
+
+def own_record(stat: dict | None) -> dict | None:
+    """Evidence from our own closing-line record for one sport's sharp picks, or None if it isn't proven yet."""
+    if not stat or stat.get("picks", 0) < OWN_MIN_PICKS or (stat.get("avg_clv") or 0) <= 0:
+        return None
+    n, beat = stat["picks"], stat["beat"]
+    z = (beat - 0.5) / (0.25 / n) ** 0.5
+    if z < OWN_MIN_Z:
+        return None
+    won = round(beat * n)
+    return {"kind": "CLV", "blind_bets": n, "blind_roi": stat["avg_clv"], "blind_se": None,
+            "text": f"Our own record: {won} of our last {n} price-shopping picks in this sport beat the closing line, "
+                    f"by {stat['avg_clv']:+.1%} on average. Beating the close that often isn't luck."}
+
+
+def apply_own_record(card: Card, clv: dict) -> None:
+    """Money only where our own closing-line record proves the method; otherwise a tracked lean."""
+    ev = own_record(clv.get(f"{card.sport}:sharp")) if card.sport in SHOP_PROVEN else None
+    if ev is None:
+        card.units, card.proven, card.evidence = 0.0, "", None
+        card.reasons = card.reasons + ["No money yet: our own price-shopping picks in this sport haven't beaten the "
+                                       "closing line often enough to prove it."]
+    else:
+        card.evidence, card.units = ev, min(card.units, 0.5)  # a beat-the-close proof bets half a unit, like CLV spots
+
+
 MAX_FAVORITE = -170
 MAX_DOG = 300  # owner's rule: no pregame dog above +300 (tiers.DAILY_MAX_DOG); Nov 7 posted Rutgers +920
 MAX_UNITS = 1.0  # new method: small until its CLV record is in
@@ -247,7 +274,7 @@ def cards(cfg: SportConfig, events: list[dict], espn_games: list, now: datetime,
         ]
         out.append(Card(tier="sharp", units=units, headline=headline, reasons=reasons, sport=cfg.key,
                         sport_name=cfg.name, pick=pick, home=game.home, away=game.away,
-                        proven=SHOP_PROVEN.get(cfg.key, ""), evidence=SHOP_EVIDENCE if cfg.key in SHOP_PROVEN else None))
+                        proven=SHOP_PROVEN.get(cfg.key, ""), evidence=None))
     return out
 
 

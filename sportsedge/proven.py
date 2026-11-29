@@ -35,7 +35,7 @@ PROPS_NOT_CLEAN = ("No money: props only bet a starter with no teammate out. A b
                    "teammate out he gets more shots, so those unders lost. Tracked only.")
 PROPS_PROOF = ("The proof: NBA points lines we've graded since Oct 20, 2026. Starters with nobody out under their line "
                "went {tn} bets {tr} on the first half and {bn} bets {br} on the second half. It's only a few weeks of "
-               "lines, so it bets half a unit.")
+               "lines, so it bets half a unit. ESPN doesn't show prop prices, so the test assumes -115: take it at -115 or better.")
 
 
 def no_money(card, why: str = PROPS_PAUSED) -> None:
