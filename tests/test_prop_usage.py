@@ -66,7 +66,10 @@ def test_once_it_passes_a_props_card_posts_with_units(monkeypatch, tmp_path):
     ctx = NS(home="Celtics", away="X", neutral=False, injuries_unknown=[], injuries={"Celtics": ["Tatum"]}, wind_mph=None,
              event=NS(commence_time=now + timedelta(hours=8)))
     scan = NS(sport=NS(key="nba", name="NBA"), picks=[p], contexts={"e1": ctx})
+    [c] = proven.find([scan], now, tmp_path)  # Owner, Nov 29: props paused, so tracked at no money
+    assert c.units == 0 and c.pick.player == "Brown" and c.reasons[0].startswith("No money: the props spot is paused")
+    monkeypatch.setattr(proven, "PROPS_MONEY", True)
     [c] = proven.find([scan], now, tmp_path)
-    assert c.units == 0.5 and c.pick.player == "Brown" and "projects 40.0 points" in c.headline
+    assert c.units == 0.5 and "projects 40.0 points" in c.headline
     ctx.injuries = {}  # Tatum plays: no teammate out, 20 vs 25.5 is no over
     assert proven.find([scan], now, tmp_path) == []

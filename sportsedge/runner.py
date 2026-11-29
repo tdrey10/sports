@@ -132,6 +132,7 @@ def run_cycle(
     _hold_questionable(proven_cards + d5_cards, out.scans, d5_root)
     if not held:
         _pull_neutral_altitude(ledger, out.scans, now)
+        _pause_props(ledger, now)
     taken = set(ledger.taken_today(now)) | {c.tier for c in d5_cards if c.tier in ("lock", "dog") and c.units > 0}
     # The Lock and Dog come from proven bets only: the best proven favorite and the best proven dog.
     for tier, is_it in (("lock", lambda c: c.pick.market == "h2h" and c.pick.american < 0),
@@ -196,6 +197,22 @@ def run_cycle(
                           if t.status in ("pending", "live") or datetime.fromisoformat(t.created_at) >= keep_after]
     out.graded = refresh_scores(provider, ledger, now)
     return out
+
+
+def _pause_props(ledger: Ledger, now: datetime) -> list:
+    """Owner, Nov 29: props posted with money before the pause, on games not started, drop to no money."""
+    from .proven import PROPS_MONEY, PROPS_PAUSED
+
+    done = []
+    if PROPS_MONEY:
+        return done
+    for e in ledger.entries.values():
+        if e.player and e.units > 0 and e.status == "pending" and e.start > now \
+                and any("projects" in r for r in (e.reasons or [])):
+            e.units, e.tier, e.best_rank = 0.0, "lean", None
+            e.reasons = [PROPS_PAUSED] + [r for r in (e.reasons or []) if not r.startswith("✅ Money play")]
+            done.append(e)
+    return done
 
 
 def _pull_neutral_altitude(ledger: Ledger, scans, now: datetime) -> list:
