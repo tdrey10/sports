@@ -66,10 +66,40 @@ def test_once_it_passes_a_props_card_posts_with_units(monkeypatch, tmp_path):
     ctx = NS(home="Celtics", away="X", neutral=False, injuries_unknown=[], injuries={"Celtics": ["Tatum"]}, wind_mph=None,
              event=NS(commence_time=now + timedelta(hours=8)))
     scan = NS(sport=NS(key="nba", name="NBA"), picks=[p], contexts={"e1": ctx})
-    [c] = proven.find([scan], now, tmp_path)  # Owner, Nov 29: props paused, so tracked at no money
-    assert c.units == 0 and c.pick.player == "Brown" and c.reasons[0].startswith("No money: the props spot is paused")
-    monkeypatch.setattr(proven, "PROPS_MONEY", True)
-    [c] = proven.find([scan], now, tmp_path)
-    assert c.units == 0.5 and "projects 40.0 points" in c.headline
+    [c] = proven.find([scan], now, tmp_path)  # Owner, Nov 29: money only on a starter with no teammate out
+    assert c.units == 0 and c.pick.player == "Brown" and c.reasons[0].startswith("No money: props only bet a starter")
+    assert "projects 40.0 points" in c.headline
     ctx.injuries = {}  # Tatum plays: no teammate out, 20 vs 25.5 is no over
     assert proven.find([scan], now, tmp_path) == []
+
+
+def test_a_clean_under_bets_half_a_unit_and_says_where_the_proof_comes_from(monkeypatch, tmp_path):
+    """Owner, Nov 29: 'they need to be better' - a starter with nobody out, half a unit, honest proof."""
+    rec = lambda roi: {"bets": 120, "flat_roi": roi, "se": 0.06}  # noqa: E731
+    rows = [{"market": "under", "variant": "usage: points 1.5+ under the line", "verdict": "PROVEN",
+             "study": "NBA usage (points props)", "sport": "nba", "blind": rec(0.15), "in_sample": rec(0.04)},
+            {"market": "under", "variant": propusage.CLEAN_UNDER, "verdict": "STRONG",
+             "study": "NBA usage (points props)", "sport": "nba", "blind": rec(0.15), "in_sample": rec(0.11)}]
+    (tmp_path / "prop_usage.json").write_text(json.dumps({"rows": rows}))
+    book = propusage.Book()
+    for _, _, teams in sorted(propusage._games_from(store(10))):
+        book.add(teams)
+    for g in book.player["Brown"]:
+        g["starter"] = True
+    monkeypatch.setattr(propusage, "current", lambda root="data": book)
+    now = datetime(2026, 11, 1, 15, tzinfo=timezone.utc)
+    ctx = NS(home="Celtics", away="X", neutral=False, injuries_unknown=[], injuries={}, wind_mph=None,
+             event=NS(commence_time=now + timedelta(hours=8)))
+
+    def one(name, point):
+        p = make_pick(market="player_points", side="under", point=point, american=-115, sport="nba", event_id="e1",
+                      player=name)
+        return proven.find([NS(sport=NS(key="nba", name="NBA"), picks=[p], contexts={"e1": ctx})], now, tmp_path)
+
+    [c] = one("Brown", 23.5)  # projects 20, a starter, nobody out
+    assert c.units == 0.5 and "since Oct 20, 2026" in c.reasons[1] and "2018" not in " ".join(c.reasons) + c.headline
+    for g in book.player["Holiday"]:
+        g["starter"] = False
+    [c] = one("Holiday", 13.5)  # projects 10, but comes off the bench
+    assert c.units == 0 and c.reasons[0].startswith("No money: props only bet a starter")
+    assert propusage.clean_under(0.0, 0.6) and not propusage.clean_under(0.1, 1.0) and not propusage.clean_under(0.0, 0.2)
