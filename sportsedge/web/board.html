@@ -470,7 +470,12 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 4px; border-t
   const implied = (a) => 1 / dec(a);
   const toAmerican = (d) => (d >= 2 ? Math.round((d - 1) * 100) : Math.round(-100 / (d - 1)));
   const pct = (x, d = 0) => (x == null ? "–" : (x * 100).toFixed(d) + "%");
-  const signed = (x, d = 1) => (x == null ? "–" : (x >= 0 ? "+" : "") + x.toFixed(d));
+  // A number that rounds to zero shows as 0.0, not "-0.0" (Nov 29 health check: "-0.0u" on a $19 loss).
+  const signed = (x, d = 1) => {
+    if (x == null) return "–";
+    const s = x.toFixed(d);
+    return Number(s) === 0 ? (0).toFixed(d) : (x > 0 ? "+" : "") + s;
+  };
   const tz = DATA.tz || undefined;
   const fmt = (iso, o) => new Date(iso).toLocaleString(undefined, Object.assign({ timeZone: tz }, o));
   const dayOf = (iso) => new Date(iso).toLocaleDateString("en-CA", { timeZone: tz });
