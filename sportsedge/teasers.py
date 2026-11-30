@@ -189,7 +189,11 @@ def _leg_result(leg: dict, game) -> str:
 def grade(stored: list[Teaser], results_for, now: datetime) -> int:
     from .ledger import find_game
 
-    open_ = [t for t in stored if t.status in ("pending", "live")]
+    # Bug fix, Nov 30: a teaser that lost on its first leg was settled and its other legs were never
+    # graded again (stuck "pending" or "live" on the site for good). Settled teasers keep grading their
+    # unfinished legs; their own status and profit don't change.
+    open_ = [t for t in stored if t.status in ("pending", "live")
+             or any(leg["status"] in ("pending", "live") for leg in t.legs)]
     if not open_:
         return 0
     starts = [datetime.fromisoformat(leg["commence_time"]) for t in open_ for leg in t.legs]
@@ -218,6 +222,8 @@ def grade(stored: list[Teaser], results_for, now: datetime) -> int:
                 leg["final"] = f"{leg['away']} {game.away_score:.0f} @ {leg['home']} {game.home_score:.0f}"
             else:
                 leg["status"] = "live"
+        if t.status not in ("pending", "live"):
+            continue  # already settled: only its legs were brought up to date
         statuses = [leg["status"] for leg in t.legs]
         stake = t.units if t.units > 0 else 1.0
         if "lost" in statuses:
