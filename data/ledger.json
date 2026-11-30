@@ -93077,8 +93077,8 @@
    "status": "live",
    "live": {
     "home": 2.0,
-    "away": 0.0,
-    "detail": "10:06 - 2nd"
+    "away": 2.0,
+    "detail": "End of 2nd"
    },
    "final": null,
    "result_value": null,
@@ -93370,7 +93370,7 @@
    "best_rank": null,
    "score": null,
    "spots": [],
-   "current_odds": -141.0,
+   "current_odds": -135.0,
    "current_point": null,
    "current_book": "draftkings",
    "history": [
@@ -93413,10 +93413,15 @@
      "2026-11-30T18:56:09.696216+00:00",
      -141.0,
      null
+    ],
+    [
+     "2026-11-30T19:56:29.648594+00:00",
+     -135.0,
+     null
     ]
    ],
-   "close_odds": -141.0,
-   "close_fair": 0.5655154440067751,
+   "close_odds": -135.0,
+   "close_fair": 0.5546704790957865,
    "close_point": null,
    "status": "pending",
    "live": null,
@@ -94091,7 +94096,7 @@
    "best_rank": null,
    "score": null,
    "spots": [],
-   "current_odds": -141.0,
+   "current_odds": -122.0,
    "current_point": null,
    "current_book": "draftkings",
    "history": [
@@ -94114,10 +94119,15 @@
      "2026-11-30T17:26:11.700072+00:00",
      -141.0,
      null
+    ],
+    [
+     "2026-11-30T19:56:29.648594+00:00",
+     -122.0,
+     null
     ]
    ],
-   "close_odds": -141.0,
-   "close_fair": 0.5655154440067751,
+   "close_odds": -122.0,
+   "close_fair": 0.5290486873472195,
    "close_point": null,
    "status": "pending",
    "live": null,
@@ -97845,31 +97855,6 @@
   }
  ],
  "forecasts": [
-  {
-   "id": "tennis_atp:daniil medvedev|flavio cobolli|2026-11-16",
-   "sport": "tennis_atp",
-   "sport_name": "Tennis \u00b7 ATP",
-   "event_id": "atp:187512",
-   "commence_time": "2026-11-16T19:30:00+00:00",
-   "home": "Flavio Cobolli",
-   "away": "Daniil Medvedev",
-   "home_score": 1.0,
-   "away_score": 2.0,
-   "p_home": 0.3251,
-   "p_away": 0.6749,
-   "p_draw": 0.0,
-   "winner": "away",
-   "model_home": 0.3251,
-   "market_home": 0.2282,
-   "facts": [],
-   "updated_at": "2026-11-16T19:24:38.481691+00:00",
-   "status": "final",
-   "final_home": 0,
-   "final_away": 2,
-   "live": null,
-   "correct": true,
-   "graded_at": "2026-11-16T22:35:33.861425+00:00"
-  },
   {
    "id": "ncaab:401916298",
    "sport": "ncaab",
@@ -127517,31 +127502,14 @@
    "winner": "away",
    "model_home": 0.2534,
    "market_home": 0.213,
-   "facts": [
-    "Vegas: Atalanta -0.5 \u00b7 O/U 3.5 (our ratings agree).",
-    "Market win chance: Atalanta 56% \u00b7 Lecce 21% \u00b7 draw 23%.",
-    "Our ratings alone: Atalanta 1.6 @ Lecce 1.1, Lecce 25% to win. The prediction gives them 11% of the say on the total and 4% on the winner, the weight they earned in testing.",
-    "No history test for this league yet: it uses the average weights of the tested sports.",
-    "Atalanta (4-5-3) @ Lecce (3-8-1).",
-    "Atalanta drew 4-4 with Internazionale last time out (Sun 11/22).",
-    "Season goals per game: Atalanta 1.8 scored / 2.0 allowed; Lecce 1.0 scored / 2.1 allowed.",
-    "Last 5: Atalanta 1-1-3 (avg margin -0.4); Lecce 0-4-1 (avg margin -2.0).",
-    "Splits: Lecce 1-4 at home; Atalanta 1-3-1 on the road.",
-    "Power rank: Atalanta #9 vs Lecce #20 (of 23).",
-    "Upset risk: 25% chance Lecce wins outright.",
-    "Track record: teams we gave a 75% chance to win outright won 86% of the time (21 recent games tested)."
-   ],
+   "facts": [],
    "updated_at": "2026-11-30T17:26:11.700072+00:00",
-   "status": "live",
-   "final_home": null,
-   "final_away": null,
-   "live": {
-    "home": 1.0,
-    "away": 2.0,
-    "detail": "90'+5'"
-   },
-   "correct": null,
-   "graded_at": null
+   "status": "final",
+   "final_home": 1.0,
+   "final_away": 2.0,
+   "live": null,
+   "correct": true,
+   "graded_at": "2026-11-30T19:56:01.792108+00:00"
   },
   {
    "id": "nhl:401892825",
@@ -127579,8 +127547,8 @@
    "final_away": null,
    "live": {
     "home": 2.0,
-    "away": 0.0,
-    "detail": "10:06 - 2nd"
+    "away": 2.0,
+    "detail": "End of 2nd"
    },
    "correct": null,
    "graded_at": null
@@ -127616,10 +127584,14 @@
     "Track record: teams we gave a 75% chance to win outright won 86% of the time (22 recent games tested)."
    ],
    "updated_at": "2026-11-30T19:26:19.317712+00:00",
-   "status": "pending",
+   "status": "live",
    "final_home": null,
    "final_away": null,
-   "live": null,
+   "live": {
+    "home": 0.0,
+    "away": 1.0,
+    "detail": "10'"
+   },
    "correct": null,
    "graded_at": null
   },
@@ -127633,12 +127605,12 @@
    "away": "Getafe",
    "home_score": 1.5,
    "away_score": 1.0,
-   "p_home": 0.4593,
-   "p_away": 0.2337,
-   "p_draw": 0.307,
+   "p_home": 0.4612,
+   "p_away": 0.2298,
+   "p_draw": 0.309,
    "winner": "home",
    "model_home": 0.4448,
-   "market_home": 0.4599,
+   "market_home": 0.4619,
    "facts": [
     "Vegas: Espanyol -0.5 \u00b7 O/U 2.5 (our ratings agree).",
     "Market win chance: Getafe 23% \u00b7 Espanyol 46% \u00b7 draw 31%.",
@@ -127653,7 +127625,7 @@
     "Upset risk: 22% chance Getafe wins outright.",
     "Track record: teams we gave a 46% chance to win outright won 32% of the time (19 recent games tested)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -127678,9 +127650,9 @@
    "model_home": 0.9009,
    "market_home": null,
    "facts": [
-    "Vegas: UConn Huskies -44.5 \u00b7 O/U 139.5 (our ratings have Rider Broncs 18.7 better than the spread; our ratings have 2.8 more points than the total)."
+    "Vegas: UConn Huskies -44.5 \u00b7 O/U 138.5 (our ratings have Rider Broncs 18.7 better than the spread; our ratings have 3.8 more points than the total)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -127718,7 +127690,7 @@
     "Power rank: Washington Wizards #26 vs Charlotte Hornets #27 (of 30).",
     "Upset risk: 46% chance Washington Wizards wins outright."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -127734,17 +127706,17 @@
    "commence_time": "2026-12-01T00:00:00+00:00",
    "home": "Detroit Pistons",
    "away": "Denver Nuggets",
-   "home_score": 110.5,
-   "away_score": 108.0,
-   "p_home": 0.5676,
-   "p_away": 0.4324,
+   "home_score": 111.0,
+   "away_score": 108.5,
+   "p_home": 0.5573,
+   "p_away": 0.4427,
    "p_draw": 0.0,
    "winner": "home",
    "model_home": 0.6075,
-   "market_home": 0.5655,
+   "market_home": 0.5547,
    "facts": [
-    "Vegas: Detroit Pistons -2.5 \u00b7 O/U 218.5 (our ratings have Detroit Pistons 1.3 better than the spread; our ratings have 8.2 more points than the total).",
-    "Market win chance: Denver Nuggets 43% \u00b7 Detroit Pistons 57%.",
+    "Vegas: Detroit Pistons -2.5 \u00b7 O/U 219.5 (our ratings have Detroit Pistons 1.3 better than the spread; our ratings have 7.2 more points than the total).",
+    "Market win chance: Denver Nuggets 45% \u00b7 Detroit Pistons 55%.",
     "Our ratings alone: Denver Nuggets 111.4 @ Detroit Pistons 115.2, Detroit Pistons 61% to win. The prediction gives them 0% of the say on the total and 5% on the winner, the weight they earned in testing.",
     "Backed by 5,581 blind-tested games (2022-2026): this method picked 68.0% of winners (Vegas alone 68.1%, our ratings alone 65.5%) and missed the total by 14.19 points on average (ratings alone 15.02).",
     "Denver Nuggets (11-7) @ Detroit Pistons (12-7).",
@@ -127756,7 +127728,7 @@
     "Upset risk: 39% chance Denver Nuggets wins outright.",
     "Track record: teams we gave a 65% chance to win outright won 60% of the time (57 recent games tested)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -127792,9 +127764,9 @@
     "Splits: Fairleigh Dickinson Knights 3-0 at home; Binghamton Bearcats 3-3 on the road.",
     "Power rank: Binghamton Bearcats #155 vs Fairleigh Dickinson Knights #187 (of 370).",
     "Upset risk: 27% chance Binghamton Bearcats wins outright.",
-    "Track record: teams we gave a 75% chance to win outright won 58% of the time (83 recent games tested)."
+    "Track record: teams we gave a 75% chance to win outright won 57% of the time (82 recent games tested)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -127830,9 +127802,9 @@
     "Splits: Kennesaw State Owls 5-1 at home; Florida A&M Rattlers 0-4 on the road.",
     "Power rank: Florida A&M Rattlers #362 vs Kennesaw State Owls #151 (of 370).",
     "Upset risk: 9% chance Florida A&M Rattlers wins outright.",
-    "Track record: teams we gave a 86% chance to win outright won 67% of the time (156 recent games tested)."
+    "Track record: teams we gave a 86% chance to win outright won 68% of the time (157 recent games tested)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -127870,7 +127842,7 @@
     "Head to head this season: New York Rangers 0-1 (last: Carolina Hurricanes 5 - New York Rangers 2, 11/22).",
     "Power rank: Carolina Hurricanes #1 vs New York Rangers #19 (of 32)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -127908,7 +127880,7 @@
     "Head to head this season: Pittsburgh Penguins 0-1 (last: Pittsburgh Penguins 2 - Columbus Blue Jackets 3, 10/9).",
     "Power rank: Columbus Blue Jackets #28 vs Pittsburgh Penguins #24 (of 32)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -127946,7 +127918,7 @@
     "Upset risk: 29% chance Brooklyn Nets wins outright.",
     "Track record: teams we gave a 74% chance to win outright won 71% of the time (21 recent games tested)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -127984,7 +127956,7 @@
     "Power rank: Los Angeles Lakers #8 vs Houston Rockets #2 (of 30).",
     "Upset risk: 31% chance Los Angeles Lakers wins outright."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128020,9 +127992,9 @@
     "Splits: Wichita State Shockers 5-0 at home; Southeast Missouri State Redhawks 0-4 on the road.",
     "Power rank: Southeast Missouri State Redhawks #192 vs Wichita State Shockers #29 (of 370).",
     "Upset risk: 16% chance Southeast Missouri State Redhawks wins outright.",
-    "Track record: teams we gave a 86% chance to win outright won 67% of the time (156 recent games tested)."
+    "Track record: teams we gave a 86% chance to win outright won 68% of the time (157 recent games tested)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128060,7 +128032,7 @@
     "Power rank: Philadelphia Flyers #26 vs Toronto Maple Leafs #27 (of 32).",
     "Upset risk: 43% chance Philadelphia Flyers wins outright."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128098,7 +128070,7 @@
     "Splits: Winnipeg Jets 7-7 at home; Chicago Blackhawks 3-9 on the road.",
     "Head to head this season: Winnipeg Jets 1-1 (last: Winnipeg Jets 5 - Chicago Blackhawks 4, 11/14)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128114,17 +128086,17 @@
    "commence_time": "2026-12-01T01:00:00+00:00",
    "home": "Dallas Mavericks",
    "away": "Boston Celtics",
-   "home_score": 108.0,
-   "away_score": 110.5,
-   "p_home": 0.437,
-   "p_away": 0.563,
+   "home_score": 108.5,
+   "away_score": 110.0,
+   "p_home": 0.4717,
+   "p_away": 0.5283,
    "p_draw": 0.0,
    "winner": "away",
    "model_home": 0.4855,
-   "market_home": 0.4345,
+   "market_home": 0.471,
    "facts": [
-    "Vegas: Boston Celtics -2.5 \u00b7 O/U 218.5 (our ratings have Dallas Mavericks 2.0 better than the spread; our ratings have 1.4 fewer points than the total).",
-    "Market win chance: Boston Celtics 57% \u00b7 Dallas Mavericks 43%.",
+    "Vegas: Boston Celtics -1.5 \u00b7 O/U 218.5 (our ratings have 1.4 fewer points than the total).",
+    "Market win chance: Boston Celtics 53% \u00b7 Dallas Mavericks 47%.",
     "Our ratings alone: Boston Celtics 108.8 @ Dallas Mavericks 108.3, Dallas Mavericks 49% to win. The prediction gives them 0% of the say on the total and 5% on the winner, the weight they earned in testing.",
     "Backed by 5,581 blind-tested games (2022-2026): this method picked 68.0% of winners (Vegas alone 68.1%, our ratings alone 65.5%) and missed the total by 14.19 points on average (ratings alone 15.02).",
     "Boston Celtics (12-8) @ Dallas Mavericks (12-7).",
@@ -128136,7 +128108,7 @@
     "Head to head this season: Dallas Mavericks 0-1 (last: Dallas Mavericks 94 - Boston Celtics 131, 11/15).",
     "Power rank: Boston Celtics #5 vs Dallas Mavericks #15 (of 30)."
    ],
-   "updated_at": "2026-11-30T18:56:09.696216+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128154,15 +128126,15 @@
    "away": "San Antonio Spurs",
    "home_score": 109.4,
    "away_score": 118.1,
-   "p_home": 0.2444,
-   "p_away": 0.7556,
+   "p_home": 0.2349,
+   "p_away": 0.7651,
    "p_draw": 0.0,
    "winner": "away",
    "model_home": 0.2115,
-   "market_home": 0.2461,
+   "market_home": 0.2361,
    "facts": [
     "Vegas: San Antonio Spurs -8.5 \u00b7 O/U 227.5 (our ratings have San Antonio Spurs 2.6 better than the spread; our ratings have 1.1 fewer points than the total).",
-    "Market win chance: San Antonio Spurs 75% \u00b7 Milwaukee Bucks 25%.",
+    "Market win chance: San Antonio Spurs 76% \u00b7 Milwaukee Bucks 24%.",
     "Our ratings alone: San Antonio Spurs 118.7 @ Milwaukee Bucks 107.6, Milwaukee Bucks 21% to win. The prediction gives them 0% of the say on the total and 5% on the winner, the weight they earned in testing.",
     "Backed by 5,581 blind-tested games (2022-2026): this method picked 68.0% of winners (Vegas alone 68.1%, our ratings alone 65.5%) and missed the total by 14.19 points on average (ratings alone 15.02).",
     "San Antonio Spurs (17-4) @ Milwaukee Bucks (3-18).",
@@ -128174,7 +128146,7 @@
     "Power rank: San Antonio Spurs #1 vs Milwaukee Bucks #28 (of 30).",
     "Upset risk: 21% chance Milwaukee Bucks wins outright."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128212,7 +128184,7 @@
     "Power rank: Chicago State Cougars #306 vs Evansville Purple Aces #295 (of 370).",
     "Upset risk: 25% chance Chicago State Cougars wins outright."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128250,7 +128222,7 @@
     "Head to head this season: Houston Christian Huskies 1-0 (last: Houston Christian Huskies 74 - Western Illinois Leathernecks 67, 11/7).",
     "Power rank: Western Illinois Leathernecks #248 vs Houston Christian Huskies #52 (of 370)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128272,7 +128244,7 @@
    "p_away": 0.6677,
    "p_draw": 0.0,
    "winner": "away",
-   "model_home": 0.6681,
+   "model_home": 0.6682,
    "market_home": 0.3323,
    "facts": [
     "Vegas: Montana State Bobcats -5.5 \u00b7 O/U 146.5 (our ratings have South Dakota Coyotes 14.2 better than the spread; our ratings have 1.7 more points than the total).",
@@ -128286,9 +128258,9 @@
     "Splits: South Dakota Coyotes 4-3 at home; Montana State Bobcats 0-4 on the road.",
     "Power rank: Montana State Bobcats #85 vs South Dakota Coyotes #225 (of 370).",
     "Upset chance: Montana State Bobcats wins outright 33% of the time on our numbers.",
-    "Track record: teams we gave a 35% chance to win outright won 14% of the time (219 recent games tested)."
+    "Track record: teams we gave a 35% chance to win outright won 14% of the time (220 recent games tested)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128326,7 +128298,7 @@
     "Power rank: Washington State Cougars #198 vs Murray State Racers #84 (of 370).",
     "Upset risk: 20% chance Washington State Cougars wins outright."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128362,9 +128334,9 @@
     "Splits: Missouri State Bears 5-0 at home; Lindenwood Lions 0-5 on the road.",
     "Power rank: Lindenwood Lions #91 vs Missouri State Bears #193 (of 370).",
     "Upset risk: 31% chance Lindenwood Lions wins outright.",
-    "Track record: teams we gave a 65% chance to win outright won 86% of the time (219 recent games tested)."
+    "Track record: teams we gave a 65% chance to win outright won 86% of the time (220 recent games tested)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128402,7 +128374,7 @@
     "Head to head this season: Tampa Bay Buccaneers 1-0 (last: Tampa Bay Buccaneers 43 - Carolina Panthers 13, 10/25).",
     "Power rank: Carolina Panthers #20 vs Tampa Bay Buccaneers #15 (of 32)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128436,11 +128408,11 @@
     "Season points per game: Montana Grizzlies 73.2 scored / 66.8 allowed; Arizona State Sun Devils 82.1 scored / 70.3 allowed.",
     "Last 5: Montana Grizzlies 3-2 (avg margin +11.2); Arizona State Sun Devils 3-2 (avg margin +9.2).",
     "Splits: Arizona State Sun Devils 5-1 at home; Montana Grizzlies 1-3 on the road.",
-    "Power rank: Montana Grizzlies #168 vs Arizona State Sun Devils #241 (of 370).",
+    "Power rank: Montana Grizzlies #167 vs Arizona State Sun Devils #241 (of 370).",
     "Upset risk: 30% chance Montana Grizzlies wins outright.",
-    "Track record: teams we gave a 75% chance to win outright won 58% of the time (83 recent games tested)."
+    "Track record: teams we gave a 75% chance to win outright won 57% of the time (82 recent games tested)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128478,7 +128450,7 @@
     "Head to head this season: Utah Mammoth 0-1 (last: Utah Mammoth 4 - Montreal Canadiens 5, 11/5).",
     "Power rank: Montreal Canadiens #15 vs Utah Mammoth #20 (of 32)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128494,8 +128466,8 @@
    "commence_time": "2026-12-01T03:00:00+00:00",
    "home": "Sacramento Kings",
    "away": "New Orleans Pelicans",
-   "home_score": 112.5,
-   "away_score": 115.0,
+   "home_score": 113.0,
+   "away_score": 115.5,
    "p_home": 0.4343,
    "p_away": 0.5657,
    "p_draw": 0.0,
@@ -128503,7 +128475,7 @@
    "model_home": 0.4671,
    "market_home": 0.4326,
    "facts": [
-    "Vegas: New Orleans Pelicans -2.5 \u00b7 O/U 227.5 (our ratings have Sacramento Kings 1.4 better than the spread; our ratings have 7.0 more points than the total).",
+    "Vegas: New Orleans Pelicans -2.5 \u00b7 O/U 228.5 (our ratings have Sacramento Kings 1.4 better than the spread; our ratings have 6.0 more points than the total).",
     "Market win chance: New Orleans Pelicans 57% \u00b7 Sacramento Kings 43%.",
     "Our ratings alone: New Orleans Pelicans 117.8 @ Sacramento Kings 116.7, Sacramento Kings 47% to win. The prediction gives them 0% of the say on the total and 5% on the winner, the weight they earned in testing.",
     "Backed by 5,581 blind-tested games (2022-2026): this method picked 68.0% of winners (Vegas alone 68.1%, our ratings alone 65.5%) and missed the total by 14.19 points on average (ratings alone 15.02).",
@@ -128516,7 +128488,7 @@
     "Power rank: New Orleans Pelicans #25 vs Sacramento Kings #30 (of 30).",
     "Upset risk: 47% chance Sacramento Kings wins outright."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128554,7 +128526,7 @@
     "Upset risk: 34% chance Ipswich Town wins outright.",
     "Track record: teams we gave a 46% chance to win outright won 50% of the time (26 recent games tested)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128581,7 +128553,34 @@
    "facts": [
     "Vegas: Missouri Tigers -5.5 \u00b7 O/U 151.5 (our ratings have Missouri Tigers 9.0 better than the spread; our ratings have 6.7 more points than the total)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
+   "status": "pending",
+   "final_home": null,
+   "final_away": null,
+   "live": null,
+   "correct": null,
+   "graded_at": null
+  },
+  {
+   "id": "ncaab:401921874",
+   "sport": "ncaab",
+   "sport_name": "College Basketball",
+   "event_id": "401921874",
+   "commence_time": "2026-12-02T00:00:00+00:00",
+   "home": "Purdue Boilermakers",
+   "away": "Iowa Hawkeyes",
+   "home_score": 76.2,
+   "away_score": 70.1,
+   "p_home": 0.6184,
+   "p_away": 0.3816,
+   "p_draw": 0.0,
+   "winner": "home",
+   "model_home": 0.6184,
+   "market_home": null,
+   "facts": [
+    "Vegas: Purdue Boilermakers -1.5 \u00b7 O/U 132.5 (our ratings have Purdue Boilermakers 4.5 better than the spread; our ratings have 13.8 more points than the total)."
+   ],
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128619,7 +128618,7 @@
     "Head to head this season: Detroit Red Wings 0-1 (last: Detroit Red Wings 1 - Calgary Flames 4, 10/24).",
     "Power rank: Calgary Flames #29 vs Detroit Red Wings #23 (of 32)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128657,7 +128656,7 @@
     "Power rank: Florida Panthers #13 vs New York Islanders #14 (of 32).",
     "Upset chance: Florida Panthers wins outright 46% of the time on our numbers."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128695,7 +128694,7 @@
     "Power rank: Vancouver Canucks #32 vs Washington Capitals #17 (of 32).",
     "Upset risk: 25% chance Vancouver Canucks wins outright."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128722,7 +128721,7 @@
    "facts": [
     "Vegas: Arkansas Razorbacks -1.5 \u00b7 O/U 152.5 (our ratings have North Carolina Tar Heels 12.9 better than the spread)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128760,7 +128759,7 @@
     "Power rank: San Jose Sharks #31 vs New Jersey Devils #5 (of 32).",
     "Upset risk: 25% chance San Jose Sharks wins outright."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128798,7 +128797,7 @@
     "Power rank: Colorado Avalanche #2 vs Boston Bruins #7 (of 32).",
     "Upset risk: 45% chance Boston Bruins wins outright."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128836,7 +128835,7 @@
     "Power rank: Buffalo Sabres #16 vs Edmonton Oilers #8 (of 32).",
     "Upset risk: 46% chance Buffalo Sabres wins outright."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128861,9 +128860,9 @@
    "model_home": 0.7245,
    "market_home": null,
    "facts": [
-    "Vegas: Louisville Cardinals -4.5 \u00b7 O/U 162.5 (our ratings have Louisville Cardinals 7.5 better than the spread; our ratings have 3.9 more points than the total)."
+    "Vegas: Louisville Cardinals -4.5 \u00b7 O/U 161.5 (our ratings have Louisville Cardinals 7.5 better than the spread; our ratings have 4.9 more points than the total)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128890,7 +128889,7 @@
    "facts": [
     "Vegas: Ole Miss Rebels -1.5 \u00b7 O/U 151.5 (our ratings have Virginia Tech Hokies 9.4 better than the spread; our ratings have 5.4 more points than the total)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128917,7 +128916,7 @@
    "facts": [
     "Vegas: Florida Gators -4.5 \u00b7 O/U 155.5 (our ratings have Florida Gators 8.8 better than the spread; our ratings have 2.9 more points than the total)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128955,7 +128954,34 @@
     "Power rank: Dallas Stars #10 vs Seattle Kraken #25 (of 32).",
     "Upset risk: 41% chance Seattle Kraken wins outright."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
+   "status": "pending",
+   "final_home": null,
+   "final_away": null,
+   "live": null,
+   "correct": null,
+   "graded_at": null
+  },
+  {
+   "id": "ncaab:401921875",
+   "sport": "ncaab",
+   "sport_name": "College Basketball",
+   "event_id": "401921875",
+   "commence_time": "2026-12-02T03:00:00+00:00",
+   "home": "UCLA Bruins",
+   "away": "Oregon Ducks",
+   "home_score": 89.8,
+   "away_score": 69.4,
+   "p_home": 0.8451,
+   "p_away": 0.1549,
+   "p_draw": 0.0,
+   "winner": "home",
+   "model_home": 0.8451,
+   "market_home": null,
+   "facts": [
+    "Vegas: UCLA Bruins -11.5 \u00b7 O/U 148.5 (our ratings have UCLA Bruins 8.9 better than the spread; our ratings have 10.7 more points than the total)."
+   ],
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -128993,7 +129019,7 @@
     "Power rank: Minnesota Wild #3 vs Anaheim Ducks #21 (of 32).",
     "Upset risk: 32% chance Anaheim Ducks wins outright."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -129031,7 +129057,7 @@
     "Head to head this season: Los Angeles Kings 0-1 (last: Los Angeles Kings 1 - Vegas Golden Knights 2, 10/10).",
     "Power rank: Vegas Golden Knights #9 vs Los Angeles Kings #22 (of 32)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -129069,7 +129095,7 @@
     "Power rank: Real Madrid #2 vs Real Sociedad #9 (of 23).",
     "Upset risk: 22% chance Real Sociedad wins outright."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -129107,7 +129133,7 @@
     "Upset risk: 22% chance Leeds United wins outright.",
     "Track record: teams we gave a 46% chance to win outright won 50% of the time (26 recent games tested)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -129145,7 +129171,7 @@
     "Upset risk: 15% chance Sunderland wins outright.",
     "Track record: teams we gave a 46% chance to win outright won 50% of the time (26 recent games tested)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -129183,7 +129209,7 @@
     "Upset chance: Nottingham Forest wins outright 25% of the time on our numbers.",
     "Track record: teams we gave a 54% chance to win outright won 50% of the time (26 recent games tested)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -129221,7 +129247,7 @@
     "Upset risk: 18% chance Crystal Palace wins outright.",
     "Track record: teams we gave a 46% chance to win outright won 50% of the time (26 recent games tested)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -129259,7 +129285,7 @@
     "Upset risk: 35% chance Brentford wins outright.",
     "Track record: teams we gave a 64% chance to win outright won 65% of the time (20 recent games tested)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -129297,7 +129323,7 @@
     "Upset risk: 25% chance Everton wins outright.",
     "Track record: teams we gave a 46% chance to win outright won 50% of the time (26 recent games tested)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -129335,7 +129361,7 @@
     "Upset risk: 28% chance Manchester United wins outright.",
     "Track record: teams we gave a 46% chance to win outright won 50% of the time (26 recent games tested)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -129373,7 +129399,7 @@
     "Upset risk: 35% chance Brighton & Hove Albion wins outright.",
     "Track record: teams we gave a 36% chance to win outright won 35% of the time (20 recent games tested)."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -129411,7 +129437,7 @@
     "Power rank: Atl\u00e9tico Madrid #3 vs Barcelona #1 (of 23).",
     "Upset risk: 16% chance Atl\u00e9tico Madrid wins outright."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -129449,7 +129475,7 @@
     "Power rank: Philadelphia Union #3 vs New England Revolution #10 (of 30).",
     "Upset chance: Philadelphia Union wins outright 35% of the time on our numbers."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -129487,7 +129513,7 @@
     "Power rank: LAFC #7 vs St. Louis CITY SC #9 (of 30).",
     "Upset risk: 32% chance LAFC wins outright."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -129525,7 +129551,7 @@
     "Power rank: Houston Dynamo FC #15 vs San Jose Earthquakes #19 (of 30).",
     "Upset risk: 29% chance Houston Dynamo FC wins outright."
    ],
-   "updated_at": "2026-11-30T19:26:19.317712+00:00",
+   "updated_at": "2026-11-30T19:56:29.648594+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
