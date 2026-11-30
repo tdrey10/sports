@@ -99,3 +99,20 @@ def test_only_low_total_dogs_that_beat_luck_carry_units(monkeypatch):
     weak = {"teasers": {**STUDY["teasers"], "wong_dog_low_total": {"proven": True, "blind": {"rate": 0.76, "se": 0.0225}}}}
     [two] = teasers.build([], [], weak, NOW, "2026-10-16")
     assert two.units == 0.0
+
+
+def test_a_teaser_lost_early_still_grades_its_later_legs():
+    # Bug fix, Nov 30: the first leg lost on Sunday afternoon, the teaser settled as lost, and the night
+    # game's leg sat at "pending"/"live" on the site for good.
+    early, late = NOW + timedelta(hours=5), NOW + timedelta(hours=12)
+    legs = [_leg(0, point=1.5), dict(_leg(1, point=1.5), commence_time=late.isoformat())]
+    t = teasers.Teaser("w", "2026-10-11", 2, -120.0, 1.0, legs, NOW.isoformat())
+    first = [GameResult("g0", early, "H0", "A0", 30, 20, state="post"),   # A0 +7.5 lost by 10: leg lost
+             GameResult("g1", late, "H1", "A1", 0, 0, state="pre")]
+    assert teasers.grade([t], lambda sport, s, e: first, early + timedelta(hours=4)) == 1
+    assert t.status == "lost" and t.profit == -1.0 and t.legs[1]["status"] == "pending"
+    graded_at = t.graded_at
+    later = [first[0], GameResult("g1", late, "H1", "A1", 27, 24, state="post")]  # A1 +7.5 lost by 3: covers
+    assert teasers.grade([t], lambda sport, s, e: later, late + timedelta(hours=4)) == 0  # nothing newly settled
+    assert t.legs[1]["status"] == "won" and t.legs[1]["final"] == "A1 24 @ H1 27"
+    assert t.status == "lost" and t.profit == -1.0 and t.graded_at == graded_at  # the teaser itself never changes

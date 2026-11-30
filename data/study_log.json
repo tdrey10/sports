@@ -657,5 +657,19 @@
   "luck_control": "600 random tenths of all ML and spread bets (100 per sport) through the same bar: 0 passed, 0 strong; luck alone gives ~0.64 passes across 96 tries at the ~1-in-150 base rate",
   "verdict": "dead: 0 of 96 passed. Matchup ownership is priced in or worse. Backing the side that owns the matchup loses more than the vig in hoops (NCAAB spread 4+ of last 5: -4.2% tuning on 4,213 / -5.8% blind on 4,969; NBA -5.2% / -5.5% on 2,711) and fading it loses the vig too (NCAAB owned side -4.6% / -2.9%), so there's no bet either way. Dogs that own the matchup: NHL -13.8% / -14.7% (3 of 3), MLB -7.0% / -4.2% (4 of 5). The few positive tuning cells flip blind (NFL spread side owning 4 of 5 +17.7% on 182 then -6.9% on 307; MLB owned lock favorites +5.7% then -3.9%).",
   "action": "Not wired. Dropped, not to be tweaked. Takeaway for the Stats & why cards: head-to-head history is a fine fact to show but carries no betting edge."
+ },
+ {
+  "date": "2026-11-30",
+  "idea": "Starter form: a run of form, not one outing. For each MLB pitcher / NHL goalie, the runs or goals his team allowed in his last 3 starts this season (earlier games only, resets each season; MLB includes bullpen runs, NHL empty-netters, since the archive keeps final scores). Hot = at or below the tuning seasons' 20th percentile (MLB 3.0 runs, NHL 2.0 goals), cold = at or above the 80th (MLB 6.0, NHL 3.67). Bet the side WITH and AGAINST a hot or cold starter, and a hot starter vs a cold one, as a +100..+220 dog ML or a -170..-120 lock-price favorite ML at the real closing price, plus over/under when both starters are hot, both cold, or one of each. Line-study family 12 only used the single last outing (shelled / shutout); the Nov 11 study used rest and layoffs.",
+  "sports": [
+   "mlb",
+   "nhl"
+  ],
+  "data": "data/lines/espn/<sport> (sp_home / sp_away, closing lines 2018+) via sportsedge/starterformstudy.py",
+  "tuning": "seasons through 2021 (linestudies.TUNE_LAST); hot/cold cut-offs from tuning seasons only",
+  "blind": "2022 season on, 32 variants",
+  "luck_control": "200 random tenths of all ML and total bets (100 per sport) through the same bar: 0 passed, 0 strong; luck alone gives ~0.21 passes across 32 tries at the ~1-in-150 base rate",
+  "verdict": "dead: 0 of 32 passed. The market prices a hot or cold starter. MLB: every cell loses about the vig or worse blind (dogs vs a hot starter -4.6% on 2,835; lock favorites WITH a hot starter -4.5% on 1,828; over with both hot -8.7% on 722). NHL: the one positive tuning cell, a dog with a hot goalie vs a cold one (+12.0% on 95), held up only to +5.5% blind on 162 with se 9.2: inside the noise. Dogs with a hot goalie flipped from +5.6% tuning (511) to -5.1% blind (607); overs with one hot and one cold goalie went +1.5% to -11.8% (673).",
+  "action": "Not wired. Dropped, not to be tweaked. A starter's recent runs/goals allowed can stay a 'Stats & why' fact but carries no betting edge."
  }
 ]
