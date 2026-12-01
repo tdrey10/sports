@@ -62,9 +62,23 @@ def game_rows(games: list[GameResult], close: dict[str, list[Quote]], opened: di
     return rows
 
 
+def merge_rows(old: list[dict], new: list[dict]) -> list[dict]:
+    """Old file rows plus new ones: a game already on file stays even when today's fetch window no
+    longer covers it, and a blank field in a new row (closing odds not fetched this time) keeps the
+    value already on file. Sorted by date (stable, so games at the same time keep their order)."""
+    by_id = {r.get("event_id", ""): {k: r.get(k, "") or "" for k in GAME_FIELDS} for r in old}
+    for r in new:
+        prev = by_id.get(str(r["event_id"]), {})
+        by_id[str(r["event_id"])] = {k: (r.get(k) if r.get(k) not in ("", None) else prev.get(k, ""))
+                                     for k in GAME_FIELDS}
+    return sorted(by_id.values(), key=lambda r: str(r["date"]))
+
+
 def write_games(folder: Path, sport: str, games: list[GameResult],
                 close: dict[str, list[Quote]], opened: dict[str, list[Quote]]) -> int:
-    """Rewrite the monthly game files for the months these games fall in. Returns files written."""
+    """Update the monthly game files for the months these games fall in, keeping every game already
+    on file (the study's window starts mid-month, so its oldest month only holds part of the games;
+    rewriting from that alone used to drop a day of the archive every run). Returns files written."""
     by_month: dict[str, list[GameResult]] = defaultdict(list)
     for g in games:
         if g.completed:
@@ -72,10 +86,16 @@ def write_games(folder: Path, sport: str, games: list[GameResult],
     out = Path(folder) / sport
     out.mkdir(parents=True, exist_ok=True)
     for month, group in by_month.items():
-        with open(out / f"{month}.csv", "w", newline="") as fh:
+        path = out / f"{month}.csv"
+        old: list[dict] = []
+        if path.exists():
+            with open(path, newline="") as fh:
+                old = list(csv.DictReader(fh))
+        rows = merge_rows(old, game_rows(group, close, opened))
+        with open(path, "w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=GAME_FIELDS)
             w.writeheader()
-            w.writerows(game_rows(group, close, opened))
+            w.writerows(rows)
     return len(by_month)
 
 

@@ -671,5 +671,21 @@
   "luck_control": "200 random tenths of all ML and total bets (100 per sport) through the same bar: 0 passed, 0 strong; luck alone gives ~0.21 passes across 32 tries at the ~1-in-150 base rate",
   "verdict": "dead: 0 of 32 passed. The market prices a hot or cold starter. MLB: every cell loses about the vig or worse blind (dogs vs a hot starter -4.6% on 2,835; lock favorites WITH a hot starter -4.5% on 1,828; over with both hot -8.7% on 722). NHL: the one positive tuning cell, a dog with a hot goalie vs a cold one (+12.0% on 95), held up only to +5.5% blind on 162 with se 9.2: inside the noise. Dogs with a hot goalie flipped from +5.6% tuning (511) to -5.1% blind (607); overs with one hot and one cold goalie went +1.5% to -11.8% (673).",
   "action": "Not wired. Dropped, not to be tweaked. A starter's recent runs/goals allowed can stay a 'Stats & why' fact but carries no betting edge."
+ },
+ {
+  "date": "2026-12-01",
+  "idea": "Late-season motivation: teams that are out of it down the stretch. A side is 'out of it' at a season win % of .400 or worse (earlier games only, resets each season), 'contender' at .550+, and a game counts as late once either side has played 75% of that season's regular-season length (NFL 8+, NBA/NHL 40+, MLB 80+ earlier games each; postseason skipped). Bet the side out of it, the side facing one, contender vs out of it, and both out of it, as a +100..+220 dog ML, a -170..-120 lock-price favorite ML or a spread (NFL/NBA) at the real closing price, plus over/under with one or both teams out of it. Not covered by season timing (game number only, Oct 22) or better-record dog (record gap all season, Nov 10).",
+  "sports": [
+   "nfl",
+   "nba",
+   "nhl",
+   "mlb"
+  ],
+  "data": "data/lines/espn/<sport> (closing lines 2018+) via sportsedge/latestudy.py",
+  "tuning": "seasons through 2021 (linestudies.TUNE_LAST); thresholds fixed up front (.400 / .550 / 75%), not tuned",
+  "blind": "2022 season on, 65 variants",
+  "luck_control": "400 random tenths of all ML, spread and total bets (100 per sport) through the same bar: 0 passed, 0 strong; luck alone gives ~0.43 passes across 65 tries at the ~1-in-150 base rate",
+  "verdict": "dead: 0 of 65 passed. The market prices motivation. Fading a team out of it never holds both arms: NBA spread against a team out of it went -1.5% tuning (387) to +5.8% blind (416, se 4.6), NFL contender ATS vs a team out of it -7.6% tuning to +18.8% blind (81): flip-flops. Backing the team out of it is bad both arms in the NBA (spread -7.3% tuning, -14.4% blind on 416) and MLB (dog ML -3.1% / -8.5% on 471) but that's a fade of a small side, not a bet we can make cheaply. NBA overs with a team out of it +1.1% / +3.8% (485, se 4.3): inside the noise. Lock-price favorites vs a team out of it lose about the vig or worse everywhere (MLB -0.9% blind on 190, NHL -5.7% on 67).",
+  "action": "Not wired. Dropped, not to be tweaked. Late-season record can stay a 'Stats & why' fact but carries no betting edge."
  }
 ]
