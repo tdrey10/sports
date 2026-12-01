@@ -73,3 +73,22 @@ def test_logged_prop_lines_are_graded_once_the_game_is_over(tmp_path):
                                     lambda cfg, a, b: [game], lambda cfg, g: box, start + timedelta(days=1)) == 0
     summary = archive.prop_summary(tmp_path / "graded")
     assert summary["nba"]["player_points"] == {"lines": 1, "over": 1, "under": 0, "push": 0, "void": 0, "moved": 1}
+
+
+def test_rewriting_a_month_keeps_games_outside_todays_window(tmp_path):
+    """Bug of 2026-12-01: the study's window starts mid-month, and write_games rewrote the whole
+    month from that window alone, dropping a day of the archive every run (61 games lost)."""
+    early = GameResult("old", datetime(2024, 12, 1, 13, tzinfo=timezone.utc), "Chelsea", "Villa", 3, 0)
+    late = GameResult("new", datetime(2024, 12, 3, 19, tzinfo=timezone.utc), "Ipswich", "Palace", 0, 1)
+    close = {"old": [Quote("h2h", "home", None, "draftkings", -150), Quote("h2h", "away", None, "draftkings", 400)]}
+    archive.write_games(tmp_path, "epl", [early, late], close, {})
+    # Next day's window starts after the first game, and this time the closing odds weren't fetched.
+    archive.write_games(tmp_path, "epl", [late], {}, {})
+    rows = list(csv.DictReader(open(tmp_path / "epl" / "2024-12.csv")))
+    assert [r["event_id"] for r in rows] == ["old", "new"]
+    assert rows[0]["close_home_ml"] == "-150" and rows[0]["home_score"] == "3"
+    # A corrected score or a newly fetched price still replaces what's on file.
+    fixed = GameResult("new", late.date, "Ipswich", "Palace", 1, 1)
+    archive.write_games(tmp_path, "epl", [fixed], {"new": [Quote("h2h", "home", None, "fanduel", 120)]}, {})
+    rows = list(csv.DictReader(open(tmp_path / "epl" / "2024-12.csv")))
+    assert rows[1]["home_score"] == "1" and rows[1]["close_home_ml"] == "120" and len(rows) == 2
