@@ -139,9 +139,8 @@ def reasons(pick: Pick, scan: SportScan) -> tuple[str, list[str]]:
             headline = f"Our number {our:.0%} vs {implied:.0%} implied by {odds}."
 
         if ctx and pred:
-            bullets.append(
-                f"Projected score: {ctx.away} {pred.exp_away:.1f} - {ctx.home} {pred.exp_home:.1f}."
-            )
+            ph, pa = projected_score(scan, pick.event_id, pred)
+            bullets.append(f"Projected score: {ctx.away} {pa:.1f} - {ctx.home} {ph:.1f}.")
             before = ctx.event.commence_time
             hg = season_games(scan.results, ctx.home, before)
             ag = season_games(scan.results, ctx.away, before)
@@ -282,6 +281,13 @@ def _starters(ctx: EventContext, sport: str) -> str:
             f"{sp(ctx.home_pitcher, ctx.home_pitcher_era, ctx.home_goalie_sv)}.")
 
 
+def projected_score(scan: SportScan, event_id: str, pred) -> tuple[float, float]:
+    """(home, away) the card shows: the prediction (Vegas moved toward our ratings, forecasts.py) when
+    there is one, else our ratings alone. Owner's rule: predictions start from the Vegas line."""
+    got = getattr(scan, "projected", {}).get(event_id)
+    return got if got else (pred.exp_home, pred.exp_away)
+
+
 def find_context(scan: SportScan, home: str, away: str, when: datetime) -> tuple[str, EventContext] | None:
     for eid, c in scan.contexts.items():
         if c.home == home and c.away == away and abs((c.event.commence_time - when).total_seconds()) < 12 * 3600:
@@ -297,8 +303,8 @@ def game_facts(scans: list[SportScan], sport: str, home: str, away: str, when: d
     ctx = found[1] if found else None
     facts = []
     if found and found[0] in scan.predictions:
-        pred = scan.predictions[found[0]]
-        facts.append(f"Our projected score: {away} {pred.exp_away:.1f} - {home} {pred.exp_home:.1f}.")
+        ph, pa = projected_score(scan, found[0], scan.predictions[found[0]])
+        facts.append(f"Our projected score: {away} {pa:.1f} - {home} {ph:.1f}.")
     return facts + matchup_facts(scan.results, home, away, when, sport, scan.ratings, ctx,
                                  ctx.neutral if ctx else False)
 

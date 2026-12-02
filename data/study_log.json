@@ -687,5 +687,23 @@
   "luck_control": "400 random tenths of all ML, spread and total bets (100 per sport) through the same bar: 0 passed, 0 strong; luck alone gives ~0.43 passes across 65 tries at the ~1-in-150 base rate",
   "verdict": "dead: 0 of 65 passed. The market prices motivation. Fading a team out of it never holds both arms: NBA spread against a team out of it went -1.5% tuning (387) to +5.8% blind (416, se 4.6), NFL contender ATS vs a team out of it -7.6% tuning to +18.8% blind (81): flip-flops. Backing the team out of it is bad both arms in the NBA (spread -7.3% tuning, -14.4% blind on 416) and MLB (dog ML -3.1% / -8.5% on 471) but that's a fade of a small side, not a bet we can make cheaply. NBA overs with a team out of it +1.1% / +3.8% (485, se 4.3): inside the noise. Lock-price favorites vs a team out of it lose about the vig or worse everywhere (MLB -0.9% blind on 190, NHL -5.7% on 67).",
   "action": "Not wired. Dropped, not to be tweaked. Late-season record can stay a 'Stats & why' fact but carries no betting edge."
+ },
+ {
+  "date": "2026-12-02",
+  "idea": "Public teams: are the most popular brands overpriced? A fixed list set up front from betting lore, never tuned (ESPN ids): NFL Cowboys, Packers, Steelers, Chiefs, Patriots, 49ers, Eagles; NBA Lakers, Warriors, Celtics, Knicks, Heat; MLB Yankees, Dodgers, Red Sox, Cubs; NHL Maple Leafs, Rangers, Bruins, Canadiens, Penguins, Blackhawks; college football Alabama, Notre Dame, Ohio State, Michigan, Texas, USC, Georgia; college hoops Duke, Kentucky, North Carolina, Kansas, UConn. Spots for the bet side: public team (vs a non-public one), against a public team, against one in prime time (7pm+ Eastern), against one whose price shortened 1.5+ no-vig points from the opener (the 'public money' move). Bets: +100..+220 dog ML, -170..-120 lock-price favorite ML, spread (football/hoops) at the real closing price, over/under with one or two public teams.",
+  "sports": [
+   "nfl",
+   "ncaaf",
+   "nba",
+   "ncaab",
+   "mlb",
+   "nhl"
+  ],
+  "data": "data/lines/espn/<sport> (closing lines 2018+, openers 2023+ / MLB 2019+) via sportsedge/publicstudy.py",
+  "tuning": "seasons through 2021 (opener spots: through 2023); team list and 1.5-point move fixed up front, not tuned",
+  "blind": "2022 season on (opener spots 2024 on), 88 variants",
+  "luck_control": "100 random tenths of all ML, spread and total bets through the same bar: 0 passed, 0 strong; luck alone gives ~0.59 passes across 88 tries at the ~1-in-150 base rate",
+  "verdict": "dead: 0 of 88 passed. Books don't hand out a discount against famous teams. Going AGAINST public teams on the spread loses MORE than the vig both arms (NFL -9.0% tuning / -5.4% blind on 487, college football -12.1% / -8.1% on 363, NBA -4.8% / -7.2% on 1,676): if anything the public teams cover a hair more than the price says. Closest thing to life: NBA dogs vs a public team in prime time +3.7% tuning (400) / +4.2% blind (503, se 5.6) and the same after the line moved toward the public team +15.7% / +10.4% (only 64 / 126 bets, se 11.5): both inside the noise. Lock-price favorites against a public team lose big in the NBA (-8.9% / -16.5% on 219). Overs with a public team lose more than unders in most sports (MLB over -5.1% vs under -3.4% blind on 3,167): the public's over lean is priced in.",
+  "action": "Not wired. Dropped, not to be tweaked. Watch only: NBA dogs vs a public team in prime time (no money). Code: sportsedge/publicstudy.py (rerunnable, not in the daily run)."
  }
 ]

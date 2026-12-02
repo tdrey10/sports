@@ -88,6 +88,7 @@ def run_cycle(
         if scan.brain:
             out.brains[cfg.key] = scan.brain
     _funnel(out.scans, settings)
+    _attach_projections(out.scans, settings, now, forecast_study)
     if injury_dir:
         # Owner, Oct 28: every injury status change, logged with the time we saw it (the injury-timing study),
         # before the proven finder so a proven "just ruled out" spot can post on this same run.
@@ -197,6 +198,21 @@ def run_cycle(
                           if t.status in ("pending", "live") or datetime.fromisoformat(t.created_at) >= keep_after]
     out.graded = refresh_scores(provider, ledger, now)
     return out
+
+
+def _attach_projections(scans: list, settings: Settings, now: datetime, study: dict | None) -> None:
+    """Every card's projected score is the prediction (the Vegas line moved toward our ratings by the
+    weight they earned), the same number as the Predictions tab, not the ratings alone (Dec 2 fix)."""
+    from . import forecasts
+
+    try:
+        by_sport = {s.sport.key: s for s in scans}
+        for f in forecasts.build(scans, settings, now, study):
+            scan = by_sport.get(f.sport)
+            if scan is not None:
+                scan.projected[f.event_id] = (f.home_score, f.away_score)
+    except Exception as exc:  # a card fact never stops the board; cards fall back to the ratings
+        log.warning("projected scores failed: %s", exc)
 
 
 def _pause_props(ledger: Ledger, now: datetime) -> list:
