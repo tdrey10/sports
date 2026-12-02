@@ -49,3 +49,42 @@ def test_open_picks_posted_before_the_facts_get_them():
     (e,) = L.publish([c], provider.now)
     assert backfill(L.entries.values(), [scan]) == 1 and len(e.reasons) >= 8 and e.reasons[-1] == "Bet it."
     assert backfill(L.entries.values(), [scan]) == 0  # once only
+
+
+def test_cards_show_the_prediction_score_not_the_ratings_alone():
+    """Dec 2 fix: a card said 'UNLV 73.9 - San Francisco 84.6' (ratings alone) beside a 52% win chance.
+    The projected score now comes from the prediction (Vegas moved toward our ratings)."""
+    from sportsedge.insights import game_facts, projected_score, reasons
+
+    provider = SampleProvider(seed=5)
+    scan = Engine(provider, Settings(), now=provider.now).scan(resolve("nba")[0])
+    pick = next(p for p in scan.picks if not p.is_prop)
+    ctx = scan.contexts[pick.event_id]
+    pred = scan.predictions[pick.event_id]
+    assert projected_score(scan, pick.event_id, pred) == (pred.exp_home, pred.exp_away)  # no prediction: ratings
+    scan.projected[pick.event_id] = (101.0, 99.0)
+    assert projected_score(scan, pick.event_id, pred) == (101.0, 99.0)
+    facts = game_facts([scan], "nba", ctx.home, ctx.away, ctx.event.commence_time)
+    assert facts[0] == f"Our projected score: {ctx.away} 99.0 - {ctx.home} 101.0."
+    _, bullets = reasons(pick, scan)
+    assert f"Projected score: {ctx.away} 99.0 - {ctx.home} 101.0." in bullets
+
+
+def test_runner_attaches_prediction_scores_and_never_breaks_the_board(monkeypatch):
+    from sportsedge import forecasts, runner
+
+    provider = SampleProvider(seed=5)
+    scan = Engine(provider, Settings(), now=provider.now).scan(resolve("nba")[0])
+    built = forecasts.build([scan], Settings(), provider.now, None)
+    assert built
+    runner._attach_projections([scan], Settings(), provider.now, None)
+    f = built[0]
+    assert scan.projected[f.event_id] == (f.home_score, f.away_score)
+
+    def boom(*a, **k):
+        raise RuntimeError("no study")
+
+    monkeypatch.setattr(forecasts, "build", boom)
+    scan.projected.clear()
+    runner._attach_projections([scan], Settings(), provider.now, None)  # logs, does not raise
+    assert scan.projected == {}

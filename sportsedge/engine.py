@@ -68,6 +68,9 @@ class SportScan:
     warnings: list[str] = field(default_factory=list)
     events: int = 0
     prop_lines: list[tuple[Event, list[Quote]]] = field(default_factory=list)  # every prop line seen, for the daily log
+    # event -> (home, away) projected score from the predictions (forecasts.py: the Vegas line moved toward
+    # our ratings by the weight they earned). Cards show this one, not the ratings alone.
+    projected: dict[str, tuple[float, float]] = field(default_factory=dict)
 
 
 # Key players out, as win-chance points (the blueprint's weights). Weighed into the
