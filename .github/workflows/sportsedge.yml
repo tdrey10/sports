@@ -224,7 +224,12 @@ jobs:
           funky page --out "$RUNNER_TEMP/page.html" --app-dir "$RUNNER_TEMP/hambino"
           # The project already exists after the first run; that "error" is expected, so it is silenced.
           npx --yes wrangler@3.114.0 pages project create hambino --production-branch=main >/dev/null 2>&1 || true
-          npx --yes wrangler@3.114.0 pages deploy "$RUNNER_TEMP/hambino" --project-name=hambino --branch=main --commit-dirty=true
+          # Cloudflare's API sometimes drops the connection ("malformed response", Dec 1-2): try up to 3 times.
+          for i in 1 2 3; do
+            npx --yes wrangler@3.114.0 pages deploy "$RUNNER_TEMP/hambino" --project-name=hambino --branch=main --commit-dirty=true && break
+            [ "$i" = 3 ] && exit 1
+            echo "deploy attempt $i failed; retrying"; sleep $((i * 15))
+          done
 
       - name: Keep the dashboard as a private download
         uses: actions/upload-artifact@v4
