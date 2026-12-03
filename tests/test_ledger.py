@@ -151,6 +151,23 @@ def test_a_moved_player_prop_gets_no_fake_clv():
     assert L.clv_trust(START + timedelta(hours=1)) == {}  # an unknown close never moves the props' trust
 
 
+
+def test_an_assumed_prop_price_has_no_clv():
+    # Bug (Dec 3): ESPN shows prop lines but no prop prices, so props post at an assumed -115 ("draftkings_est")
+    # and the "close" is a flat 50%: every prop read exactly -6.5% CLV and beat the close 0 times in 54, which
+    # dragged the NBA CLV down and paused nba:props in clv_trust on prices nobody ever quoted.
+    L = Ledger()
+    prop = make_pick("player_points", "under", 10.5, american=-115, player="Josh Hart", market_prob=0.5)
+    prop.book = "draftkings_est"
+    (e,) = L.publish([card(prop)], NOW)
+    assert e.book == "draftkings_est" and e.close_fair == 0.5
+    assert e.clv is None and e.to_dict()["clv"] is None
+    assert L.clv_trust(START + timedelta(hours=1)) == {}
+    e.book, e.current_book = "draftkings", "draftkings_est"  # a real price closing on an assumed one: still unknown
+    assert e.clv is None
+    e.current_book = "fanduel"  # real prices both ends: CLV as before
+    assert e.clv == pytest.approx(0.5 * (1 + 100 / 115) - 1)
+
 def test_refresh_grades_and_tracks_live():
     L = Ledger()
     (e,) = L.publish([card(make_pick())], NOW)

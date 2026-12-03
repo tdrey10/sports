@@ -705,5 +705,19 @@
   "luck_control": "100 random tenths of all ML, spread and total bets through the same bar: 0 passed, 0 strong; luck alone gives ~0.59 passes across 88 tries at the ~1-in-150 base rate",
   "verdict": "dead: 0 of 88 passed. Books don't hand out a discount against famous teams. Going AGAINST public teams on the spread loses MORE than the vig both arms (NFL -9.0% tuning / -5.4% blind on 487, college football -12.1% / -8.1% on 363, NBA -4.8% / -7.2% on 1,676): if anything the public teams cover a hair more than the price says. Closest thing to life: NBA dogs vs a public team in prime time +3.7% tuning (400) / +4.2% blind (503, se 5.6) and the same after the line moved toward the public team +15.7% / +10.4% (only 64 / 126 bets, se 11.5): both inside the noise. Lock-price favorites against a public team lose big in the NBA (-8.9% / -16.5% on 219). Overs with a public team lose more than unders in most sports (MLB over -5.1% vs under -3.4% blind on 3,167): the public's over lean is priced in.",
   "action": "Not wired. Dropped, not to be tweaked. Watch only: NBA dogs vs a public team in prime time (no money). Code: sportsedge/publicstudy.py (rerunnable, not in the daily run)."
+ },
+ {
+  "date": "2026-12-03",
+  "idea": "Three-point reliance as variance: an underdog wants a high-variance game, so do dogs that take a big share of their shots from three (threes tried / field goals tried, season to date from EARLIER boxed games, 5+ needed) pull more upsets than their price says, and do three-heavy favorites lose more than theirs? Cuts fixed up front at the top / bottom 20% of tuning-season team rates. Spots for the bet side: three-heavy side, three-light side, three-heavy dog vs a three-light favorite (biggest variance gap) and that favorite's side, three-heavy favorite vs three-light dog; bets +100..+220 dog ML, -170..-120 lock-price favorite ML, spread side at its real closing price; totals over/under when both sides are three-heavy or both three-light.",
+  "sports": [
+   "nba",
+   "ncaab"
+  ],
+  "data": "ESPN box scores (data/boxscores/nba, ncaab: 2024-25 season on) joined by game id to data/lines/espn closing lines, via sportsedge/threestudy.py",
+  "tuning": "2024-25 season (cuts and rates from tuning games only)",
+  "blind": "2025-26 and 2026-27 seasons to date, 26 variants",
+  "luck_control": "100 random tenths of all ML, spread and total bets per sport (200 in all) through the same bar: 0 passed, 0 strong; luck alone gives ~0.17 passes across 26 tries at the ~1-in-150 base rate",
+  "verdict": "dead: 0 of 26 passed. The variance story doesn't show up in the prices. Three-heavy dogs lose about the vig: NBA +6.4% tuning (107) / -4.0% blind (157, se 9.8), college hoops -0.8% (326) / -1.4% (452, se 5.7). The 'biggest gap' spot flips: three-heavy dog vs three-light favorite NBA +6.2% (25) / -11.8% (37), college hoops +35.8% (55) / -11.8% (66). Three-light dogs were no better (NBA +11.2% / -6.8%). Spread sides lose the vig or worse both ways (college hoops three-heavy side -2.8% / -7.5% on 2,189 blind). Totals with two three-heavy teams: overs -9.5% / -15.3% NBA, unders +0.8% / +5.9% on 63 (se 12.0), noise.",
+  "action": "Not wired. Dropped, not to be tweaked. Code: sportsedge/threestudy.py (rerunnable, not in the daily run)."
  }
 ]

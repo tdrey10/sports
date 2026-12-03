@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Callable, Iterable
 from zoneinfo import ZoneInfo
 
+from .audit import ESTIMATED_BOOKS
 from .data.base import NameMatcher
 from .distributions import line_probs
 from .edge import Pick
@@ -165,6 +166,11 @@ class Entry:
     def clv(self) -> float | None:
         """Expected value of our price against the closing no-vig line."""
         if self.close_fair is None:
+            return None
+        # Bug fix Dec 3: an assumed price (ESPN shows prop lines but no prop prices: "draftkings_est" at -115 both
+        # ways, so the "close" is a flat 50%) has no real close to beat. Every prop read exactly -6.5% CLV, which
+        # dragged the NBA and overall CLV down and paused nba:props in clv_trust on numbers nobody quoted.
+        if any(str(b or "").endswith(ESTIMATED_BOOKS) for b in (self.book, self.current_book)):
             return None
         # Bug fix Nov 27: player props move by the number too (Under 10.5 -> 9.5), and fair_at_point can't
         # re-price them, so their "close" stayed frozen at the old number: fake CLV on every moved prop.
