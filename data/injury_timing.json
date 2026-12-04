@@ -1,70 +1,70 @@
 {
  "nfl": {
   "sport": "nfl",
-  "news": 65,
-  "key_news": 17,
+  "news": 69,
+  "key_news": 18,
   "questionable": {
-   "n": 33,
+   "n": 40,
    "clv_in_sample": {
-    "bets": 16,
-    "beat_close": 0.125,
-    "se": 0.083,
-    "avg_clv": -0.0229
+    "bets": 20,
+    "beat_close": 0.15,
+    "se": 0.08,
+    "avg_clv": -0.0211
    },
    "clv_blind": {
-    "bets": 17,
-    "beat_close": 0.294,
-    "se": 0.111,
-    "avg_clv": -0.0153
+    "bets": 20,
+    "beat_close": 0.2,
+    "se": 0.089,
+    "avg_clv": -0.0162
    },
    "verdict": "collecting"
   },
   "all": {
-   "n": 65,
-   "avg_news_move": -0.0006,
-   "avg_drift": 0.0047,
-   "drift_same_way": 0.323,
-   "graded": 64,
+   "n": 69,
+   "avg_news_move": -0.0005,
+   "avg_drift": 0.0042,
+   "drift_same_way": 0.348,
+   "graded": 66,
    "in_sample": {
-    "bets": 32,
+    "bets": 33,
     "wins": 11,
-    "flat_roi": -0.2529,
-    "se": 0.1922,
-    "beat_close": 0.031
+    "flat_roi": -0.2756,
+    "se": 0.1876,
+    "beat_close": 0.03
    },
    "blind": {
-    "bets": 32,
-    "wins": 14,
-    "flat_roi": 0.0627,
-    "se": 0.2268,
-    "beat_close": 0.125
+    "bets": 33,
+    "wins": 15,
+    "flat_roi": 0.0881,
+    "se": 0.2213,
+    "beat_close": 0.152
    },
    "all_bets": {
-    "bets": 64,
-    "wins": 25,
-    "flat_roi": -0.0951,
-    "se": 0.1488,
-    "beat_close": 0.078
+    "bets": 66,
+    "wins": 26,
+    "flat_roi": -0.0938,
+    "se": 0.1457,
+    "beat_close": 0.091
    },
    "clv_in_sample": {
-    "bets": 32,
-    "beat_close": 0.031,
-    "se": 0.031,
-    "avg_clv": -0.0288
+    "bets": 34,
+    "beat_close": 0.059,
+    "se": 0.04,
+    "avg_clv": -0.0277
    },
    "clv_blind": {
-    "bets": 33,
-    "beat_close": 0.152,
-    "se": 0.062,
+    "bets": 35,
+    "beat_close": 0.114,
+    "se": 0.054,
     "avg_clv": -0.027
    },
    "verdict": "collecting"
   },
   "key": {
-   "n": 17,
-   "avg_news_move": 0.0002,
-   "avg_drift": 0.0009,
-   "drift_same_way": 0.471,
+   "n": 18,
+   "avg_news_move": 0.0003,
+   "avg_drift": 0.0006,
+   "drift_same_way": 0.5,
    "graded": 17,
    "in_sample": {
     "bets": 8,
@@ -88,16 +88,16 @@
     "beat_close": 0.118
    },
    "clv_in_sample": {
-    "bets": 8,
+    "bets": 9,
     "beat_close": 0.0,
     "se": 0.0,
-    "avg_clv": -0.0229
+    "avg_clv": -0.0276
    },
    "clv_blind": {
     "bets": 9,
     "beat_close": 0.222,
     "se": 0.139,
-    "avg_clv": -0.0237
+    "avg_clv": -0.0188
    },
    "verdict": "collecting"
   }
@@ -228,7 +228,7 @@
  },
  "nhl": {
   "sport": "nhl",
-  "news": 120,
+  "news": 124,
   "key_news": 19,
   "questionable": {
    "n": 25,
@@ -247,43 +247,43 @@
    "verdict": "collecting"
   },
   "all": {
-   "n": 120,
-   "avg_news_move": -0.0017,
-   "avg_drift": -0.0032,
-   "drift_same_way": 0.358,
-   "graded": 110,
+   "n": 124,
+   "avg_news_move": -0.0016,
+   "avg_drift": -0.0029,
+   "drift_same_way": 0.371,
+   "graded": 122,
    "in_sample": {
-    "bets": 55,
-    "wins": 23,
-    "flat_roi": -0.17,
-    "se": 0.1354,
-    "beat_close": 0.091
+    "bets": 61,
+    "wins": 24,
+    "flat_roi": -0.2191,
+    "se": 0.127,
+    "beat_close": 0.115
    },
    "blind": {
-    "bets": 55,
-    "wins": 27,
-    "flat_roi": 0.0315,
-    "se": 0.1492,
-    "beat_close": 0.145
+    "bets": 61,
+    "wins": 32,
+    "flat_roi": 0.1178,
+    "se": 0.1449,
+    "beat_close": 0.098
    },
    "all_bets": {
-    "bets": 110,
-    "wins": 50,
-    "flat_roi": -0.0693,
-    "se": 0.1007,
-    "beat_close": 0.118
+    "bets": 122,
+    "wins": 56,
+    "flat_roi": -0.0507,
+    "se": 0.0972,
+    "beat_close": 0.107
    },
    "clv_in_sample": {
-    "bets": 60,
-    "beat_close": 0.117,
-    "se": 0.041,
-    "avg_clv": -0.0188
+    "bets": 62,
+    "beat_close": 0.129,
+    "se": 0.043,
+    "avg_clv": -0.0184
    },
    "clv_blind": {
-    "bets": 60,
-    "beat_close": 0.117,
-    "se": 0.041,
-    "avg_clv": -0.0199
+    "bets": 62,
+    "beat_close": 0.081,
+    "se": 0.035,
+    "avg_clv": -0.0211
    },
    "verdict": "no edge"
   },
