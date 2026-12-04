@@ -173,6 +173,12 @@ def run_cycle(
     out.published = len(ledger.publish(cards, now))
     if not held:
         daily_lock_dog(ledger, now)
+        for t in ("lock", "dog"):
+            try:  # a log line only: it never stops the board
+                if f := lock_funnel(ledger, now, t):
+                    print(lock_funnel_line(f))
+            except Exception as exc:
+                log.warning("lock funnel failed: %s", exc)
     if d503 and not held:
         _audit(ledger, now, d5_root)
     ledger.withdraw(settings, now)
@@ -306,6 +312,46 @@ def daily_lock_dog(ledger: Ledger, now: datetime) -> list:
                      "but it isn't in a proven spot, so it's tracked, not bet."] + list(e.reasons or [])
         done.append(e)
     return done
+
+
+def lock_funnel(ledger: Ledger, now: datetime, tier: str = "lock") -> dict | None:
+    """Why today has no Lock (or Dog): the daily_lock_dog checks one at a time, on today's open posted
+    moneylines, so the run log says which rule stopped it (Dec 4: the Lock missed 10 of the last 20 days
+    and nothing in the log said why). None when today already has one. Read-only: it changes nothing."""
+    from .ledger import break_even
+
+    taken = ledger.taken_today(now)
+    if tier in taken or f"{tier}_lean" in taken:
+        return None
+    lo, hi = LOCK_RANGE if tier == "lock" else DOG_RANGE
+    today = ledger.day_of(now)
+    steps = [("open moneylines today", lambda e: True),
+             ("in the price range", lambda e: lo <= e.odds <= hi),
+             ("beat break-even", lambda e: e.win_prob > break_even(e.odds)),
+             (f"our number {MIN_GAP * 100:.0f}+ pts over the market",
+              lambda e: e.market_prob is not None and e.win_prob - e.market_prob >= MIN_GAP),
+             ("fit the slot rules", lambda e: _fits_slot(tier, e))]
+    pool = [e for e in ledger.entries.values()
+            if e.units <= 0 and e.tier in ("lean", "early", "value") and not e.player and e.market == "h2h"
+            and e.status == "pending" and e.start > now and ledger.day_of(e.start) == today]
+    counts = {}
+    best = None
+    for name, ok in steps:
+        if name == f"our number {MIN_GAP * 100:.0f}+ pts over the market" and pool:
+            # the closest miss on the gap rule, so the log shows how near it came
+            best = max(pool, key=lambda e: e.win_prob - (e.market_prob or e.win_prob))
+        pool = [e for e in pool if ok(e)]
+        counts[name] = len(pool)
+    return {"tier": tier, "counts": counts,
+            "closest": None if best is None else
+            f"{best.selection} {best.odds:+.0f} (ours {best.win_prob:.0%}, market "
+            f"{(best.market_prob or 0):.0%})"}
+
+
+def lock_funnel_line(f: dict) -> str:
+    name = "Lock" if f["tier"] == "lock" else "Dog"
+    steps = ", ".join(f"{k} {v}" for k, v in f["counts"].items())
+    return f"no {name} yet today: {steps}" + (f"; closest on the gap: {f['closest']}" if f["closest"] else "")
 
 
 def _audit(ledger: Ledger, now: datetime, root: str) -> None:

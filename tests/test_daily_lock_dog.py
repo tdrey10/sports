@@ -166,3 +166,28 @@ def test_paused_props_drop_to_no_money_before_their_game(monkeypatch):
     assert len(_pause_props(led, NOW)) == 1
     e = next(iter(led.entries.values()))
     assert e.units == 0 and e.reasons[0].startswith("No money: the props spot is paused")
+
+
+def test_lock_funnel_says_which_rule_stopped_the_lock_and_changes_nothing():
+    from sportsedge.runner import lock_funnel, lock_funnel_line
+
+    # "a" beats break-even but our number is only 2 pts over the market; "c" is past -170; "e" loses to its price
+    led = _ledger(_lean("a", -130, 0.585, 0.565, 0.02), _lean("c", -200, 0.70, 0.65, 0.05),
+                  _lean("e", -125, 0.50, 0.52, -0.08))
+    before = {e.id: (e.tier, e.status, e.units) for e in led.entries.values()}
+    f = lock_funnel(led, NOW)
+    assert list(f["counts"].values()) == [3, 2, 1, 0, 0]
+    assert "-130" in f["closest"] and "ours 58%" in f["closest"]
+    line = lock_funnel_line(f)
+    assert line.startswith("no Lock yet today") and "3+ pts over the market 0" in line
+    assert {e.id: (e.tier, e.status, e.units) for e in led.entries.values()} == before  # read-only
+    assert daily_lock_dog(led, NOW) == []  # and the promoter agrees: nothing passes
+
+
+def test_lock_funnel_is_quiet_once_today_has_a_lock():
+    from sportsedge.runner import lock_funnel
+
+    led = _ledger(_lean("b", -140, 0.62, 0.57, 0.06))
+    assert lock_funnel(led, NOW)["counts"]["fit the slot rules"] == 1
+    daily_lock_dog(led, NOW)
+    assert lock_funnel(led, NOW) is None
