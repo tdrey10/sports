@@ -103,6 +103,30 @@ def unit_dollars(bankroll: float) -> float:
     return max(1000.0, 0.01 * (bankroll // 50_000) * 50_000)
 
 
+def spot_key(proven: str) -> str:
+    """A proven tag without its grade ("STRONG: 40 upset hangover · dog ML" -> "40 upset hangover · dog ML"), so a
+    spot keeps one CLV record when a rerun moves it between STRONG, PROVEN and CLV."""
+    head, sep, rest = proven.partition(": ")
+    return rest if sep and head in ("STRONG", "PROVEN", "CLV") else proven
+
+
+def _trust(vals: list[float]) -> dict:
+    """CLV record -> trust factor: the average shrunk toward zero (CLV_PRIOR picks of 'no edge'), so one good or
+    bad night barely moves it. 0.0 pauses, 0.5 halves, 1.25 boosts."""
+    n = len(vals)
+    shrunk = sum(vals) / (n + CLV_PRIOR)
+    if n >= 40 and shrunk <= -0.025:
+        factor = 0.0
+    elif n >= 20 and shrunk <= -0.01:
+        factor = 0.5
+    elif n >= 20 and shrunk >= 0.01:
+        factor = 1.25
+    else:
+        factor = 1.0
+    return {"picks": n, "avg_clv": sum(vals) / n, "shrunk": shrunk, "factor": factor,
+            "beat": sum(1 for v in vals if v > 0) / n}
+
+
 @dataclass
 class Entry:
     id: str
@@ -149,6 +173,7 @@ class Entry:
     graded_at: str | None = None
     grade: str = ""  # A+, A, B, C or NO BET when posted (scorecard.py)
     scorecard: dict | None = None
+    proven: str = ""  # the blind test that gave it money (Card.proven), so each proven spot keeps its own CLV
 
     @property
     def start(self) -> datetime:
@@ -403,6 +428,7 @@ class Ledger:
                 close_fair=p.market_prob,
                 grade=card.grade,
                 scorecard=card.scorecard,
+                proven=spot_key(getattr(card, "proven", "") or ""),
             )
             if card.best_rank and card.units > 0 and next_rank <= BEST_BETS:
                 e.best_rank = next_rank
@@ -640,21 +666,19 @@ class Ledger:
                 continue
             kind = "sharp" if e.tier == "sharp" else "props" if e.player else STUDY_MARKET.get(e.market, e.market)
             groups[f"{e.sport}:{kind}"].append(e.clv)
-        out = {}
-        for key, vals in groups.items():
-            n = len(vals)
-            shrunk = sum(vals) / (n + CLV_PRIOR)
-            if n >= 40 and shrunk <= -0.025:
-                factor = 0.0
-            elif n >= 20 and shrunk <= -0.01:
-                factor = 0.5
-            elif n >= 20 and shrunk >= 0.01:
-                factor = 1.25
-            else:
-                factor = 1.0
-            out[key] = {"picks": n, "avg_clv": sum(vals) / n, "shrunk": shrunk, "factor": factor,
-                        "beat": sum(1 for v in vals if v > 0) / n}
-        return out
+        return {key: _trust(vals) for key, vals in groups.items()}
+
+    def spot_clv(self, now: datetime) -> dict[str, dict]:
+        """clv_trust for each proven spot on its own (study of Dec 5): the money picks a proven spot posted, against
+        the closing line. clv_trust can't do this: its moneyline groups are mostly no-unit leans, so they say how the
+        model's leans do, not how a spot that passed its own blind test does. Same shrink and the same bars."""
+        groups: dict[str, list[float]] = defaultdict(list)
+        for e in self.entries.values():
+            if not e.proven or e.units <= 0 or e.tier in LIVE_TIERS or e.status == "void" or e.start > now \
+                    or e.clv is None:
+                continue
+            groups[e.proven].append(e.clv)
+        return {k: _trust(v) for k, v in groups.items()}
 
     def learn_weights(self, min_picks: int = 60) -> dict[str, float]:
         """Learn how much to trust the market vs. the model from graded picks.

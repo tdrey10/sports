@@ -131,6 +131,7 @@ def run_cycle(
         except Exception as exc:  # the proven finder never stops the board
             log.warning("proven spots failed: %s", exc, exc_info=True)
     _hold_questionable(proven_cards + d5_cards, out.scans, d5_root)
+    _pause_losing_spots(proven_cards + d5_cards, ledger.spot_clv(now))
     if not held:
         _pull_neutral_altitude(ledger, out.scans, now)
         _pause_props(ledger, now)
@@ -140,7 +141,7 @@ def run_cycle(
                         ("dog", lambda c: c.pick.market == "h2h" and c.pick.american > 0)):
         if tier not in taken:
             # Owner, Oct 29: the Lock / Dog of the Day is a game played today (a later one is a future lock).
-            pick = next((c for c in proven_cards if is_it(c)
+            pick = next((c for c in proven_cards if is_it(c) and c.units > 0
                          and ledger.day_of(c.pick.commence_time) == ledger.day_of(now)), None)
             if pick:
                 pick.tier = tier
@@ -219,6 +220,27 @@ def _attach_projections(scans: list, settings: Settings, now: datetime, study: d
                 scan.projected[f.event_id] = (f.home_score, f.away_score)
     except Exception as exc:  # a card fact never stops the board; cards fall back to the ratings
         log.warning("projected scores failed: %s", exc)
+
+
+SPOT_PAUSED = ("No money: this proven spot's own picks keep losing to the closing line (we got worse prices than "
+               "the final odds), so it's paused until its numbers come back. Tracked only.")
+
+
+def _pause_losing_spots(cards: list, spot_clv: dict[str, dict]) -> list:
+    """A proven spot whose own money picks keep losing to the close (Ledger.spot_clv factor 0: 40+ picks, shrunk
+    CLV -2.5% or worse) posts with no money, like clv_trust pauses a model bet type. Only ever takes money off."""
+    from .ledger import spot_key
+
+    paused = []
+    for c in cards:
+        if c.units > 0 and getattr(c, "proven", "") \
+                and (spot_clv.get(spot_key(c.proven)) or {}).get("factor") == 0.0:
+            c.units, c.best_rank = 0.0, None
+            if c.tier in ("lock", "dog", "value"):
+                c.tier = "lean"
+            c.reasons = [SPOT_PAUSED] + [r for r in c.reasons if not r.startswith("✅ Money play")]
+            paused.append(c)
+    return paused
 
 
 def _pause_props(ledger: Ledger, now: datetime) -> list:
