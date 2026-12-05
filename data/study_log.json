@@ -735,5 +735,23 @@
   "luck_control": "100 random tenths of all ML, spread and total bets per sport (400 in all) through the same bar: 0 passed, 0 strong; luck alone gives ~0.24 passes across 36 tries at the ~1-in-150 base rate",
   "verdict": "dead: 0 of 36 passed. The market prices a layoff. Rust is real in college hoops but only as a loser: the side off a 7+ day break loses more than the vig on the spread both arms (-7.8% tuning on 841 / -7.0% blind on 880, se 3.2) and lock-price favorites off a layoff lose big (-12.7% on 99 / -25.5% on 105, se 8.3), but betting AGAINST the rusty side only gets back to about the vig (spread -1.3% / -1.7%). College hoops dogs vs a rusty team: -3.7% tuning (206) / +20.0% blind (188, se 8.9), fails tuning. NBA and NHL samples are small (12-106 a cell) and flip between arms; MLB layoffs are almost all the All-Star break (over when both are rested +5.5% / +9.9% on 59 / 84, se 10, noise).",
   "action": "Not wired. Dropped, not to be tweaked. Watch only (no rule): college hoops lock-price favorites coming off the exam break, both arms well under the usual favorite return; if a future Lock study re-tests it on fresh seasons it could become a Lock exclusion like the postseason one (study 47). Code: sportsedge/ruststudy.py (rerunnable, not in the daily run)."
+ },
+ {
+  "date": "2026-12-05",
+  "idea": "Defense travels: does the market price the margin but miss the STYLE? Per team, from earlier games of the same season only: offense = points scored per game / league points per team-game so far - 1, defense = 1 - points allowed per game / league points per team-game. Cuts fixed up front, not tuned: defense-first = defense >= +STYLE and offense <= 0, offense-first = the reverse (STYLE: NFL/NHL/MLB 8%, college football 10%, NBA 3%, college hoops 5%; min games NFL/college football 5, NBA 12, college hoops 10, NHL 15, MLB 20). Tags for the bet side: defense-first, offense-first, defense-first vs offense-first, offense-first vs defense-first, defense-first on the road. Bets: +100..+220 dog ML, -170..-120 lock-price favorite ML, spread side (football, hoops) at the real closing price.",
+  "sports": [
+   "nfl",
+   "ncaaf",
+   "nba",
+   "ncaab",
+   "mlb",
+   "nhl"
+  ],
+  "data": "data/lines/espn/<sport> closing lines, via sportsedge/defstudy.py",
+  "tuning": "seasons through 2021",
+  "blind": "2022 season on, 80 variants",
+  "luck_control": "100 random tenths of all lock/dog ML sides (pooled across sports) through the same bar: 0 passed, 0 strong; luck alone gives ~0.53 passes across 80 tries at the ~1-in-150 base rate",
+  "verdict": "dead: 0 of 80 passed. Defense does not travel in the prices: defensive dogs lose about the vig or worse (MLB -0.9% blind on 805, college hoops -2.7% on 1,011, NHL -9.5% on 255, NBA -16.8% on 308, NFL -30.6% on 70). The only steady signal is a LOSER: offense-first sides in hoops lose more than the vig both arms (NBA spread -7.8% tuning on 1,019 / -7.6% blind on 1,068, se 3; NBA lock-price favorites that are offense-first -14.9% on 160 / -15.0% on 161, se 6.8; college hoops offense-first dogs -13.1% / -12.2%, spread -6.9% / -7.9%). Betting against them only gets back to about the vig (a -7.6% cover side means the other side is ~-1.5% at -110), so no bet. College football defense-first vs offense-first spread +24.2% tuning (54) then -3.5% blind (93): flip-flop.",
+  "action": "Not wired (no units). Dropped, not to be tweaked. Watch only (no rule): NBA lock-price favorites that score their way to wins (offense-first by this cut) ran -15% both arms; if a future Lock study confirms it on fresh seasons it could become a Lock exclusion. Code: sportsedge/defstudy.py (rerunnable, not in the daily run)."
  }
 ]
