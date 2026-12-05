@@ -1,14 +1,14 @@
 {
- "ran_at": "2026-12-05T19:28:37.711911+00:00",
- "fights": 4405,
- "called": 3709,
- "accuracy": 0.5810191426260447,
- "log_loss": 0.6804375317028842,
+ "ran_at": "2026-12-05T19:58:47.803318+00:00",
+ "fights": 4406,
+ "called": 3710,
+ "accuracy": 0.5808625336927223,
+ "log_loss": 0.6804538969171653,
  "calibration": [
   [
-   0.5318233736954214,
-   0.5630998080614203,
-   4168
+   0.5318226564054687,
+   0.5629647397457423,
+   4169
   ],
   [
    0.6213668206820527,
@@ -28,38 +28,9 @@
  "lines_saved": 112,
  "upcoming": [
   {
-   "fight_id": "401936140",
-   "card": "UFC 335: Oliveira vs. Lopes",
-   "date": "2026-12-12T21:00Z",
-   "weight": "Flyweight",
-   "a": "Roque Concei\u00e7\u00e3o",
-   "a_record": "12-3-0",
-   "b": "Nilson Rojas",
-   "b_record": "9-1-0",
-   "model_a": 0.529,
-   "a_fights": 2,
-   "b_fights": 1
-  },
-  {
-   "fight_id": "401936998",
-   "card": "UFC 335: Oliveira vs. Lopes",
-   "date": "2026-12-12T21:00Z",
-   "weight": "W Bantamweight",
-   "a": "Jacqueline Cavalcanti",
-   "a_record": "10-2-0",
-   "b": "Michelle Montague",
-   "b_record": "8-0-0",
-   "model_a": 0.535,
-   "a_fights": 6,
-   "b_fights": 2,
-   "a_ml": 120.0,
-   "b_ml": -142.0,
-   "market_a": 0.437
-  },
-  {
    "fight_id": "401930356",
    "card": "UFC 335: Oliveira vs. Lopes",
-   "date": "2026-12-12T23:00Z",
+   "date": "2026-12-12T22:00Z",
    "weight": "Light Heavyweight",
    "a": "Quentin Pasley",
    "a_record": "4-0-0",
@@ -73,9 +44,38 @@
    "market_a": 0.748
   },
   {
+   "fight_id": "401936140",
+   "card": "UFC 335: Oliveira vs. Lopes",
+   "date": "2026-12-12T22:00Z",
+   "weight": "Flyweight",
+   "a": "Roque Concei\u00e7\u00e3o",
+   "a_record": "12-3-0",
+   "b": "Nilson Rojas",
+   "b_record": "9-1-0",
+   "model_a": 0.529,
+   "a_fights": 2,
+   "b_fights": 1
+  },
+  {
+   "fight_id": "401936998",
+   "card": "UFC 335: Oliveira vs. Lopes",
+   "date": "2026-12-12T22:00Z",
+   "weight": "W Bantamweight",
+   "a": "Jacqueline Cavalcanti",
+   "a_record": "10-2-0",
+   "b": "Michelle Montague",
+   "b_record": "8-0-0",
+   "model_a": 0.535,
+   "a_fights": 6,
+   "b_fights": 2,
+   "a_ml": 120.0,
+   "b_ml": -142.0,
+   "market_a": 0.437
+  },
+  {
    "fight_id": "401937587",
    "card": "UFC 335: Oliveira vs. Lopes",
-   "date": "2026-12-12T23:00Z",
+   "date": "2026-12-13T00:00Z",
    "weight": "Lightweight",
    "a": "Chase Hooper",
    "a_record": "17-5-1",
@@ -91,7 +91,7 @@
   {
    "fight_id": "401937588",
    "card": "UFC 335: Oliveira vs. Lopes",
-   "date": "2026-12-12T23:00Z",
+   "date": "2026-12-13T00:00Z",
    "weight": "Bantamweight",
    "a": "Chris Gutierrez",
    "a_record": "22-7-2",
