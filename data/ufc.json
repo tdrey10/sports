@@ -1,14 +1,14 @@
 {
- "ran_at": "2026-12-05T14:35:55.003984+00:00",
- "fights": 4395,
- "called": 3699,
- "accuracy": 0.5806974858069749,
- "log_loss": 0.6805196761903469,
+ "ran_at": "2026-12-05T15:28:20.547843+00:00",
+ "fights": 4396,
+ "called": 3700,
+ "accuracy": 0.5808108108108108,
+ "log_loss": 0.680503849228819,
  "calibration": [
   [
-   0.5318078086927546,
-   0.5627705627705628,
-   4158
+   0.5318104608176386,
+   0.5628756912719404,
+   4159
   ],
   [
    0.6213668206820527,
@@ -17,138 +17,16 @@
   ]
  ],
  "market": {
-  "bets": 53,
+  "bets": 54,
   "won": 13,
-  "lost": 40,
-  "units": -1.9,
-  "roi": -0.03584905660377358,
-  "se": 0.2516432834137383,
+  "lost": 41,
+  "units": -2.9,
+  "roi": -0.05370370370370369,
+  "se": 0.24758389387655796,
   "proven": false
  },
  "lines_saved": 108,
  "upcoming": [
-  {
-   "fight_id": "401933601",
-   "card": "UFC Fight Night: Adesanya vs Kopylov",
-   "date": "2026-12-05T15:00Z",
-   "weight": "Flyweight",
-   "a": "Bruno Silva",
-   "a_record": "15-9-2",
-   "b": "Jafel Filho",
-   "b_record": "17-5-0",
-   "model_a": 0.458,
-   "a_fights": 11,
-   "b_fights": 7
-  },
-  {
-   "fight_id": "401933602",
-   "card": "UFC Fight Night: Adesanya vs Kopylov",
-   "date": "2026-12-05T15:00Z",
-   "weight": "Light Heavyweight",
-   "a": "Uran Satybaldiev",
-   "a_record": "9-1-0",
-   "b": "Ivan Gnizditskiy",
-   "b_record": "7-0-0",
-   "model_a": 0.507,
-   "a_fights": 2,
-   "b_fights": 0,
-   "a_ml": -148.0,
-   "b_ml": 124.0,
-   "market_a": 0.572
-  },
-  {
-   "fight_id": "401933603",
-   "card": "UFC Fight Night: Adesanya vs Kopylov",
-   "date": "2026-12-05T15:00Z",
-   "weight": "Middleweight",
-   "a": "Marco Tulio",
-   "a_record": "14-3-0",
-   "b": "JunYong Park",
-   "b_record": "19-7-0",
-   "model_a": 0.462,
-   "a_fights": 6,
-   "b_fights": 13
-  },
-  {
-   "fight_id": "401933604",
-   "card": "UFC Fight Night: Adesanya vs Kopylov",
-   "date": "2026-12-05T15:00Z",
-   "weight": "Bantamweight",
-   "a": "Pavel Andrusca",
-   "a_record": "9-0-0",
-   "b": "Mehemmedeli Osmanli",
-   "b_record": "13-2-0",
-   "model_a": 0.564,
-   "a_fights": 1,
-   "b_fights": 1,
-   "a_ml": -135.0,
-   "b_ml": 114.0,
-   "market_a": 0.551
-  },
-  {
-   "fight_id": "401933605",
-   "card": "UFC Fight Night: Adesanya vs Kopylov",
-   "date": "2026-12-05T15:00Z",
-   "weight": "Middleweight",
-   "a": "Modestino Rodrigues",
-   "a_record": "8-1-0",
-   "b": "Matthieu Letho Duclos",
-   "b_record": "11-3-0",
-   "model_a": 0.521,
-   "a_fights": 1,
-   "b_fights": 2,
-   "a_ml": 100.0,
-   "b_ml": -120.0,
-   "market_a": 0.478
-  },
-  {
-   "fight_id": "401933606",
-   "card": "UFC Fight Night: Adesanya vs Kopylov",
-   "date": "2026-12-05T15:00Z",
-   "weight": "Bantamweight",
-   "a": "Abdul Hussein",
-   "a_record": "16-2-0",
-   "b": "Hecher Sosa",
-   "b_record": "15-1-0",
-   "model_a": 0.473,
-   "a_fights": 1,
-   "b_fights": 2,
-   "a_ml": -205.0,
-   "b_ml": 170.0,
-   "market_a": 0.645
-  },
-  {
-   "fight_id": "401936473",
-   "card": "UFC Fight Night: Adesanya vs Kopylov",
-   "date": "2026-12-05T15:00Z",
-   "weight": "Lightweight",
-   "a": "Mateusz R\u0119becki",
-   "a_record": "21-5-0",
-   "b": "Elves Brener",
-   "b_record": "17-6-0",
-   "model_a": 0.513,
-   "a_fights": 10,
-   "b_fights": 7,
-   "a_ml": -142.0,
-   "b_ml": 120.0,
-   "market_a": 0.563
-  },
-  {
-   "fight_id": "401937586",
-   "card": "UFC Fight Night: Adesanya vs Kopylov",
-   "date": "2026-12-05T15:00Z",
-   "weight": "Middleweight",
-   "a": "Anvarbek Daniyalbekov",
-   "a_record": "14-1-0",
-   "b": "Robert Bryczek",
-   "b_record": "18-8-0",
-   "model_a": 0.543,
-   "a_fights": 0,
-   "b_fights": 4,
-   "a_ml": -278.0,
-   "b_ml": 225.0,
-   "market_a": 0.705
-  },
   {
    "fight_id": "401933596",
    "card": "UFC Fight Night: Adesanya vs Kopylov",
@@ -177,9 +55,9 @@
    "model_a": 0.471,
    "a_fights": 1,
    "b_fights": 2,
-   "a_ml": 130.0,
-   "b_ml": -155.0,
-   "market_a": 0.417
+   "a_ml": 136.0,
+   "b_ml": -162.0,
+   "market_a": 0.407
   },
   {
    "fight_id": "401933599",
@@ -193,9 +71,9 @@
    "model_a": 0.576,
    "a_fights": 4,
    "b_fights": 1,
-   "a_ml": 245.0,
-   "b_ml": -305.0,
-   "market_a": 0.278
+   "a_ml": 230.0,
+   "b_ml": -285.0,
+   "market_a": 0.29
   },
   {
    "fight_id": "401933600",
@@ -373,6 +251,19 @@
    "a_ml": 225.0,
    "b_ml": -278.0,
    "market_a": 0.295
+  },
+  {
+   "fight_id": "401938150",
+   "card": "UFC 335: Oliveira vs. Lopes",
+   "date": "2026-12-13T02:00Z",
+   "weight": "Middleweight",
+   "a": "Damian Pinas",
+   "a_record": "11-1-0",
+   "b": "Chris Ewert",
+   "b_record": "7-1-0",
+   "model_a": 0.628,
+   "a_fights": 4,
+   "b_fights": 1
   }
  ],
  "note": "Not proven: UFC bets post only after the blend beats DraftKings' closing lines over 60+ graded fights. Lines have been saved since this was added; ESPN drops UFC odds after each fight, so there is no older history to test on."
