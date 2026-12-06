@@ -10,6 +10,7 @@ import hashlib
 import math
 import json
 import os
+import re
 from collections import defaultdict
 from dataclasses import asdict, dataclass, field, fields
 from datetime import datetime, timedelta
@@ -108,6 +109,32 @@ def spot_key(proven: str) -> str:
     spot keeps one CLV record when a rerun moves it between STRONG, PROVEN and CLV."""
     head, sep, rest = proven.partition(": ")
     return rest if sep and head in ("STRONG", "PROVEN", "CLV") else proven
+
+
+# Money picks posted before Dec 5 carry no proven tag, so spot_clv couldn't see them and a spot's own CLV record
+# started from zero (study of Dec 6: 1 of ~195 money picks tagged). Their money line still names the spot, so these
+# three proven spots (the ones whose money line names the spot; sharp picks keep their own clv_trust group) are read
+# back from it. Only for untagged picks;
+# only ever feeds the pause, which can only take money off.
+_LEGACY_SPOTS = (
+    (("nfl", "totals", "under"), re.compile(r"wind \d+ mph at kickoff: under"), "06 weather totals · under, wind 15+ mph"),
+    (("ncaab", "totals", "over"), re.compile(r"road team visiting altitude"),
+     "College hoops game factors · road team visiting altitude"),
+    ((None, "h2h", None), re.compile(r"got upset as a big favorite last game"),
+     "40 upset hangover · dog ML: own last game was a shock loss"),
+)
+
+
+def legacy_spot(e: "Entry") -> str:
+    """The proven spot an untagged older money pick came from, read from its money line, or ''."""
+    if e.proven or e.units <= 0 or e.player:
+        return e.proven or ""
+    money = next((r for r in (e.reasons or []) if r.startswith("✅ Money play")), "")
+    for (sport, market, side), pattern, key in _LEGACY_SPOTS:
+        if (sport in (None, e.sport) and market == e.market and side in (None, e.side)
+                and money and pattern.search(money)):
+            return key
+    return ""
 
 
 def _trust(vals: list[float]) -> dict:
@@ -674,10 +701,11 @@ class Ledger:
         model's leans do, not how a spot that passed its own blind test does. Same shrink and the same bars."""
         groups: dict[str, list[float]] = defaultdict(list)
         for e in self.entries.values():
-            if not e.proven or e.units <= 0 or e.tier in LIVE_TIERS or e.status == "void" or e.start > now \
+            key = legacy_spot(e)
+            if not key or e.units <= 0 or e.tier in LIVE_TIERS or e.status == "void" or e.start > now \
                     or e.clv is None:
                 continue
-            groups[e.proven].append(e.clv)
+            groups[key].append(e.clv)
         return {k: _trust(v) for k, v in groups.items()}
 
     def learn_weights(self, min_picks: int = 60) -> dict[str, float]:

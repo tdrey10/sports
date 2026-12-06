@@ -66,3 +66,46 @@ def test_a_paused_spot_loses_its_money_and_nothing_else_does():
     assert paused.reasons == [SPOT_PAUSED, "why"]
     assert other.units == 0.5 and halved.units == 0.5 and other.tier == "value"
     assert _pause_losing_spots([other], {}) == [] and other.units == 0.5  # no record yet: untouched
+
+
+def _old_book(n, reason, sport="nfl", market="totals", side="under", fair=0.45, units=1.0):
+    """Money picks from before Dec 5: no proven tag, the spot only in the money line."""
+    L = Ledger()
+    for i in range(n):
+        c = card(make_pick(market=market, side=side, point=None if market == "h2h" else 41.5, american=100,
+                           event_id=f"ev{i}", sport=sport,
+                           market_prob=fair), tier="value", units=units)
+        L.publish([c], NOW)
+    for e in L.entries.values():  # saved before the tag existed
+        e.proven, e.reasons = "", [reason, "why"]
+    return L
+
+
+def test_untagged_older_money_picks_count_for_their_spot():
+    """Bug fix, Dec 6: only 1 of ~195 money picks had a proven tag, so spot_clv started every spot from zero."""
+    after = START + timedelta(hours=1)
+    t = _old_book(40, "✅ Money play · 1u: wind 16 mph at kickoff: under.").spot_clv(after)
+    assert t["06 weather totals · under, wind 15+ mph"]["factor"] == 0.0
+    alt = _old_book(3, "✅ Money play · 1u: A @ B: road team visiting altitude.", sport="ncaab", side="over")
+    assert list(alt.spot_clv(after)) == ["College hoops game factors · road team visiting altitude"]
+    dog = _old_book(2, "✅ Money play · 0.5u: Home got upset as a big favorite last game, and dogs...", sport="nba",
+                    market="h2h", side="home")
+    assert list(dog.spot_clv(after)) == ["40 upset hangover · dog ML: own last game was a shock loss"]
+
+
+def test_untagged_picks_need_the_matching_bet_and_money():
+    after = START + timedelta(hours=1)
+    wind = "✅ Money play · 1u: wind 16 mph at kickoff: under."
+    assert _old_book(5, wind, side="over").spot_clv(after) == {}  # an over is not the wind-under spot
+    assert _old_book(5, wind, sport="ncaaf").spot_clv(after) == {}  # NFL only
+    assert _old_book(5, wind, units=0.0).spot_clv(after) == {}  # leans never count
+    assert _old_book(5, "Lean: wind 16 mph at kickoff: under.").spot_clv(after) == {}  # not the money line
+    assert _old_book(5, "✅ Money play · 1u: some model edge.").spot_clv(after) == {}
+
+
+def test_a_tag_wins_over_the_text():
+    after = START + timedelta(hours=1)
+    L = _old_book(2, "✅ Money play · 1u: wind 16 mph at kickoff: under.")
+    for e in L.entries.values():
+        e.proven = spot_key(SPOT)
+    assert list(L.spot_clv(after)) == [spot_key(SPOT)]
