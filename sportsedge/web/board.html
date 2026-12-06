@@ -547,6 +547,10 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 4px; border-t
         ? `<span class="move-bad">📉 Posted ${pt(e.point)} (${odds(e.odds)}), now ${pt(e.current_point)} (${odds(e.current_odds)}): market moved away from us, better number for you now</span>`
         : `<span class="move-good">📈 Posted ${pt(e.point)} (${odds(e.odds)}), now ${pt(e.current_point)} (${odds(e.current_odds)}): the money's on our side. Best at ${pt(e.point)}; the edge is smaller at this number</span>`;
     }
+    // Dec 6 health check (Thunder posted +116, now -107): a money play from a dog spot was only tested on
+    // underdogs (+100 and up), so once the team turns favorite it's outside the spot, whatever the math says.
+    if (e.units > 0 && e.market === "h2h" && e.odds >= 100 && e.current_odds < 100)
+      return `<span class="move-nobet">🚫 NO BET at this price. Posted ${odds(e.odds)}, now ${odds(e.current_odds)}${path}: this spot was only tested on underdogs, and they're the favorite now. Bet it only at +100 or better</span>`;
     const edgeNow = e.win_prob ? e.win_prob * dec(e.current_odds) - 1 : null;
     const left = fair == null ? "" : edgeNow > 0 ? ` · still value down to ${odds(fair)}` : "";
     if (e.current_odds === e.odds) return `<span class="muted">Line steady at ${odds(e.odds)}${left}</span>`;
