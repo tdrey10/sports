@@ -753,5 +753,22 @@
   "luck_control": "100 random tenths of all lock/dog ML sides (pooled across sports) through the same bar: 0 passed, 0 strong; luck alone gives ~0.53 passes across 80 tries at the ~1-in-150 base rate",
   "verdict": "dead: 0 of 80 passed. Defense does not travel in the prices: defensive dogs lose about the vig or worse (MLB -0.9% blind on 805, college hoops -2.7% on 1,011, NHL -9.5% on 255, NBA -16.8% on 308, NFL -30.6% on 70). The only steady signal is a LOSER: offense-first sides in hoops lose more than the vig both arms (NBA spread -7.8% tuning on 1,019 / -7.6% blind on 1,068, se 3; NBA lock-price favorites that are offense-first -14.9% on 160 / -15.0% on 161, se 6.8; college hoops offense-first dogs -13.1% / -12.2%, spread -6.9% / -7.9%). Betting against them only gets back to about the vig (a -7.6% cover side means the other side is ~-1.5% at -110), so no bet. College football defense-first vs offense-first spread +24.2% tuning (54) then -3.5% blind (93): flip-flop.",
   "action": "Not wired (no units). Dropped, not to be tweaked. Watch only (no rule): NBA lock-price favorites that score their way to wins (offense-first by this cut) ran -15% both arms; if a future Lock study confirms it on fresh seasons it could become a Lock exclusion. Code: sportsedge/defstudy.py (rerunnable, not in the daily run)."
+ },
+ {
+  "date": "2026-12-06",
+  "idea": "Blown leads and big comebacks: a side whose last game this season it led big at halftime and still lost (collapse), or trailed big at halftime and won (comeback), own and opponent's. Read from the archive's first-half scores (MLB: first five innings). Cuts fixed up front, never tuned: big halftime gap NFL/college football 14, NBA 15, college hoops 12, MLB 4 runs. Earlier games only, resets each season. Bets: +100..+220 dog ML, -170..-120 lock-price favorite ML, spread (MLB run line) at the real closing price.",
+  "sports": [
+   "nfl",
+   "ncaaf",
+   "nba",
+   "ncaab",
+   "mlb"
+  ],
+  "data": "data/lines/espn/<sport> closing lines + h1 scores, via sportsedge/blownstudy.py (NHL archive has no period scores: untestable)",
+  "tuning": "seasons through 2021",
+  "blind": "2022 season on, 59 variants",
+  "luck_control": "100 random tenths of all dog/lock/spread bets (pooled across sports) through the same bar: 0 passed, 0 strong; luck alone gives ~0.4 passes across 59 tries at the ~1-in-150 base rate",
+  "verdict": "dead: 0 of 59 passed. The market prices a blown lead or a comeback. Biggest samples lose about the vig both arms (college hoops spread, own last game a collapse +0.5% tuning on 171 / -3.4% blind on 234; comeback -7.4% / -5.6% on 247; MLB run line after a comeback -7.5% / -8.3% on 125). NBA spread flip-flops: own collapse +2.1% tuning (75) then -22.8% blind (94), own comeback -16.8% then +11.1%: noise, opposite signs. Football and the dog/lock moneyline cells are too thin (2-60 bets a side).",
+  "action": "Not wired (no units). Dropped, not to be tweaked. Code: sportsedge/blownstudy.py (rerunnable, not in the daily run)."
  }
 ]
