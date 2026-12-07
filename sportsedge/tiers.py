@@ -314,15 +314,20 @@ def build_cards(
     daily_min: int = DAILY_MIN,
     posted_events: set[str] | None = None,
     live_dog=None,
+    card_scans: list[SportScan] | None = None,
 ) -> list[Card]:
     """``taken_today`` holds day-level tiers (lock/dog/prop) already published
     today, so a Lock of the Day is never swapped out mid-day. ``live_dog`` (a test on a pick, e.g.
-    "plays today"), when given, asks for today's best live dog on the board (see live_dog_pick)."""
+    "plays today"), when given, asks for today's best live dog on the board (see live_dog_pick).
+    ``card_scans`` are sports another board runs (the D503 board's six US sports): their sides feed
+    ONLY the daily card fill, never a value, early, lean, Lock or Dog pick from this board."""
     taken = set(taken_today or ())
     by_event: dict[str, SportScan] = {}
     game: list[Pick] = []
     props: list[Pick] = []
     every: list[Pick] = []  # every game-line side, backed or not: only for the daily Lock fallback
+    card_game: list[Pick] = []  # card_scans sides that pass the same checks as ``game``
+    card_every: list[Pick] = []
     for scan in scans:
         for ev_id in scan.contexts:
             by_event[ev_id] = scan
@@ -330,12 +335,20 @@ def build_cards(
         # Only bets backed by a blind test: no maybes on the board.
         game.extend(p for p in scan.picks if not p.is_prop and backed(p, settings) and not overreach(p))
         props.extend(p for p in scan.picks if p.is_prop and backed(p, settings))
+    for scan in card_scans or ():
+        for ev_id in scan.contexts:
+            by_event.setdefault(ev_id, scan)
+        card_every.extend(p for p in scan.picks if not p.is_prop and not overreach(p))
+        card_game.extend(p for p in scan.picks if not p.is_prop and backed(p, settings) and not overreach(p))
 
     # No bet on a game where either team's injury report is unknown; those picks can
     # still show as leans (no units), so they are tracked.
     unknown = {
-        ev_id for scan in scans for ev_id, ctx in scan.contexts.items() if ctx.injuries_unknown
+        ev_id for scan in list(scans) + list(card_scans or ()) for ev_id, ctx in scan.contexts.items()
+        if ctx.injuries_unknown
     }
+    every_seen = every + card_every  # for the daily card's log line, unknown-injury games included
+    card_game = [p for p in card_game if p.event_id not in unknown and verified(p)]
     blocked = [p for p in game + props if p.event_id in unknown]
     # The owner's rule: injuries unknown, no bet. Those games post nothing at all (not even a lean).
     every = [p for p in every if p.event_id not in unknown]
@@ -510,7 +523,7 @@ def build_cards(
         have = posted_today + sum(1 for _, p in chosen if p.commence_time <= soon_cut)
         covered = {p.event_id for _, p in chosen} | set(posted_events or ())
         fill = [
-            p for p in game
+            p for p in game + card_game
             if p.event_id not in covered and p.commence_time <= soon_cut and not p.warnings
             and settings.max_favorite <= p.american <= DAILY_MAX_DOG and p.win_prob >= LEGIT_MIN_WIN
             and p.ev >= DAILY_FLOOR_EV and p.market_prob is not None and not favorite_overreach(p)
@@ -525,7 +538,7 @@ def build_cards(
         from collections import Counter
 
         why = Counter()
-        for p in every:
+        for p in every_seen:
             if p.commence_time > soon_cut or p.event_id in covered:
                 continue
             why[(p.sport, "unknown injuries" if p.event_id in unknown else "warning" if p.warnings

@@ -157,8 +157,10 @@ def run_cycle(
     cards = [] if held else proven_cards + [c for c in d5_cards if not (c.units == 0 and c.pick.event_id in proven_events)] + [
         gate(c) for c in build_cards(
             legacy_scans, settings, now, taken_today=taken, best_taken=best_taken,
-            posted_today=ledger.posted_today(now), posted_events=ledger.open_events(now),
+            posted_today=ledger.posted_today(now) + _new_today(ledger, proven_cards + d5_cards, now),
+            posted_events=ledger.open_events(now) | {c.pick.event_id for c in proven_cards + d5_cards},
             live_dog=_live_dog_wanted(ledger, now),
+            card_scans=[s for s in out.scans if not any(s is k for k in legacy_scans)],
         )]
     if not held:
         # Owner, Oct 25: shop every new money moneyline across the US books before it posts.
@@ -281,6 +283,19 @@ def _pull_neutral_altitude(ledger: Ledger, scans, now: datetime) -> list:
 LOCK_RANGE = (LOCK_MIN_ODDS, LOCK_MAX_ODDS)
 MIN_GAP = 0.03  # owner, Nov 24 ("wins, not guesses"): our number 3+ points over the book's, or no Lock / Dog
 DOG_RANGE = (DOG_MIN_ODDS, DOG_MAX_ODDS)
+
+
+def _new_today(ledger: Ledger, cards: list, now: datetime, hours: float = 24) -> int:
+    """This run's new cards that will count toward today's board once published (Ledger.posted_today's
+    rules: games in the next ``hours``, no early value, no live bets), so the daily card doesn't
+    overfill on a run where the D503 board or the proven finder is posting too."""
+    from .ledger import entry_id
+    from .tiers import LIVE_TIERS
+
+    cut = now + timedelta(hours=hours)
+    return len({entry_id(c.pick) for c in cards
+                if entry_id(c.pick) not in ledger.entries and c.tier != "early" and c.tier not in LIVE_TIERS
+                and c.pick.commence_time <= cut})
 
 
 def _live_dog_wanted(ledger: Ledger, now: datetime):

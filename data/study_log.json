@@ -770,5 +770,23 @@
   "luck_control": "100 random tenths of all dog/lock/spread bets (pooled across sports) through the same bar: 0 passed, 0 strong; luck alone gives ~0.4 passes across 59 tries at the ~1-in-150 base rate",
   "verdict": "dead: 0 of 59 passed. The market prices a blown lead or a comeback. Biggest samples lose about the vig both arms (college hoops spread, own last game a collapse +0.5% tuning on 171 / -3.4% blind on 234; comeback -7.4% / -5.6% on 247; MLB run line after a comeback -7.5% / -8.3% on 125). NBA spread flip-flops: own collapse +2.1% tuning (75) then -22.8% blind (94), own comeback -16.8% then +11.1%: noise, opposite signs. Football and the dog/lock moneyline cells are too thin (2-60 bets a side).",
   "action": "Not wired (no units). Dropped, not to be tweaked. Code: sportsedge/blownstudy.py (rerunnable, not in the daily run)."
+ },
+ {
+  "date": "2026-12-07",
+  "idea": "Last year's reputation: early in a new season, does the market still price teams off LAST season's record? Last regular-season win % from the archive (previous season, 10+ games, playoffs excluded). Cuts fixed up front, never tuned: top = .650+ (NHL .600, MLB .580), bottom = .350 or worse (NHL .400, MLB .420); early = both teams within their first 4 games (NFL, college football), 8 (college hoops), 15 (NBA, NHL) or 25 (MLB) of the regular season. Spots for the bet side: own team was last year's top / bottom team, opponent was. Bets: +100..+220 dog ML, -170..-120 lock-price favorite ML, spread (MLB/NHL run/puck line) at the real closing price.",
+  "sports": [
+   "nfl",
+   "ncaaf",
+   "nba",
+   "ncaab",
+   "mlb",
+   "nhl"
+  ],
+  "data": "data/lines/espn/<sport> closing lines 2018+ (2016-2017 only feed last season's records), via sportsedge/reputestudy.py",
+  "tuning": "seasons through 2021",
+  "blind": "2022 season on, 72 variants",
+  "luck_control": "100 random tenths of all early-season dog/lock/spread bets (pooled across sports) through the same bar: 0 passed, 0 strong; luck alone gives ~0.5 passes across 72 tries at the ~1-in-150 base rate",
+  "verdict": "dead: 0 of 72 passed. The market doesn't hang on to last year. Fading last year's top teams loses like everything else: college hoops spread on the side facing a top team -4.5% tuning (1,504) / -1.8% blind (2,121), NBA spread vs a top team -0.8% / -0.4% (260). Backing last year's bottom teams is break-even at best (college hoops spread -0.3% / +0.2% on 1,324 blind, MLB dogs +0.7% / -10.2% on 456). The only consistent signal is a LOSER: backing last year's top college hoops team on the spread early (-4.6% / -7.2% on 2,121, se 2.1) and laying it against a bottom team (-8.7% / -9.0% on 1,324) lose more than the vig, but its mirror sides only break even, so there's nothing to bet. Flip-flops elsewhere (college football dog vs a bottom team +37.5% on 34 tuning, -38.7% on 67 blind; NFL dog of a top team +58.4% on 21, +4.9% on 24) are small-sample noise.",
+  "action": "Not wired (no units). Dropped, not to be tweaked. Code: sportsedge/reputestudy.py (rerunnable, not in the daily run)."
  }
 ]
