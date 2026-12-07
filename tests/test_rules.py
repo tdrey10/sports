@@ -537,3 +537,75 @@ def test_no_pick_is_ever_unverified():
     engine = Engine(provider, Settings(), now=provider.now)
     scans = [engine.scan(c, props=True) for c in resolve("nba,nhl,mlb")]
     assert all(verified(c.pick) for c in build_cards(scans, engine.settings, provider.now))
+
+
+def test_daily_card_fills_from_sports_another_board_runs_but_only_as_card_leans(capsys):
+    """Bug fix Dec 7: the D503 board runs the six US sports, so the old board (where the daily card
+    lives) only saw soccer and a 7-pick Monday couldn't add one NBA/NHL side. ``card_scans`` feeds
+    their sides to the daily card fill only: no value, early or lean pick of its own, never units."""
+    provider = SampleProvider(seed=5)
+    settings = Settings(min_ev=0.5, show_leans=False, daily_lock=False, daily_heads=False)
+    engine = Engine(provider, settings, now=provider.now)
+    scans = [engine.scan(c) for c in resolve("nba,nhl,mlb")]
+    alone = build_cards(scans, settings, provider.now, posted_today=0)
+    assert not build_cards([], settings, provider.now, posted_today=0)  # the old bug: nothing to fill from
+    via_card = build_cards([], settings, provider.now, posted_today=0, card_scans=scans)
+    assert via_card
+    assert {(c.pick.event_id, c.pick.side, c.pick.market) for c in via_card} \
+        == {(c.pick.event_id, c.pick.side, c.pick.market) for c in alone if c.reasons[0].startswith("Daily card")}
+    assert all(c.tier == "lean" and c.units == 0 and c.reasons[0].startswith("Daily card") for c in via_card)
+    # A game another board already posted this run is covered: never a second pick on it.
+    taken = {c.pick.event_id for c in via_card}
+    again = build_cards([], settings, provider.now, posted_today=0, card_scans=scans, posted_events=taken)
+    assert not {c.pick.event_id for c in again} & taken
+    # With a full card nothing is added, and value picks from card_scans never post even with a big board.
+    assert not build_cards([], Settings(), provider.now, posted_today=8, card_scans=scans)
+
+
+def test_daily_card_log_counts_games_with_unknown_injuries(capsys):
+    """Bug fix Dec 7: unknown-injury games were dropped before the daily card's log counted them, so
+    the 'unknown injuries' reason could never show and a thin card had no explanation."""
+    provider = SampleProvider(seed=5)
+    settings = Settings(min_ev=0.5, show_leans=False, daily_lock=False, daily_heads=False)
+    engine = Engine(provider, settings, now=provider.now)
+    scans = [engine.scan(c) for c in resolve("nba")]
+    for ctx in scans[0].contexts.values():
+        ctx.injuries_unknown = [ctx.home]
+    capsys.readouterr()
+    cards = build_cards([], settings, provider.now, posted_today=0, card_scans=scans)
+    assert not cards  # the owner's rule: no report, no post at all
+    assert "nba unknown injuries" in capsys.readouterr().out
+
+
+def test_new_today_counts_only_new_cards_that_join_todays_board():
+    from datetime import timedelta
+
+    from sportsedge.ledger import Ledger
+    from sportsedge.runner import _new_today
+    from tests.test_ledger import START, card, make_pick
+
+    L = Ledger()
+    soon = card(make_pick(event_id="g1"))
+    later = card(make_pick(event_id="g2"))
+    later.pick.commence_time = START + timedelta(days=3)
+    early = card(make_pick(event_id="g3"))
+    early.tier = "early"
+    now = soon.pick.commence_time - timedelta(hours=2)
+    assert _new_today(L, [soon, later, early], now) == 1
+    L.publish([soon], now)
+    assert _new_today(L, [soon], now) == 0  # already on the board: posted_today counts it
+
+
+def test_run_cycle_on_the_d503_engine_fills_the_daily_card_from_us_sports():
+    """Bug fix Dec 7, end to end: on the D503 engine a thin US board still gets its daily card leans."""
+    from sportsedge.ledger import Ledger
+    from sportsedge.runner import run_cycle
+
+    provider = SampleProvider(seed=5)
+    L = Ledger()
+    settings = Settings()
+    assert settings.engine == "d503"
+    run_cycle(provider, resolve("nba,nhl,mlb"), L, settings, provider.now)
+    card = [e for e in L.entries.values() if e.reasons and e.reasons[0].startswith("Daily card")]
+    assert card and all(e.units == 0 and e.tier == "lean" and e.sport in ("nba", "nhl", "mlb") for e in card)
+    assert len({e.event_id for e in card}) == len(card)
