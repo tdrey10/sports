@@ -788,5 +788,21 @@
   "luck_control": "100 random tenths of all early-season dog/lock/spread bets (pooled across sports) through the same bar: 0 passed, 0 strong; luck alone gives ~0.5 passes across 72 tries at the ~1-in-150 base rate",
   "verdict": "dead: 0 of 72 passed. The market doesn't hang on to last year. Fading last year's top teams loses like everything else: college hoops spread on the side facing a top team -4.5% tuning (1,504) / -1.8% blind (2,121), NBA spread vs a top team -0.8% / -0.4% (260). Backing last year's bottom teams is break-even at best (college hoops spread -0.3% / +0.2% on 1,324 blind, MLB dogs +0.7% / -10.2% on 456). The only consistent signal is a LOSER: backing last year's top college hoops team on the spread early (-4.6% / -7.2% on 2,121, se 2.1) and laying it against a bottom team (-8.7% / -9.0% on 1,324) lose more than the vig, but its mirror sides only break even, so there's nothing to bet. Flip-flops elsewhere (college football dog vs a bottom team +37.5% on 34 tuning, -38.7% on 67 blind; NFL dog of a top team +58.4% on 21, +4.9% on 24) are small-sample noise.",
   "action": "Not wired (no units). Dropped, not to be tweaked. Code: sportsedge/reputestudy.py (rerunnable, not in the daily run)."
+ },
+ {
+  "date": "2026-12-08",
+  "idea": "Quick turnaround: the HOURS between a team's last start and this one, not the rest days (rest days were tested 10-17 and 10-28). MLB night game then day game, and NBA/NHL/college hoops back-to-backs where the second game starts under 24h after the first. Cuts fixed up front, never tuned: tight = 12 to under 20h between starts (MLB) or 12 to under 24h (NBA, NHL, college hoops); doubleheaders (under 12h) left out; rested = 40h+. Spots for the bet side: own team tight, opponent tight, own tight vs a rested opponent, opponent tight vs own rested. Bets: +100..+220 dog ML, -170..-120 lock-price favorite ML, spread (MLB/NHL run/puck line) at the real closing price, and over/under when either team is tight.",
+  "sports": [
+   "nba",
+   "ncaab",
+   "mlb",
+   "nhl"
+  ],
+  "data": "data/lines/espn/<sport> closing lines 2018+, via sportsedge/turnstudy.py",
+  "tuning": "seasons 2018-2021",
+  "blind": "2022 season on, 56 variants",
+  "luck_control": "100 random tenths of all bets in the four sports through the same bar: 0 passed, 0 strong; luck alone gives ~0.4 passes across 56 tries at the ~1-in-150 base rate",
+  "verdict": "dead: 2 of 56 passed, and they are one spot counted twice (the second is a subset of the first): NHL lock-price favorite vs an opponent on a quick turnaround, +0.6% tuning (109 bets) / +7.5% blind (125, se 7.4, clears by 0.1 pt), and the same with own team rested +2.0% (67) / +11.5% (92, se 8.6). Tuning profit is far under 1 SE and season by season it swings from -21% to +42% (2018 +13.6, 2019 -20.2, 2020 +42.4, 2021 -7.6, 2022 +4.4, 2023 +15.8, 2024 -21.2, 2025 +21.3), so it's noise, about what luck gives. Everything else is priced: MLB night-then-day sides lose about the vig on 1,800+ blind dogs (-2.9% / -3.1%) and 4,577 run lines (-3.8% / -4.0%); NBA and college hoops tired sides and their opponents lose the vig both ways; NHL dogs on a quick turnaround lose more than the vig (-12.5% tuning / -12.1% blind on 223) but the favorite side of that same game only passes by a hair. Totals: MLB over after a night-then-day -5.4% / -10.5% (2,298) and the under +2.2% blind but -2.7% tuning.",
+  "action": "Not wired (no units). Dropped, not to be tweaked. Code: sportsedge/turnstudy.py (rerunnable, not in the daily run)."
  }
 ]
