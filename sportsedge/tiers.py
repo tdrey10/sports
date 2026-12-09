@@ -3,6 +3,7 @@ early value plays and leans, each with a Kelly-based unit size."""
 
 from __future__ import annotations
 
+import re
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timedelta
 
@@ -702,6 +703,17 @@ def build_cards(
 
 
 NO_PROOF = "No money on this one: this kind of bet hasn't proven it makes money yet. We only bet spots that already have."
+# Bug fix Dec 9: the D503 board writes the stake into the card's label line ("Lock of the Day · 0.5u (thin edge)"),
+# and gate() took the units to 0 but left that line, so 80 no-money picks (Locks and Dogs of the Day among them) told
+# the reader to stake 0.5u or 1u. A no-unit card's label line now says "no units".
+_STAKE_LINE = re.compile(r"^(.*?) · \d+(?:\.\d+)?u(?: \(thin edge\))?$")
+
+
+def clear_stake_text(reasons: list[str], units: float) -> list[str]:
+    """A card with no units never shows a stake: 'Dog of the Day · 1u' -> 'Dog of the Day · no units'."""
+    if (units or 0) > 0:
+        return reasons
+    return [_STAKE_LINE.sub(r"\1 · no units", r) if isinstance(r, str) else r for r in reasons]
 
 
 def gate(card: Card) -> Card:
@@ -713,6 +725,7 @@ def gate(card: Card) -> Card:
             card.tier = "lean"
         if NO_PROOF not in card.reasons:
             card.reasons.insert(0, NO_PROOF)
+    card.reasons = clear_stake_text(card.reasons, card.units)
     from datetime import datetime, timezone
 
     from .scorecard import attach

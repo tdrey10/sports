@@ -103,3 +103,43 @@ def test_a_spot_luck_could_explain_gets_no_money(tmp_path):
         {"market": "moneyline dog", "variant": "fade: off an upset win as a dog", "verdict": "PROVEN",
          "blind": {"bets": 167, "flat_roi": 0.15, "se": 0.108}}]}}))
     assert proven.passed(tmp_path) == []
+
+
+def test_gate_clears_the_stake_line_on_a_no_unit_card():
+    # Bug fix Dec 9: "Lock of the Day · 0.5u (thin edge)" stayed on the card after gate() took the units to 0.
+    c = card(tier="dog", units=0.5)
+    c.reasons = ["Dog of the Day · 0.5u (thin edge)", "We give them a 48% chance to win."]
+    g = gate(c)
+    assert g.units == 0.0 and "Dog of the Day · no units" in g.reasons
+    assert not any("0.5u" in r for r in g.reasons)
+    kept = card(proven_tag="STRONG: test")
+    kept.reasons = ["Lock of the Day · 1u"]
+    assert gate(kept).reasons == ["Lock of the Day · 1u"]  # a money card keeps its stake
+
+
+def test_clear_stake_text_only_touches_label_lines():
+    from sportsedge.tiers import clear_stake_text
+
+    rs = ["🔍 Gap play · 1u", "⏰ Early value play · 0.5u", "Sized at ½ unit: blah", "He went 3-1 · 2u last week then lost"]
+    assert clear_stake_text(rs, 0.0) == ["🔍 Gap play · no units", "⏰ Early value play · no units",
+                                         "Sized at ½ unit: blah", "He went 3-1 · 2u last week then lost"]
+    assert clear_stake_text(rs, 1.0) == rs
+    assert clear_stake_text(["Dog of the Day · 1u"], None) == ["Dog of the Day · no units"]  # never crashes a load
+
+
+def test_ledger_load_clears_old_stake_lines(tmp_path):
+    import json
+    from datetime import datetime, timezone
+
+    from sportsedge.ledger import Ledger
+
+    led = Ledger()
+    led.publish([card(tier="lean", units=0.0, best=None)], datetime(2026, 12, 9, 12, tzinfo=timezone.utc))
+    path = tmp_path / "l.json"
+    led.save(path)
+    data = json.loads(path.read_text())
+    assert len(data["entries"]) == 1
+    data["entries"][0]["reasons"] = ["Lock of the Day · 0.5u (thin edge)", "r"]  # saved before the fix
+    path.write_text(json.dumps(data))
+    (e,) = Ledger.load(path).entries.values()
+    assert e.units == 0 and e.reasons == ["Lock of the Day · no units", "r"]
