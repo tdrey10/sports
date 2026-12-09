@@ -804,5 +804,19 @@
   "luck_control": "100 random tenths of all bets in the four sports through the same bar: 0 passed, 0 strong; luck alone gives ~0.4 passes across 56 tries at the ~1-in-150 base rate",
   "verdict": "dead: 2 of 56 passed, and they are one spot counted twice (the second is a subset of the first): NHL lock-price favorite vs an opponent on a quick turnaround, +0.6% tuning (109 bets) / +7.5% blind (125, se 7.4, clears by 0.1 pt), and the same with own team rested +2.0% (67) / +11.5% (92, se 8.6). Tuning profit is far under 1 SE and season by season it swings from -21% to +42% (2018 +13.6, 2019 -20.2, 2020 +42.4, 2021 -7.6, 2022 +4.4, 2023 +15.8, 2024 -21.2, 2025 +21.3), so it's noise, about what luck gives. Everything else is priced: MLB night-then-day sides lose about the vig on 1,800+ blind dogs (-2.9% / -3.1%) and 4,577 run lines (-3.8% / -4.0%); NBA and college hoops tired sides and their opponents lose the vig both ways; NHL dogs on a quick turnaround lose more than the vig (-12.5% tuning / -12.1% blind on 223) but the favorite side of that same game only passes by a hair. Totals: MLB over after a night-then-day -5.4% / -10.5% (2,298) and the under +2.2% blind but -2.7% tuning.",
   "action": "Not wired (no units). Dropped, not to be tweaked. Code: sportsedge/turnstudy.py (rerunnable, not in the daily run)."
+ },
+ {
+  "date": "2026-12-09",
+  "idea": "Tennis surface switches and surface specialists. (1) Switch: a player's FIRST match of a tournament when his previous tournament (within 35 days) was on a different surface (hard/clay/grass), against an opponent whose previous tournament was on this surface ('settled'); both sides bet. (2) Specialist: earlier career win % on this surface minus earlier overall win % of +10 pts or more (specialist) or -10 or less (weak), with 20+ earlier matches on the surface and 40+ overall; own and opponent. Cuts fixed up front, never tuned. Bets at the Pinnacle closing price, -170 to +300, as dog (+100..+300), favorite (-170..-101) and any price in range, ATP, WTA and both tours pooled.",
+  "sports": [
+   "tennis_atp",
+   "tennis_wta"
+  ],
+  "data": "data/lines/tennis/hist_odds.csv.gz (tennis-data.co.uk results + Pinnacle closing odds, 2012-2026, ~69k matches), via sportsedge/surfacestudy.py",
+  "tuning": "seasons 2012-2019",
+  "blind": "2021 season on (2020 COVID tour left out), 54 variants",
+  "luck_control": "100 random tenths of all bets through the same bar: 0 passed, 0 strong; luck alone gives ~0.4 passes across 54 tries at the ~1-in-150 base rate",
+  "verdict": "dead: 0 of 54 passed. The market prices surface. The one that looked good in tuning, backing a DOG who is a surface specialist (+11.1% on 571 tuning bets, se 5.6), flipped to -3.8% blind (478, se 5.8): a tuning fluke. Switching surfaces isn't a fade either: the switcher's side lost -6.4% blind (741) and the settled opponent's side lost -8.8% blind (805), i.e. both sides of those matches lose about the vig plus noise, nothing to bet. Opponent weak on the surface is the worst cell (-8.6% tuning / -9.6% blind on 764): backing a player because the other guy hates the surface is a loser.",
+  "action": "Not wired (no units). Dropped, not to be tweaked. Code: sportsedge/surfacestudy.py (rerunnable, not in the daily run)."
  }
 ]

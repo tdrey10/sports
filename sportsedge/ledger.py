@@ -28,7 +28,7 @@ from .models.ratings import GameResult
 from .odds import american_to_decimal
 from .sports import SPORTS
 from .parlays import DABBLE_SIZES, SIZES as PARLAY_SIZES, Parlay, build as build_parlays, settle
-from .tiers import BEST_BETS, LIVE_TIERS, Card, gate
+from .tiers import BEST_BETS, LIVE_TIERS, Card, clear_stake_text, gate
 
 DAY_TIERS = ("lock", "dog", "prop")
 
@@ -277,6 +277,8 @@ class Ledger:
         data = json.loads(path.read_text())
         names = {f.name for f in fields(Entry)}
         entries = [Entry(**{k: v for k, v in e.items() if k in names}) for e in data.get("entries", [])]
+        for e in entries:  # bug fix Dec 9: older no-unit picks still showed a stake (tiers.clear_stake_text)
+            e.reasons = clear_stake_text(list(e.reasons or []), e.units)
         # Ledgers saved before the D503 sizing started from $1,000 (1u = $10): they move to $100,000.
         kw.setdefault("start_bankroll", max(data.get("start_bankroll", BANKROLL_START), BANKROLL_START))
         ledger = cls(entries, **kw)
