@@ -54,6 +54,12 @@ def load_rows(path: Path) -> list[dict]:
     return rows
 
 
+def event_key(r: dict) -> tuple:
+    """One tournament: its name and season. The archive's date is the MATCH date, so (date, name)
+    would make every round a new tournament (bug fixed 2026-12-10)."""
+    return (r.get("tourney", "").strip(), str(r.get("season", "")).strip())
+
+
 def surface(r: dict) -> str:
     return (r.get("surface") or "Hard").strip() or "Hard"
 
@@ -128,7 +134,7 @@ def run(path: Path, random_n: int = 100, seed: int = 67) -> dict:
     for r in rows:
         tour, w, l = r["tour"], r["winner"].strip(), r["loser"].strip()
         surf, day = surface(r), date.fromisoformat(r["date"][:10])
-        event = (r["date"], r.get("tourney", ""))
+        event = event_key(r)
         st = {w: hist.state(tour, w, event, surf, day), l: hist.state(tour, l, event, surf, day)}
         arm = _arm(int(r["season"]))
         pw, pl = _f(r.get("psw")), _f(r.get("psl"))
