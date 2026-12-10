@@ -53,3 +53,17 @@ def test_run_tiny_file_counts_bets_without_peeking(tmp_path):
     # A switched clay -> grass; C has no recent tournament, so "settled" is unknown and no switch spot fires
     assert not any("switched" in v for _, v in rows)
     assert res["control"]["spots"] <= 3
+
+
+def test_later_rounds_of_the_same_tournament_are_not_a_new_tournament():
+    """Bug fixed 2026-12-10: the archive's date is the MATCH date, so keying a tournament on
+    (date, name) made every round look like a new tournament and counted it as 'settled'."""
+    r1 = dict(tourney="Grass Open", season="2024", date="2024-06-10")
+    r2 = dict(tourney="Grass Open", season="2024", date="2024-06-12")
+    assert S.event_key(r1) == S.event_key(r2)
+    assert S.event_key(r1) != S.event_key(dict(r1, season="2025"))
+    h = S.History()
+    h.add("atp", "A", ("Clay Open", "2024"), "Clay", date(2024, 6, 1), True)
+    assert h.state("atp", "A", S.event_key(r1), "Grass", date(2024, 6, 10))["switch"] == "switched"
+    h.add("atp", "A", S.event_key(r1), "Grass", date(2024, 6, 10), True)
+    assert h.state("atp", "A", S.event_key(r2), "Grass", date(2024, 6, 12))["switch"] is None  # 2nd round
