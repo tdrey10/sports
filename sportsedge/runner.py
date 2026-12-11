@@ -12,7 +12,8 @@ from .edge import Settings
 from .engine import Engine, SportScan
 from .ledger import Ledger
 from .sports import SPORTS, SportConfig
-from .tiers import BEST_BETS, DOG_MAX_ODDS, DOG_MIN_ODDS, LOCK_MAX_ODDS, LOCK_MIN_ODDS, build_cards, gate, past_dog_cap
+from .tiers import (BEST_BETS, DOG_FLOOR_WIN, DOG_MAX_ODDS, DOG_MIN_ODDS, LOCK_MAX_ODDS, LOCK_MIN_ODDS, build_cards,
+                    gate, is_lock_price, past_dog_cap)
 
 log = logging.getLogger(__name__)
 
@@ -122,6 +123,7 @@ def run_cycle(
     # Owner, Oct 25: only bets that passed a blind test get money. Every card without one goes to 0u
     # (a Lock or Dog without one is a lean); the proven spots on today's games carry the units.
     d5_cards = [gate(c) for c in d5_cards]
+    off_slot(d5_cards)  # the D503 Lock runs -150 to +125: outside the owner's Lock range it isn't the Lock
     proven_cards: list = []
     if not held:
         from . import proven
@@ -137,8 +139,8 @@ def run_cycle(
         _pause_props(ledger, now)
     taken = set(ledger.taken_today(now)) | {c.tier for c in d5_cards if c.tier in ("lock", "dog") and c.units > 0}
     # The Lock and Dog come from proven bets only: the best proven favorite and the best proven dog.
-    for tier, is_it in (("lock", lambda c: c.pick.market == "h2h" and c.pick.american < 0),
-                        ("dog", lambda c: c.pick.market == "h2h" and c.pick.american > 0)):
+    for tier in ("lock", "dog"):
+        is_it = lambda c, t=tier: slot_ok(t, c.pick)  # noqa: E731  (the owner's Lock / Dog ranges, Dec 11 fix)
         if tier not in taken:
             # Owner, Oct 29: the Lock / Dog of the Day is a game played today (a later one is a future lock).
             pick = next((c for c in proven_cards if is_it(c) and c.units > 0
@@ -316,6 +318,38 @@ def _fits_slot(tier: str, e) -> bool:
     if tier == "dog":
         return (e.win_prob or 0) >= DOG_FLOOR_WIN
     return not (e.sport in FOOTBALL and e.model_prob - e.market_prob >= FAVORITE_OVERREACH)
+
+
+def slot_ok(tier: str, pick) -> bool:
+    """Can this pick wear the Lock / Dog label? The owner's ranges: the Lock is a moneyline favorite from -170 to
+    -120 (tiers.is_lock_price, which also bars a football favorite only our model likes), the Dog a +100 to +220
+    moneyline dog we give a real shot (40%+, tiers.DOG_FLOOR_WIN). Bug fix, Dec 11: the proven-card promoter took
+    ANY proven favorite as the Lock (a -105 could be it) and any proven dog as the Dog (a +280 at 30% could be it)."""
+    if tier == "lock":
+        return is_lock_price(pick)
+    return (pick.market == "h2h" and not pick.is_prop and DOG_MIN_ODDS <= pick.american <= DOG_MAX_ODDS
+            and (pick.win_prob or 0) >= DOG_FLOOR_WIN)
+
+
+SLOT_MOVED = ("Not today's {name}: at {price:+.0f} it's outside the {name}'s range ({rng}), so it posts as a "
+              "regular play. Same stake, same proof.")
+
+
+def off_slot(cards: list) -> list:
+    """A Lock / Dog card whose price is outside the owner's range posts as a regular value play instead: its stake
+    and proof stay (a proven formula pick passed its test at this price), only the label goes, and the slot
+    stays open for a real Lock / Dog. Bug fix, Dec 11: the D503 NHL Lock picks from -150 to +125, so a +110
+    dog could have posted as the Lock of the Day."""
+    moved = []
+    for c in cards:
+        if c.tier in ("lock", "dog") and not slot_ok(c.tier, c.pick):
+            name, rng = ("Lock", "-170 to -120 favorites") if c.tier == "lock" else ("Dog", "+100 to +220, 40%+ to win")
+            c.tier = "value" if c.units > 0 else "lean"
+            rs = list(c.reasons or [])
+            at = 1 if rs and rs[0].startswith("No bet") else 0  # a 'No bet: no injury report' line stays first (withdraw reads it)
+            c.reasons = rs[:at] + [SLOT_MOVED.format(name=name, price=c.pick.american, rng=rng)] + rs[at:]
+            moved.append(c)
+    return moved
 
 
 def daily_lock_dog(ledger: Ledger, now: datetime) -> list:

@@ -191,3 +191,41 @@ def test_lock_funnel_is_quiet_once_today_has_a_lock():
     assert lock_funnel(led, NOW)["counts"]["fit the slot rules"] == 1
     daily_lock_dog(led, NOW)
     assert lock_funnel(led, NOW) is None
+
+
+def test_lock_and_dog_labels_follow_the_owner_ranges():
+    """Bug fix, Dec 11: the proven-card promoter took any proven favorite as the Lock and any proven dog as the
+    Dog, and the D503 NHL Lock picks from -150 to +125, so a -105 favorite or a +110 dog could be 'the Lock'."""
+    from sportsedge.runner import slot_ok
+
+    fav = lambda a, sport="nhl", **kw: make_pick(market="h2h", point=None, american=a, sport=sport, **kw)  # noqa: E731
+    assert slot_ok("lock", fav(-140)) and slot_ok("lock", fav(-170)) and slot_ok("lock", fav(-120))
+    assert not slot_ok("lock", fav(-110)) and not slot_ok("lock", fav(110)) and not slot_ok("lock", fav(-180))
+    assert not slot_ok("lock", make_pick(market="spreads", point=-3.5, american=-140, sport="nhl"))
+    assert slot_ok("dog", fav(150, win_prob=0.42)) and slot_ok("dog", fav(100, win_prob=0.50))
+    assert not slot_ok("dog", fav(250, win_prob=0.42))  # past +220
+    assert not slot_ok("dog", fav(150, win_prob=0.35))  # no real shot
+    assert not slot_ok("dog", fav(-120, win_prob=0.55))
+
+
+def test_an_off_range_lock_posts_as_a_regular_play_with_its_stake():
+    from sportsedge.runner import off_slot
+
+    plus = card(make_pick(market="h2h", point=None, american=110, event_id="p", sport="nhl"), tier="lock", units=0.5)
+    real = card(make_pick(market="h2h", point=None, american=-140, event_id="r", sport="nhl"), tier="lock", units=0.5)
+    lean_dog = card(make_pick(market="h2h", point=None, american=260, event_id="d", sport="nhl", win_prob=0.30),
+                    tier="dog", units=0.0)
+    moved = off_slot([plus, real, lean_dog])
+    assert moved == [plus, lean_dog]
+    assert plus.tier == "value" and plus.units == 0.5 and plus.reasons[0].startswith("Not today's Lock")
+    assert real.tier == "lock" and real.units == 0.5
+    assert lean_dog.tier == "lean" and lean_dog.units == 0.0
+
+
+def test_off_slot_keeps_a_no_injury_report_line_first():
+    from sportsedge.runner import off_slot
+
+    c = card(make_pick(market="h2h", point=None, american=115, event_id="q", sport="nhl"), tier="lock", units=0.0)
+    c.reasons = ["No bet: no injury report for NHL, so injuries are unknown. Tracked as a lean only.", "r"]
+    off_slot([c])
+    assert c.reasons[0].startswith("No bet: no injury report") and c.reasons[1].startswith("Not today's Lock")

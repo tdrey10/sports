@@ -833,5 +833,19 @@
   "luck_control": "100 random tenths of all bets through the same bar: 0 passed, 0 strong; luck alone gives ~0.5 passes across 72 tries at the ~1-in-150 base rate",
   "verdict": "dead: 1 of 72 passed, about what luck gives. The pass, WTA favorite vs an opponent whose last match was long, made +1.6% in tuning (445 bets, se 4.1: under one SE) and +7.8% blind (291, se 5.1); season by season it swings from -19.2% to +24.8% (2012 +24.8, 2013 -9.2, 2014 +13.6, 2015 -19.2, 2016 0.0, 2017 -0.7, 2018 +5.3, 2019 +7.6, 2021 +13.6, 2022 +14.3, 2023 +22.4, 2024 -12.3, 2025 +2.0), so it's noise, and its pooled both-tours version is flat (-0.7% blind on 694). The market prices how the last round went. The one consistent loser: backing a player right after his own big upset (both tours, any price) -8.0% tuning (2,104) / -6.8% blind (1,339), WTA upset-winner dogs -9.6% / -13.2%: the market already prices the 'hot' upset winner fully, and then some. Fading him (opponent side) doesn't win either (-5.6% blind), so there's nothing to bet. Long-match fatigue isn't a fade: own long last match -1.6% / -3.7%, opponent's -1.3% / -0.9%, both about the vig.",
   "action": "Not wired (no units). Dropped, not to be tweaked. Code: sportsedge/lastroundstudy.py (rerunnable, not in the daily run). Same day: fixed the tournament key in sportsedge/surfacestudy.py (see the 2026-12-09 correction)."
+ },
+ {
+  "date": "2026-12-11",
+  "idea": "Tennis match format and stage: does the market under-rate how much best of 5 helps the better player (men's Grand Slams), or price the big stages (Slams, Masters/1000s) differently from the small 250/500 events? Women's Slams are best of 3 on the same stage, so they split the format effect from the stage effect. Cuts fixed up front, never tuned: level (Slam / 1000 / small; tour finals left out), round (early = 1st-2nd, late = 3rd on, and all), best of 5 vs 3; bet as a dog (+100..+300) or favorite (-170..-101) at the Pinnacle close, per tour.",
+  "sports": [
+   "tennis_atp",
+   "tennis_wta"
+  ],
+  "data": "data/lines/tennis/hist_odds.csv.gz (tennis-data.co.uk results + Pinnacle closing odds, 2012-2026), completed matches only, via sportsedge/formatstudy.py",
+  "tuning": "seasons 2012-2019",
+  "blind": "2021 season on (2020 COVID tour left out), 40 variants (WTA1000 only exists as a name from 2021, so its cells have no tuning arm and can't pass; ATP 'Slam bo3' is 13 odd rows, ignore)",
+  "luck_control": "100 random tenths of all bets through the same bar: 0 passed, 0 strong; luck alone gives ~0.3 passes across 40 tries at the ~1-in-150 base rate",
+  "verdict": "dead: 0 of 40 passed. The market prices best of 5. Backing favorites in men's Slams (where the format should help them most) is +1.9% tuning (734) then -3.8% blind (598); early-round Slam favorites +4.0% tuning / -5.1% blind (464), a flip. Slam dogs lose more than the vig in tuning (-8.0% on 1,563) but only -4.0% blind (1,288), and late-round men's Slam dogs -17.8% blind (295) were -5.6% in tuning: no fade that holds both arms. WTA Slam favorites lose in both arms (-6.2% / -7.4%) and WTA Slam dogs are about the vig (-2.9% / -1.2%): no stage edge either. Small events: every cell about the vig or worse on thousands of bets (ATP dogs -3.0% / -2.8%, WTA dogs -2.7% / -5.2%); the small-event lines aren't soft at the close. Best single blind cell: ATP 1000 early-round dogs +1.8% (1,549, se 3.3) after -0.5% in tuning: noise.",
+  "action": "Not wired (no units). Dropped, not to be tweaked. Code: sportsedge/formatstudy.py (rerunnable, not in the daily run), tests/test_formatstudy.py."
  }
 ]
