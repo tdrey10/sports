@@ -33,9 +33,23 @@ PROPS_MONEY = True
 PROPS_PAUSED = "No money: the props spot is paused (owner's call, Nov 29). Tracked only."
 PROPS_NOT_CLEAN = ("No money: props only bet a starter with no teammate out. A bench guy's minutes swing, and with a "
                    "teammate out he gets more shots, so those unders lost. Tracked only.")
+# Bug fix, Dec 12: the proof's "nobody out" comes from the box score (who actually sat), but live a teammate listed
+# questionable counted as playing, and several sat at tip-off (Jaquez, Anunoby, Cunningham, Irving). Our live money
+# unders on a starter went 24-19 (+1.9u) with no rotation teammate questionable at post time and 4-9 (-5.5u) with
+# one. A questionable rotation teammate isn't "nobody out", so no money.
+PROPS_QUESTIONABLE = ("No money: a rotation teammate ({who}) is questionable. If he sits, this guy gets more shots "
+                      "and the under fights that. The proof only counts games where nobody sat. Tracked only.")
+
 PROPS_PROOF = ("The proof: NBA points lines we've graded since Oct 20, 2026. Starters with nobody out under their line "
                "went {tn} bets {tr} on the first half and {bn} bets {br} on the second half. It's only a few weeks of "
                "lines, so it bets half a unit. ESPN doesn't show prop prices, so the test assumes -115: take it at -115 or better.")
+
+
+def questionable_teammates(book, ctx, team: str, player: str) -> list[str]:
+    """Rotation teammates (propusage.ROTATION_MPG+) of ``player`` listed questionable / day-to-day on ``team``."""
+    names = {p for p, _ in (getattr(ctx, "questionable", None) or {}).get(team, [])}
+    rotation = book.rotation_shares(team)
+    return sorted(p for p in names if p in rotation and p != player)
 
 
 def no_money(card, why: str = PROPS_PAUSED) -> None:
@@ -402,6 +416,8 @@ def find(scans, now: datetime, root="data") -> list[Card]:
                             no_money(card)
                         elif not propusage.clean_under(got[1], book.starter_rate(p.player)):
                             no_money(card, PROPS_NOT_CLEAN)
+                        elif q := questionable_teammates(book, ctx, team, p.player):
+                            no_money(card, PROPS_QUESTIONABLE.format(who=", ".join(q)))
                         else:
                             _props_proof(card, row, clean)
                         found.append((f"{p.event_id}:{p.player}", card))

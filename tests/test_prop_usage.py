@@ -103,3 +103,34 @@ def test_a_clean_under_bets_half_a_unit_and_says_where_the_proof_comes_from(monk
     [c] = one("Holiday", 13.5)  # projects 10, but comes off the bench
     assert c.units == 0 and c.reasons[0].startswith("No money: props only bet a starter")
     assert propusage.clean_under(0.0, 0.6) and not propusage.clean_under(0.1, 1.0) and not propusage.clean_under(0.0, 0.2)
+
+
+def test_a_clean_under_with_a_questionable_rotation_teammate_gets_no_money(monkeypatch, tmp_path):
+    """Bug fix, Dec 12: a teammate listed questionable counted as playing, then sat at tip-off. Live money unders
+    on a starter went 4-9 with a questionable rotation teammate vs 24-19 without: no money then, tracked only."""
+    rec = lambda roi: {"bets": 120, "flat_roi": roi, "se": 0.06}  # noqa: E731
+    rows = [{"market": "under", "variant": "usage: points 1.5+ under the line", "verdict": "PROVEN",
+             "study": "NBA usage (points props)", "sport": "nba", "blind": rec(0.15), "in_sample": rec(0.04)},
+            {"market": "under", "variant": propusage.CLEAN_UNDER, "verdict": "STRONG",
+             "study": "NBA usage (points props)", "sport": "nba", "blind": rec(0.15), "in_sample": rec(0.11)}]
+    (tmp_path / "prop_usage.json").write_text(json.dumps({"rows": rows}))
+    book = propusage.Book()
+    for _, _, teams in sorted(propusage._games_from(store(10))):
+        book.add(teams)
+    for g in book.player["Brown"]:
+        g["starter"] = True
+    monkeypatch.setattr(propusage, "current", lambda root="data": book)
+    now = datetime(2026, 11, 1, 15, tzinfo=timezone.utc)
+    ctx = NS(home="Celtics", away="X", neutral=False, injuries_unknown=[], injuries={}, wind_mph=None,
+             questionable={"Celtics": [("Tatum", "F")]}, event=NS(commence_time=now + timedelta(hours=8)))
+    p = make_pick(market="player_points", side="under", point=23.5, american=-115, sport="nba", event_id="e1",
+                  player="Brown")
+    scan = NS(sport=NS(key="nba", name="NBA"), picks=[p], contexts={"e1": ctx})
+    [c] = proven.find([scan], now, tmp_path)
+    assert c.units == 0 and c.tier == "lean" and c.reasons[0].startswith("No money: a rotation teammate (Tatum)")
+    ctx.questionable = {"Celtics": [("Nobody", "G")], "X": [("Tatum", "F")]}  # not in his rotation / other team
+    [c] = proven.find([scan], now, tmp_path)
+    assert c.units == 0.5
+    ctx.questionable = {"Celtics": [("Brown", "G")]}  # his own tag doesn't count as a teammate
+    [c] = proven.find([scan], now, tmp_path)
+    assert c.units == 0.5

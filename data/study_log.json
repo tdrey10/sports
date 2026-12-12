@@ -847,5 +847,23 @@
   "luck_control": "100 random tenths of all bets through the same bar: 0 passed, 0 strong; luck alone gives ~0.3 passes across 40 tries at the ~1-in-150 base rate",
   "verdict": "dead: 0 of 40 passed. The market prices best of 5. Backing favorites in men's Slams (where the format should help them most) is +1.9% tuning (734) then -3.8% blind (598); early-round Slam favorites +4.0% tuning / -5.1% blind (464), a flip. Slam dogs lose more than the vig in tuning (-8.0% on 1,563) but only -4.0% blind (1,288), and late-round men's Slam dogs -17.8% blind (295) were -5.6% in tuning: no fade that holds both arms. WTA Slam favorites lose in both arms (-6.2% / -7.4%) and WTA Slam dogs are about the vig (-2.9% / -1.2%): no stage edge either. Small events: every cell about the vig or worse on thousands of bets (ATP dogs -3.0% / -2.8%, WTA dogs -2.7% / -5.2%); the small-event lines aren't soft at the close. Best single blind cell: ATP 1000 early-round dogs +1.8% (1,549, se 3.3) after -0.5% in tuning: noise.",
   "action": "Not wired (no units). Dropped, not to be tweaked. Code: sportsedge/formatstudy.py (rerunnable, not in the daily run), tests/test_formatstudy.py."
+ },
+ {
+  "date": "2026-12-12",
+  "idea": "Price whiplash: a team's own closing price swinging hard from its last game to this one. A 'fallen favorite' (closed a big favorite last game, a dog today) or a 'risen dog' (a big dog last game, a favorite today) may get priced off the new matchup while bettors anchor on the last price. Earlier studies looked at last-game RESULTS (bounce-back, upset hangover, blown leads) and learned ratings (market overreaction 11-17), never the change in the team's own closing price. Cuts fixed up front, never tuned: last game's closing no-vig win chance 65%+ = big favorite, 35% or less = big dog; a 30+ point move in the no-vig win chance from last game to this one = whiplash (down / up). Same season, earlier games only. Spots for the bet side, own team and opponent: last game a big favorite, last game a big dog, price swung 30+ down, price swung 30+ up. Bets: +100..+220 dog ML, -170..-120 lock-price favorite ML, spread (MLB/NHL run/puck line) at the real closing price.",
+  "sports": [
+   "nfl",
+   "ncaaf",
+   "nba",
+   "ncaab",
+   "mlb",
+   "nhl"
+  ],
+  "data": "data/lines/espn/<sport> closing lines 2018+, via sportsedge/whiplashstudy.py",
+  "tuning": "seasons 2018-2021",
+  "blind": "2022 season on, 136 variants",
+  "luck_control": "100 random tenths of all bets in the six sports through the same bar: 0 passed, 0 strong; luck alone gives ~0.9 passes across 136 tries at the ~1-in-150 base rate (2+ passes by luck about 23% of the time)",
+  "verdict": "watch, not wired: 2 of 136 passed, about what luck gives. (1) NBA fallen favorite (a +100..+220 dog that closed 65%+ last game): +5.2% tuning (558 bets, se 5.2) / +5.0% blind (636, se 4.9, z 1.04), but season by season it swings from -10.7% to +22.7% (2018 -10.7, 2019 -4.3, 2020 +22.7, 2021 +11.5, 2022 -9.7, 2023 -2.0, 2024 +9.5, 2025 +21.5, 2026 +10.8 on 40): noise. (2) College football dog vs an opponent that was a big dog last game (a 'risen dog' favorite): +17.9% tuning (204, se 8.7) / +9.9% blind (375, se 6.4, z 1.55), positive in 8 of 9 seasons, and the mirror is consistent (college football lock-price favorites that were big dogs last game -36% / -14%; after a 30+ pt jump -41% / -13%). But the blind profit sits almost entirely in one slice (opponent 0-10% last game: +35% on 69; 10-30%: about -2% on 232), the tuning profit sits in a different slice, and z 1.55 is under the engine's money bar (proven.MIN_Z 1.65). Everything else is priced: NBA/college hoops/MLB/NHL spreads lose about the vig every way; MLB dogs either way -4% to -9%; college hoops dogs after a 30+ pt drop -1.7% / -8.5%.",
+  "action": "Not wired (no units). College football risen-dog fade goes on the watch list: re-run whiplashstudy at the end of the 2026 bowl season and wire it only if the blind z clears 1.65 with the new games and the luck control still says it's beyond luck. Code: sportsedge/whiplashstudy.py (rerunnable, not in the daily run)."
  }
 ]
