@@ -90,6 +90,7 @@ def build_data(
         "teasers": [t.to_dict() for t in getattr(ledger, "teasers", []) if now - datetime.fromisoformat(t.created_at) < timedelta(days=KEEP_DAYS)],
         "teaser_record": _teaser_record(ledger),
         "stats": ledger.stats(now),
+        "grade_record": _grade_record(ledger),
         "brains": [b.to_dict() for b in brains.values()],
         "weights": weights,
         "studies": [s.to_dict() for s in (studies or {}).values()],
@@ -111,6 +112,22 @@ def build_data(
         # Owner, Oct 29: his picks vs our leans (rivalry.py).
         "rivalry": rivalry,
     }
+
+
+def _grade_record(ledger) -> dict:
+    """W-L and money-play units by grade over the full ledger (entries on the page are trimmed to 30 days)."""
+    out = {}
+    for e in ledger.entries.values():
+        if not e.grade or not e.settled or e.status == "void":
+            continue
+        r = out.setdefault(e.grade, {"won": 0, "lost": 0, "units": 0.0})
+        if e.status.endswith("won"):
+            r["won"] += 1
+        elif e.status.endswith("lost"):
+            r["lost"] += 1
+        if e.units > 0:
+            r["units"] = round(r["units"] + (e.profit or 0), 4)
+    return out
 
 
 def _since_2018(bb, br, tb, tr) -> str:
