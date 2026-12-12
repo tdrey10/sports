@@ -1219,10 +1219,13 @@ footer { color: var(--muted); font-size: 14px; display: grid; gap: 4px; border-t
     const recent = DATA.entries.filter((e) => e.settled && e.status !== "void" && visible(e)).sort((a, b) => (b.graded_at || "").localeCompare(a.graded_at || "")).slice(0, 15);
     const graded = DATA.entries.filter((e) => e.grade && e.settled && e.status !== "void");
     const gradeRows = ["A+", "A", "B", "C", "NO BET"].map((g) => {
+      // The page only carries 30 days of settled picks; the full record comes from the engine (site.py).
+      const full = (DATA.grade_record || {})[g];
       const xs = graded.filter((e) => e.grade === g);
-      if (!xs.length) return "";
-      const w = xs.filter((e) => e.status.endsWith("won")).length, l = xs.filter((e) => e.status.endsWith("lost")).length;
-      const u = xs.filter((e) => e.units > 0).reduce((a, e) => a + (e.profit || 0), 0);
+      if (!full && !xs.length) return "";
+      const w = full ? full.won : xs.filter((e) => e.status.endsWith("won")).length;
+      const l = full ? full.lost : xs.filter((e) => e.status.endsWith("lost")).length;
+      const u = full ? full.units : xs.filter((e) => e.units > 0).reduce((a, e) => a + (e.profit || 0), 0);
       return `<tr><td>${gradeBadge({ grade: g })}</td><td>${w}-${l}</td><td class="${cls(u)}">${signed(u, 2)}u</td></tr>`;
     }).join("");
     // Owner, Nov 12: a Lock and Dog every day (no money unless proven), with their own record at 1 unit flat.
