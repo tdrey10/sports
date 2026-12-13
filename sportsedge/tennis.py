@@ -243,7 +243,17 @@ def _sets(p: float, bo: int) -> tuple[int, int]:
     return need, 1 if need == 2 or p >= 0.58 else 2
 
 
-def build(odds: dict, rows: list[dict], params: Params, now: datetime, note: str = "") -> list[Forecast]:
+def blend(pa_model: float, market_a: float | None, trust: float) -> float:
+    """Owner's rule for predictions: start from the market's no-vig chance and move toward our ratings
+    only by the weight they earned in the blind tennis test (tennis_history.json "trust", 0 to 1)."""
+    if market_a is None:
+        return pa_model
+    w = min(1.0, max(0.0, float(trust or 0.0)))
+    return w * pa_model + (1 - w) * market_a
+
+
+def build(odds: dict, rows: list[dict], params: Params, now: datetime, note: str = "",
+          trust: float = 0.0) -> list[Forecast]:
     elo = ratings(rows, params, now)
     sched = _scheduled(rows)
     out = []
@@ -259,14 +269,18 @@ def build(odds: dict, rows: list[dict], params: Params, now: datetime, note: str
         bo = int(row.get("bo") or 3)
         m = Match(tour, 0, ln["start"], surface, bo, na, nb, True)
         known = elo.played[(tour, na)] >= 10 and elo.played[(tour, nb)] >= 10
-        pa = elo.prob(m)
+        elo_a = elo.prob(m)
         market = None
         if ln.get("a_ml") and ln.get("b_ml"):
             market = no_vig({"a": float(ln["a_ml"]), "b": float(ln["b_ml"])})
         if not known and market is None:
             continue
         if not known:
-            pa = market["a"]  # a player we have too few matches on: the market's read stands in
+            elo_a = pa = market["a"]  # a player we have too few matches on: the market's read stands in
+        else:
+            # Bug fix Dec 13: this posted the raw Elo number even with a price on the board, though the
+            # blind test gives our ratings 0 weight (log loss 0.624 vs the market's 0.592).
+            pa = blend(elo_a, market["a"] if market else None, trust)
         winner = "away" if pa >= 0.5 else "home"  # a = away, b = home on the card
         pw = max(pa, 1 - pa)
         ws, ls = _sets(pw, bo)
@@ -284,13 +298,16 @@ def build(odds: dict, rows: list[dict], params: Params, now: datetime, note: str
             facts.append(f"{row['tourney']}{(' · ' + row['round']) if row.get('round') else ''} · best of {bo}.")
         if not known:
             facts.append("Too few matches on one player to rate them: the market's read stands in.")
+        elif market:
+            facts.append(f"How we got here: we start from Vegas and lean toward our ratings ({a} {elo_a:.0%}) "
+                         f"only as much as they've earned in the blind test ({min(1.0, max(0.0, trust or 0.0)):.0%}).")
         if note:
             facts.append(note)
         out.append(Forecast(
             id=f"tennis_{tour}:{na}|{nb}|{start.date().isoformat()}", sport=f"tennis_{tour}",
             sport_name=f"Tennis · {TOURS[tour]}", event_id=row.get("id") or f"{na}|{nb}",
             commence_time=start.isoformat(), home=b, away=a, home_score=float(home_s), away_score=float(away_s),
-            p_home=round(1 - pa, 4), p_away=round(pa, 4), winner=winner, model_home=round(1 - pa, 4),
+            p_home=round(1 - pa, 4), p_away=round(pa, 4), winner=winner, model_home=round(1 - elo_a, 4),
             market_home=round(market["b"], 4) if market else None, facts=facts, updated_at=now.isoformat(),
         ))
     return out
@@ -380,7 +397,7 @@ def run(ledger, src: Path, study: dict | None, now: datetime | None = None) -> t
     ll = (study or {}).get("log_loss_blind") or {}
     note = (f"Our tennis ratings trail the market blind (log loss {ll['model']:.3f} vs {ll['market']:.3f}): "
             "a read, not a bet.") if ll.get("model") and ll.get("market") else "A read, not a bet."
-    fresh = build(odds, rows, p, now, note)
+    fresh = build(odds, rows, p, now, note, trust=float((study or {}).get("trust") or 0.0))
     forecasts.merge(ledger.forecasts, fresh, now)
     graded = grade(ledger.forecasts, rows, now)
     for e in ledger.entries.values():  # tennis picks posted before the facts get them
@@ -394,4 +411,4 @@ def run(ledger, src: Path, study: dict | None, now: datetime | None = None) -> t
     return len(fresh), graded
 
 
-__all__ = ["fetch", "norm", "build", "grade", "run", "scheduled_pairs", "match_facts"]
+__all__ = ["fetch", "norm", "blend", "build", "grade", "run", "scheduled_pairs", "match_facts"]
