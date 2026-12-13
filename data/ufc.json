@@ -1,5 +1,5 @@
 {
- "ran_at": "2026-12-13T02:46:30.650170+00:00",
+ "ran_at": "2026-12-13T03:16:06.815993+00:00",
  "fights": 4417,
  "called": 3721,
  "accuracy": 0.5804891158290783,
@@ -342,7 +342,7 @@
   {
    "fight_id": "401930623",
    "card": "UFC 336: Van vs. Kape",
-   "date": "2027-01-30T21:00Z",
+   "date": "2027-01-31T00:00Z",
    "weight": "Bantamweight",
    "a": "Serhiy Sidey",
    "a_record": "12-2-0",
@@ -355,7 +355,7 @@
   {
    "fight_id": "401936141",
    "card": "UFC 336: Van vs. Kape",
-   "date": "2027-01-30T21:00Z",
+   "date": "2027-01-31T00:00Z",
    "weight": "Welterweight",
    "a": "Cam Nelson",
    "a_record": "8-1-0",
@@ -366,9 +366,22 @@
    "b_fights": 1
   },
   {
+   "fight_id": "401936459",
+   "card": "UFC 336: Van vs. Kape",
+   "date": "2027-01-31T00:00Z",
+   "weight": "Heavyweight",
+   "a": "Tanner Boser",
+   "a_record": "23-11-1",
+   "b": "Jos\u00e9 Montanha",
+   "b_record": "7-1-0",
+   "model_a": 0.475,
+   "a_fights": 12,
+   "b_fights": 1
+  },
+  {
    "fight_id": "401936460",
    "card": "UFC 336: Van vs. Kape",
-   "date": "2027-01-30T21:00Z",
+   "date": "2027-01-31T00:00Z",
    "weight": "Middleweight",
    "a": "Julien LeBlanc",
    "a_record": "10-4-0",
@@ -379,9 +392,22 @@
    "b_fights": 1
   },
   {
+   "fight_id": "401930620",
+   "card": "UFC 336: Van vs. Kape",
+   "date": "2027-01-31T02:00Z",
+   "weight": "Welterweight",
+   "a": "Carlos Prates",
+   "a_record": "24-7-0",
+   "b": "Michael Morales",
+   "b_record": "19-0-0",
+   "model_a": 0.486,
+   "a_fights": 9,
+   "b_fights": 8
+  },
+  {
    "fight_id": "401930621",
    "card": "UFC 336: Van vs. Kape",
-   "date": "2027-01-30T23:00Z",
+   "date": "2027-01-31T02:00Z",
    "weight": "Lightweight",
    "a": "Lance Gibson Jr.",
    "a_record": "10-2-0",
@@ -392,9 +418,22 @@
    "b_fights": 12
   },
   {
+   "fight_id": "401931631",
+   "card": "UFC 336: Van vs. Kape",
+   "date": "2027-01-31T02:00Z",
+   "weight": "Flyweight",
+   "a": "Joshua Van",
+   "a_record": "18-2-0",
+   "b": "Manel Kape",
+   "b_record": "23-7-0",
+   "model_a": 0.596,
+   "a_fights": 12,
+   "b_fights": 11
+  },
+  {
    "fight_id": "401936293",
    "card": "UFC 336: Van vs. Kape",
-   "date": "2027-01-30T23:00Z",
+   "date": "2027-01-31T02:00Z",
    "weight": "Middleweight",
    "a": "Marc-Andre Barriault",
    "a_record": "18-11-0",
@@ -407,7 +446,7 @@
   {
    "fight_id": "401936458",
    "card": "UFC 336: Van vs. Kape",
-   "date": "2027-01-30T23:00Z",
+   "date": "2027-01-31T02:00Z",
    "weight": "Heavyweight",
    "a": "Gable Steveson",
    "a_record": "4-1-0",
@@ -416,45 +455,6 @@
    "model_a": 0.521,
    "a_fights": 2,
    "b_fights": 1
-  },
-  {
-   "fight_id": "401936459",
-   "card": "UFC 336: Van vs. Kape",
-   "date": "2027-01-30T23:00Z",
-   "weight": "Heavyweight",
-   "a": "Tanner Boser",
-   "a_record": "23-11-1",
-   "b": "Jos\u00e9 Montanha",
-   "b_record": "7-1-0",
-   "model_a": 0.475,
-   "a_fights": 12,
-   "b_fights": 1
-  },
-  {
-   "fight_id": "401930620",
-   "card": "UFC 336: Van vs. Kape",
-   "date": "2027-01-31T01:00Z",
-   "weight": "Welterweight",
-   "a": "Carlos Prates",
-   "a_record": "24-7-0",
-   "b": "Michael Morales",
-   "b_record": "19-0-0",
-   "model_a": 0.486,
-   "a_fights": 9,
-   "b_fights": 8
-  },
-  {
-   "fight_id": "401931631",
-   "card": "UFC 336: Van vs. Kape",
-   "date": "2027-01-31T01:00Z",
-   "weight": "Flyweight",
-   "a": "Joshua Van",
-   "a_record": "18-2-0",
-   "b": "Manel Kape",
-   "b_record": "23-7-0",
-   "model_a": 0.596,
-   "a_fights": 12,
-   "b_fights": 11
   }
  ],
  "note": "Not proven: UFC bets post only after the blend beats DraftKings' closing lines over 60+ graded fights. Lines have been saved since this was added; ESPN drops UFC odds after each fight, so there is no older history to test on."
