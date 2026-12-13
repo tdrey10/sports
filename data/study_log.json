@@ -865,5 +865,19 @@
   "luck_control": "100 random tenths of all bets in the six sports through the same bar: 0 passed, 0 strong; luck alone gives ~0.9 passes across 136 tries at the ~1-in-150 base rate (2+ passes by luck about 23% of the time)",
   "verdict": "watch, not wired: 2 of 136 passed, about what luck gives. (1) NBA fallen favorite (a +100..+220 dog that closed 65%+ last game): +5.2% tuning (558 bets, se 5.2) / +5.0% blind (636, se 4.9, z 1.04), but season by season it swings from -10.7% to +22.7% (2018 -10.7, 2019 -4.3, 2020 +22.7, 2021 +11.5, 2022 -9.7, 2023 -2.0, 2024 +9.5, 2025 +21.5, 2026 +10.8 on 40): noise. (2) College football dog vs an opponent that was a big dog last game (a 'risen dog' favorite): +17.9% tuning (204, se 8.7) / +9.9% blind (375, se 6.4, z 1.55), positive in 8 of 9 seasons, and the mirror is consistent (college football lock-price favorites that were big dogs last game -36% / -14%; after a 30+ pt jump -41% / -13%). But the blind profit sits almost entirely in one slice (opponent 0-10% last game: +35% on 69; 10-30%: about -2% on 232), the tuning profit sits in a different slice, and z 1.55 is under the engine's money bar (proven.MIN_Z 1.65). Everything else is priced: NBA/college hoops/MLB/NHL spreads lose about the vig every way; MLB dogs either way -4% to -9%; college hoops dogs after a 30+ pt drop -1.7% / -8.5%.",
   "action": "Not wired (no units). College football risen-dog fade goes on the watch list: re-run whiplashstudy at the end of the 2026 bowl season and wire it only if the blind z clears 1.65 with the new games and the luck control still says it's beyond luck. Code: sportsedge/whiplashstudy.py (rerunnable, not in the daily run)."
+ },
+ {
+  "date": "2026-12-13",
+  "idea": "Basketball pace (tempo): do slow dogs pull more upsets than their price says (fewer possessions = less time for the better team's edge to add up), do fast favorites lose more than theirs, and does the slow team set the tempo in a fast-vs-slow game (lore: mismatches go under)? Possessions per team game = FGA - offensive rebounds + turnovers + 0.44*FTA; game pace = both teams' average; a side's pace = average over its EARLIER boxed games this season (5+ needed). Cuts fixed up front at the top / bottom 20% of tuning-season values, never tuned. Spots: fast side / slow side on +100..+220 dog ML, -170..-120 favorite ML and the spread side; slow dog vs fast favorite and that favorite's side; totals over and under when both fast, both slow, or fast vs slow. All at the real closing price.",
+  "sports": [
+   "nba",
+   "ncaab"
+  ],
+  "data": "ESPN box scores (data/boxscores/nba, ncaab: 2024-25 season on) joined by game id to data/lines/espn closing lines, via sportsedge/pacestudy.py",
+  "tuning": "2024-25 season (cuts from tuning games only)",
+  "blind": "2025-26 and 2026-27 seasons to date, 28 variants",
+  "luck_control": "100 random tenths of all ML, spread and total bets per sport (200 in all) through the same bar: 0 passed, 0 strong; luck alone gives ~0.19 passes across 28 tries at the ~1-in-150 base rate",
+  "verdict": "dead: 0 of 28 passed. The tempo story isn't in the prices. Slow dogs: NBA -12.3% tuning (122) / -5.6% blind (77), college hoops -15.5% (351) / +4.4% (362, se 6.5): a flip, not an edge. Slow dog vs fast favorite: NBA +22.3% on 25 then -55.8% on 25; college hoops -30.2% / -4.0%. Fast vs slow totals: NBA under -5.4% tuning / +12.6% blind (151, se 7.7), college hoops under -7.7% / -1.8%: the 'slow team controls it' under doesn't hold up. Spread sides lose about the vig either way (college hoops fast side -8.7% / -6.5% on 2,520 blind). Note: NBA pace rose after the tuning season, so most blind NBA games tag 'fast' (cuts were fixed, not re-tuned).",
+  "action": "Not wired. Dropped, not to be tweaked. Code: sportsedge/pacestudy.py (rerunnable, not in the daily run)."
  }
 ]

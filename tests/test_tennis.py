@@ -175,3 +175,37 @@ def test_a_one_letter_spelling_still_grades():
                  2.0, 1.0, 0.6, 0.4, winner="home")
     assert grade({"x": f}, rows, datetime(2026, 10, 25, tzinfo=timezone.utc)) == 1
     assert f.status == "final" and f.correct and (f.final_away, f.final_home) == (0, 2)
+
+
+def test_prediction_starts_from_the_market_by_earned_trust():
+    """Bug fix Dec 13: tennis predictions posted the raw Elo number though the blind test trusts it 0%."""
+    rows = _rows()
+    p = Params(k=150.0, surface_weight=0.3)
+    market = tennis.no_vig({"a": 300.0, "b": -400.0})
+    f0 = tennis.build(ODDS, rows, p, NOW, trust=0.0)[0]
+    assert abs(f0.p_away - market["a"]) < 1e-3 and abs(f0.p_home - market["b"]) < 1e-3  # the market, untouched
+    assert f0.model_home is not None and abs(f0.model_home - f0.p_home) > 0.01  # ratings kept apart
+    f1 = tennis.build(ODDS, rows, p, NOW, trust=1.0)[0]
+    assert abs(f1.p_home - f1.model_home) < 1e-9  # full trust: ratings alone
+    fh = tennis.build(ODDS, rows, p, NOW, trust=0.5)[0]
+    assert abs(fh.p_home - (0.5 * f1.model_home + 0.5 * market["b"])) < 1e-3
+    assert any(x.startswith("How we got here") for x in f0.facts)
+    assert tennis.blend(0.8, None, 0.0) == 0.8  # no price: nothing to start from
+    assert tennis.blend(0.8, 0.6, 5.0) == 0.8 and tennis.blend(0.8, 0.6, -1) == 0.6  # weight clamped to 0..1
+
+
+def test_run_passes_the_studied_trust(tmp_path, monkeypatch):
+    seen = {}
+
+    def fake_build(odds, rows, params, now, note="", trust=0.0):
+        seen["trust"] = trust
+        return []
+    monkeypatch.setattr(tennis, "build", fake_build)
+    monkeypatch.setattr(tennis, "grade", lambda *a, **k: 0)
+    monkeypatch.setattr(tennis, "grade_entries", lambda *a, **k: 0)
+    monkeypatch.setattr(tennis, "read_matches", lambda path: [])
+    (tmp_path / "odds.json").write_text('{"lines": []}')
+    tennis.run(Ledger(), tmp_path, {"params": {"k": 150.0, "surface_weight": 0.3}, "trust": 0.25})
+    assert seen["trust"] == 0.25
+    tennis.run(Ledger(), tmp_path, None)
+    assert seen["trust"] == 0.0  # no study: the market stands
