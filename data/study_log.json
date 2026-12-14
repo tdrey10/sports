@@ -879,5 +879,18 @@
   "luck_control": "100 random tenths of all ML, spread and total bets per sport (200 in all) through the same bar: 0 passed, 0 strong; luck alone gives ~0.19 passes across 28 tries at the ~1-in-150 base rate",
   "verdict": "dead: 0 of 28 passed. The tempo story isn't in the prices. Slow dogs: NBA -12.3% tuning (122) / -5.6% blind (77), college hoops -15.5% (351) / +4.4% (362, se 6.5): a flip, not an edge. Slow dog vs fast favorite: NBA +22.3% on 25 then -55.8% on 25; college hoops -30.2% / -4.0%. Fast vs slow totals: NBA under -5.4% tuning / +12.6% blind (151, se 7.7), college hoops under -7.7% / -1.8%: the 'slow team controls it' under doesn't hold up. Spread sides lose about the vig either way (college hoops fast side -8.7% / -6.5% on 2,520 blind). Note: NBA pace rose after the tuning season, so most blind NBA games tag 'fast' (cuts were fixed, not re-tuned).",
   "action": "Not wired. Dropped, not to be tweaked. Code: sportsedge/pacestudy.py (rerunnable, not in the daily run)."
+ },
+ {
+  "date": "2026-12-14",
+  "idea": "Hockey possession: does the market under-price a team that controls the puck? Shot share (own shots / both teams' shots) predicts future hockey results better than goals, and faceoff wins mean starting with the puck. The PDO study (11-28) tested the luck side (goals vs shots); this tests the skill side, never tested before. Per side, from its last 10 EARLIER boxed games this season (5+ needed): shot share and faceoff share. Cuts fixed up front at the top / bottom 20% of tuning-season values, never tuned. Spots: high / low shot share and high / low faceoff share on +100..+220 dog ML and -170..-120 favorite ML; 'possession dog' = a +100..+220 dog whose shot share beats the favorite's by 4+ points (fixed), and the favorite's side of those games. All at the real closing price.",
+  "sports": [
+   "nhl"
+  ],
+  "data": "ESPN NHL box scores (data/boxscores/nhl: shots and faceoff wins, 2024-25 season on) joined by game id to data/lines/espn/nhl closing lines, via sportsedge/possessionstudy.py",
+  "tuning": "2024-25 season (cuts from tuning games only)",
+  "blind": "2025-26 and 2026-27 seasons to date, 10 variants",
+  "luck_control": "100 random tenths of all NHL ML bets through the same bar: 0 passed, 0 strong; luck alone gives ~0.07 passes across 10 tries at the ~1-in-150 base rate",
+  "verdict": "dead: 0 of 10 passed. The market prices possession. High-shot-share dogs lost both arms (-13.8% on 100 tuning, -6.6% on 127 blind); the 'possession dog' that out-shoots the favorite lost both (-3.0% on 86, -4.5% on 116). High-faceoff dogs -7.6% / +0.8% (266 blind, se 7.0): a flip, not an edge. Favorites with a high shot share -5.9% / -0.7%, with a high faceoff share -9.0% / -5.4%. Fading a favorite with a low shot share: the fav went -2.9% / -10.0% (115 blind, se 8.1), the right direction but nowhere near the bar. Side note: this also says the PDO watch spot (cold-finishing dogs) isn't just good teams in disguise: low-shot-share dogs lost too (-16.5% / -3.4%).",
+  "action": "Not wired. Dropped, not to be tweaked. Code: sportsedge/possessionstudy.py (rerunnable, not in the daily run)."
  }
 ]
