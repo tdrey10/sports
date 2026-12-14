@@ -126819,7 +126819,7 @@
    "best_rank": null,
    "score": null,
    "spots": [],
-   "current_odds": 100.0,
+   "current_odds": -109.0,
    "current_point": null,
    "current_book": "draftkings",
    "history": [
@@ -126832,10 +126832,15 @@
      "2026-12-14T16:49:02.708034+00:00",
      100.0,
      null
+    ],
+    [
+     "2026-12-14T18:19:20.037547+00:00",
+     -109.0,
+     null
     ]
    ],
-   "close_odds": 100.0,
-   "close_fair": 0.47785541580158813,
+   "close_odds": -109.0,
+   "close_fair": 0.5,
    "close_point": null,
    "status": "pending",
    "live": null,
@@ -127720,7 +127725,7 @@
    "best_rank": null,
    "score": null,
    "spots": [],
-   "current_odds": 234.0,
+   "current_odds": 224.0,
    "current_point": null,
    "current_book": "draftkings",
    "history": [
@@ -127753,10 +127758,15 @@
      "2026-12-14T17:49:09.651883+00:00",
      234.0,
      null
+    ],
+    [
+     "2026-12-14T18:19:20.037547+00:00",
+     224.0,
+     null
     ]
    ],
-   "close_odds": 234.0,
-   "close_fair": 0.27473689323740846,
+   "close_odds": 224.0,
+   "close_fair": 0.2840525797060259,
    "close_point": null,
    "status": "pending",
    "live": null,
@@ -133212,34 +133222,97 @@
    "hit_prob": 0.094,
    "kind": "dabble",
    "extra": {}
+  },
+  {
+   "id": "1e8da744a8eca3a5",
+   "day": "2026-12-14",
+   "created_at": "2026-12-14T18:19:20.037547+00:00",
+   "size": 2,
+   "legs": [
+    "19d782a79ebc496a",
+    "992245d6ebe682c0"
+   ],
+   "leg_odds": [
+    -115.0,
+    -115.0
+   ],
+   "units": 0.0,
+   "decimal": 3.4953,
+   "hit_prob": 0.3354,
+   "kind": "dabble",
+   "extra": {}
+  },
+  {
+   "id": "9daa8124c95d099b",
+   "day": "2026-12-14",
+   "created_at": "2026-12-14T18:19:20.037547+00:00",
+   "size": 3,
+   "legs": [
+    "19d782a79ebc496a",
+    "992245d6ebe682c0",
+    "3d95caff7a0645b3"
+   ],
+   "leg_odds": [
+    -115.0,
+    -115.0,
+    -134.0
+   ],
+   "units": 0.0,
+   "decimal": 6.1037,
+   "hit_prob": 0.1918,
+   "kind": "dabble",
+   "extra": {}
+  },
+  {
+   "id": "3b17361e80b5df4f",
+   "day": "2026-12-14",
+   "created_at": "2026-12-14T18:19:20.037547+00:00",
+   "size": 4,
+   "legs": [
+    "19d782a79ebc496a",
+    "992245d6ebe682c0",
+    "3d95caff7a0645b3",
+    "98fc650e5cb1d090"
+   ],
+   "leg_odds": [
+    -115.0,
+    -115.0,
+    -134.0,
+    -122.0
+   ],
+   "units": 0.0,
+   "decimal": 11.1067,
+   "hit_prob": 0.1064,
+   "kind": "dabble",
+   "extra": {}
+  },
+  {
+   "id": "11999b3248a384c8",
+   "day": "2026-12-14",
+   "created_at": "2026-12-14T18:19:20.037547+00:00",
+   "size": 5,
+   "legs": [
+    "19d782a79ebc496a",
+    "992245d6ebe682c0",
+    "3d95caff7a0645b3",
+    "98fc650e5cb1d090",
+    "1fd51bfe6e5126fc"
+   ],
+   "leg_odds": [
+    -115.0,
+    -115.0,
+    -134.0,
+    -122.0,
+    -105.0
+   ],
+   "units": 0.0,
+   "decimal": 21.6845,
+   "hit_prob": 0.0571,
+   "kind": "dabble",
+   "extra": {}
   }
  ],
  "forecasts": [
-  {
-   "id": "nhl:401892825",
-   "sport": "nhl",
-   "sport_name": "NHL",
-   "event_id": "401892825",
-   "commence_time": "2026-11-30T18:00:00+00:00",
-   "home": "Nashville Predators",
-   "away": "Ottawa Senators",
-   "home_score": 2.5,
-   "away_score": 3.1,
-   "p_home": 0.4007,
-   "p_away": 0.5993,
-   "p_draw": 0.0,
-   "winner": "away",
-   "model_home": 0.471,
-   "market_home": 0.4007,
-   "facts": [],
-   "updated_at": "2026-11-30T17:56:44.845315+00:00",
-   "status": "final",
-   "final_home": 2.0,
-   "final_away": 3.0,
-   "live": null,
-   "correct": true,
-   "graded_at": "2026-11-30T20:56:04.765143+00:00"
-  },
   {
    "id": "seriea:401875019",
    "sport": "seriea",
@@ -156256,31 +156329,14 @@
    "winner": "away",
    "model_home": 0.7106,
    "market_home": 0.2844,
-   "facts": [
-    "Vegas: Queens University Royals -6.5 \u00b7 O/U 164.5 (our ratings have Sacred Heart Pioneers 17.4 better than the spread; our ratings have 5.3 more points than the total).",
-    "Market win chance: Queens University Royals 72% \u00b7 Sacred Heart Pioneers 28%.",
-    "Our ratings alone: Queens University Royals 79.5 @ Sacred Heart Pioneers 90.3, Sacred Heart Pioneers 71% to win. The prediction gives them 15% of the say on the total and 0% on the winner, the weight they earned in testing.",
-    "Backed by 17,422 blind-tested games (2022-2026): this method picked 72.8% of winners (Vegas alone 72.8%, our ratings alone 68.6%) and missed the total by 12.97 points on average (ratings alone 13.71).",
-    "Queens University Royals (5-7) @ Sacred Heart Pioneers (4-6).",
-    "Queens University Royals coming off a 60-85 loss to Baylor Bears (Wed 12/9).",
-    "Season points per game: Queens University Royals 81.2 scored / 91.5 allowed; Sacred Heart Pioneers 77.6 scored / 76.4 allowed.",
-    "Last 5: Queens University Royals 2-3 (avg margin -5.6); Sacred Heart Pioneers 2-3 (avg margin -7.0).",
-    "Splits: Sacred Heart Pioneers 2-3 at home; Queens University Royals 2-7 on the road.",
-    "Power rank: Queens University Royals #251 vs Sacred Heart Pioneers #288 (of 375).",
-    "Upset chance: Queens University Royals wins outright 29% of the time on our numbers.",
-    "Track record: teams we gave a 24% chance to win outright won 48% of the time (130 recent games tested)."
-   ],
+   "facts": [],
    "updated_at": "2026-12-14T15:59:13.891236+00:00",
-   "status": "live",
-   "final_home": null,
-   "final_away": null,
-   "live": {
-    "home": 68.0,
-    "away": 72.0,
-    "detail": "6:02 - 2nd"
-   },
-   "correct": null,
-   "graded_at": null
+   "status": "final",
+   "final_home": 85.0,
+   "final_away": 89.0,
+   "live": null,
+   "correct": true,
+   "graded_at": "2026-12-14T18:18:46.312044+00:00"
   },
   {
    "id": "seriea:401875032",
@@ -156317,9 +156373,9 @@
    "final_home": null,
    "final_away": null,
    "live": {
-    "home": 0.0,
+    "home": 1.0,
     "away": 0.0,
-    "detail": "18'"
+    "detail": "HT"
    },
    "correct": null,
    "graded_at": null
@@ -156338,7 +156394,7 @@
    "p_away": 0.4117,
    "p_draw": 0.0,
    "winner": "home",
-   "model_home": 0.5311,
+   "model_home": 0.5312,
    "market_home": 0.5883,
    "facts": [
     "Vegas: Ottawa Senators -1.5 \u00b7 O/U 6.5 (our ratings have Buffalo Sabres 1.3 better than the spread).",
@@ -156354,7 +156410,7 @@
     "Head to head this season: Ottawa Senators 1-0 (last: Ottawa Senators 2 - Buffalo Sabres 1, 11/4).",
     "Power rank: Buffalo Sabres #14 vs Ottawa Senators #4 (of 32)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -156392,7 +156448,7 @@
     "Upset risk: 18% chance Monza wins outright.",
     "Track record: teams we gave a 35% chance to win outright won 56% of the time (18 recent games tested)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -156430,7 +156486,7 @@
     "Upset chance: Tottenham Hotspur wins outright 23% of the time on our numbers.",
     "Track record: teams we gave a 54% chance to win outright won 55% of the time (33 recent games tested)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -156468,7 +156524,7 @@
     "Upset risk: 30% chance Celta Vigo wins outright.",
     "Track record: teams we gave a 35% chance to win outright won 26% of the time (19 recent games tested)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -156484,17 +156540,17 @@
    "commence_time": "2026-12-15T00:00:00+00:00",
    "home": "Charlotte Hornets",
    "away": "Toronto Raptors",
-   "home_score": 104.5,
+   "home_score": 105.5,
    "away_score": 106.0,
-   "p_home": 0.4765,
-   "p_away": 0.5235,
+   "p_home": 0.4976,
+   "p_away": 0.5024,
    "p_draw": 0.0,
    "winner": "away",
    "model_home": 0.4513,
-   "market_home": 0.4779,
+   "market_home": 0.5,
    "facts": [
-    "Vegas: Toronto Raptors -1.5 \u00b7 O/U 210.5 (our ratings have 8.0 more points than the total).",
-    "Market win chance: Toronto Raptors 52% \u00b7 Charlotte Hornets 48%.",
+    "Vegas: Charlotte Hornets -1.5 \u00b7 O/U 211.5 (our ratings have Toronto Raptors 3.2 better than the spread; our ratings have 7.0 more points than the total).",
+    "Market win chance: Toronto Raptors 50% \u00b7 Charlotte Hornets 50%.",
     "Our ratings alone: Toronto Raptors 110.1 @ Charlotte Hornets 108.4, Charlotte Hornets 45% to win. The prediction gives them 0% of the say on the total and 5% on the winner, the weight they earned in testing.",
     "Backed by 5,655 blind-tested games (2022-2026): this method picked 67.9% of winners (Vegas alone 67.9%, our ratings alone 65.5%) and missed the total by 14.19 points on average (ratings alone 15.01).",
     "Toronto Raptors (10-14) @ Charlotte Hornets (6-17).",
@@ -156506,7 +156562,7 @@
     "Head to head this season: Charlotte Hornets 0-1 (last: Charlotte Hornets 111 - Toronto Raptors 117, 12/7).",
     "Power rank: Toronto Raptors #14 vs Charlotte Hornets #27 (of 30)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -156522,16 +156578,16 @@
    "commence_time": "2026-12-15T00:00:00+00:00",
    "home": "Detroit Pistons",
    "away": "Brooklyn Nets",
-   "home_score": 111.0,
-   "away_score": 102.5,
-   "p_home": 0.7492,
-   "p_away": 0.2508,
+   "home_score": 110.5,
+   "away_score": 102.0,
+   "p_home": 0.7501,
+   "p_away": 0.2499,
    "p_draw": 0.0,
    "winner": "home",
    "model_home": 0.746,
-   "market_home": 0.7494,
+   "market_home": 0.7504,
    "facts": [
-    "Vegas: Detroit Pistons -8.5 \u00b7 O/U 213.5 (our ratings have 10.3 more points than the total).",
+    "Vegas: Detroit Pistons -8.5 \u00b7 O/U 212.5 (our ratings have 11.3 more points than the total).",
     "Market win chance: Brooklyn Nets 25% \u00b7 Detroit Pistons 75%.",
     "Our ratings alone: Brooklyn Nets 107.3 @ Detroit Pistons 116.5, Detroit Pistons 75% to win. The prediction gives them 0% of the say on the total and 5% on the winner, the weight they earned in testing.",
     "Backed by 5,655 blind-tested games (2022-2026): this method picked 67.9% of winners (Vegas alone 67.9%, our ratings alone 65.5%) and missed the total by 14.19 points on average (ratings alone 15.01).",
@@ -156544,7 +156600,7 @@
     "Power rank: Brooklyn Nets #26 vs Detroit Pistons #7 (of 30).",
     "Upset risk: 25% chance Brooklyn Nets wins outright."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -156582,7 +156638,7 @@
     "Power rank: Philadelphia 76ers #18 vs Orlando Magic #16 (of 30).",
     "Upset chance: Philadelphia 76ers wins outright 44% of the time on our numbers."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -156600,16 +156656,16 @@
    "away": "Stetson Hatters",
    "home_score": 84.4,
    "away_score": 66.4,
-   "p_home": 0.8212,
-   "p_away": 0.1788,
+   "p_home": 0.821,
+   "p_away": 0.179,
    "p_draw": 0.0,
    "winner": "home",
-   "model_home": 0.8212,
+   "model_home": 0.821,
    "market_home": null,
    "facts": [
     "Vegas: Cincinnati Bearcats -30.5 \u00b7 O/U 147.5 (our ratings have Stetson Hatters 12.5 better than the spread; our ratings have 3.2 more points than the total)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -156631,7 +156687,7 @@
    "p_away": 0.1947,
    "p_draw": 0.0,
    "winner": "home",
-   "model_home": 0.8404,
+   "model_home": 0.8403,
    "market_home": 0.8053,
    "facts": [
     "Vegas: UT Martin Skyhawks -8.5 \u00b7 O/U 131.5 (our ratings have UT Martin Skyhawks 11.0 better than the spread; our ratings have 11.4 more points than the total).",
@@ -156645,9 +156701,9 @@
     "Splits: UT Martin Skyhawks 4-0 at home; Northwestern State Demons 1-5 on the road.",
     "Power rank: Northwestern State Demons #171 vs UT Martin Skyhawks #25 (of 375).",
     "Upset risk: 16% chance Northwestern State Demons wins outright.",
-    "Track record: teams we gave a 86% chance to win outright won 62% of the time (259 recent games tested)."
+    "Track record: teams we gave a 86% chance to win outright won 62% of the time (260 recent games tested)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -156669,7 +156725,7 @@
    "p_away": 0.5209,
    "p_draw": 0.0,
    "winner": "away",
-   "model_home": 0.7095,
+   "model_home": 0.7094,
    "market_home": 0.4791,
    "facts": [
     "Vegas: Towson Tigers -1.5 \u00b7 O/U 136.5 (our ratings have Howard Bison 12.3 better than the spread; our ratings have 6.1 more points than the total).",
@@ -156685,7 +156741,7 @@
     "Power rank: Towson Tigers #174 vs Howard Bison #213 (of 375).",
     "Upset chance: Towson Tigers wins outright 29% of the time on our numbers."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -156707,7 +156763,7 @@
    "p_away": 0.5278,
    "p_draw": 0.0,
    "winner": "away",
-   "model_home": 0.4561,
+   "model_home": 0.4562,
    "market_home": 0.4722,
    "facts": [
     "Vegas: Florida Panthers -1.5 \u00b7 O/U 5.5 (our ratings have Philadelphia Flyers 1.2 better than the spread).",
@@ -156723,7 +156779,7 @@
     "Power rank: Florida Panthers #10 vs Philadelphia Flyers #25 (of 32).",
     "Upset risk: 46% chance Philadelphia Flyers wins outright."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -156740,16 +156796,16 @@
    "home": "Boston Celtics",
    "away": "Washington Wizards",
    "home_score": 110.6,
-   "away_score": 101.9,
-   "p_home": 0.7322,
-   "p_away": 0.2678,
+   "away_score": 102.9,
+   "p_home": 0.7244,
+   "p_away": 0.2756,
    "p_draw": 0.0,
    "winner": "home",
    "model_home": 0.7904,
-   "market_home": 0.7292,
+   "market_home": 0.7209,
    "facts": [
-    "Vegas: Boston Celtics -8.5 \u00b7 O/U 212.5 (our ratings have Boston Celtics 2.8 better than the spread; our ratings have 5.4 more points than the total).",
-    "Market win chance: Washington Wizards 27% \u00b7 Boston Celtics 73%.",
+    "Vegas: Boston Celtics -7.5 \u00b7 O/U 213.5 (our ratings have Boston Celtics 3.8 better than the spread; our ratings have 4.4 more points than the total).",
+    "Market win chance: Washington Wizards 28% \u00b7 Boston Celtics 72%.",
     "Our ratings alone: Washington Wizards 103.3 @ Boston Celtics 114.6, Boston Celtics 79% to win. The prediction gives them 0% of the say on the total and 5% on the winner, the weight they earned in testing.",
     "Backed by 5,655 blind-tested games (2022-2026): this method picked 67.9% of winners (Vegas alone 67.9%, our ratings alone 65.5%) and missed the total by 14.19 points on average (ratings alone 15.01).",
     "Washington Wizards (9-16) @ Boston Celtics (18-8).",
@@ -156761,7 +156817,7 @@
     "Head to head this season: Boston Celtics 1-0 (last: Boston Celtics 131 - Washington Wizards 116, 11/24).",
     "Power rank: Washington Wizards #28 vs Boston Celtics #2 (of 30)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -156783,7 +156839,7 @@
    "p_away": 0.5116,
    "p_draw": 0.0,
    "winner": "away",
-   "model_home": 0.6798,
+   "model_home": 0.6797,
    "market_home": 0.4884,
    "facts": [
     "Vegas: Charleston Cougars -1.5 \u00b7 O/U 152.5 (our ratings have Belmont Bruins 10.7 better than the spread; our ratings have 2.3 more points than the total).",
@@ -156795,11 +156851,11 @@
     "Season points per game: Charleston Cougars 90.0 scored / 75.2 allowed; Belmont Bruins 71.0 scored / 64.7 allowed.",
     "Last 5: Charleston Cougars 3-2 (avg margin +10.8); Belmont Bruins 2-3 (avg margin -5.2).",
     "Splits: Belmont Bruins 6-1 at home; Charleston Cougars 1-2 on the road.",
-    "Power rank: Charleston Cougars #76 vs Belmont Bruins #148 (of 375).",
+    "Power rank: Charleston Cougars #76 vs Belmont Bruins #146 (of 375).",
     "Upset chance: Charleston Cougars wins outright 32% of the time on our numbers.",
     "Track record: teams we gave a 36% chance to win outright won 17% of the time (267 recent games tested)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -156821,7 +156877,7 @@
    "p_away": 0.4884,
    "p_draw": 0.0,
    "winner": "home",
-   "model_home": 0.4228,
+   "model_home": 0.4229,
    "market_home": 0.5116,
    "facts": [
     "Vegas: Montreal Canadiens -1.5 \u00b7 O/U 6.5 (our ratings have Edmonton Oilers 2.0 better than the spread).",
@@ -156837,7 +156893,7 @@
     "Power rank: Edmonton Oilers #6 vs Montreal Canadiens #15 (of 32).",
     "Upset chance: Montreal Canadiens wins outright 42% of the time on our numbers."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -156875,7 +156931,7 @@
     "Power rank: Miami Heat #12 vs Chicago Bulls #24 (of 30).",
     "Upset risk: 33% chance Chicago Bulls wins outright."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -156913,7 +156969,7 @@
     "Upset risk: 25% chance Milwaukee Bucks wins outright.",
     "Track record: teams we gave a 74% chance to win outright won 75% of the time (53 recent games tested)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -156951,7 +157007,7 @@
     "Power rank: Golden State Warriors #15 vs Memphis Grizzlies #5 (of 30).",
     "Upset risk: 35% chance Golden State Warriors wins outright."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -156969,15 +157025,15 @@
    "away": "Pittsburgh Steelers",
    "home_score": 21.7,
    "away_score": 15.8,
-   "p_home": 0.7253,
-   "p_away": 0.2747,
+   "p_home": 0.7159,
+   "p_away": 0.2841,
    "p_draw": 0.0,
    "winner": "home",
    "model_home": 0.6489,
-   "market_home": 0.7253,
+   "market_home": 0.7159,
    "facts": [
     "Vegas: Jacksonville Jaguars -6 \u00b7 O/U 37.5 (our ratings have Pittsburgh Steelers 1.0 better than the spread; our ratings have 3.4 more points than the total).",
-    "Market win chance: Pittsburgh Steelers 27% \u00b7 Jacksonville Jaguars 73%.",
+    "Market win chance: Pittsburgh Steelers 28% \u00b7 Jacksonville Jaguars 72%.",
     "Wind forecast 8 mph at an outdoor stadium.",
     "Our ratings alone: Pittsburgh Steelers 17.9 @ Jacksonville Jaguars 22.9, Jacksonville Jaguars 65% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
     "Backed by 1,345 blind-tested games (2022-2026): this method picked 67.6% of winners (Vegas alone 67.6%, our ratings alone 64.1%) and missed the total by 10.25 points on average (ratings alone 10.69).",
@@ -156989,7 +157045,7 @@
     "Power rank: Pittsburgh Steelers #14 vs Jacksonville Jaguars #3 (of 32).",
     "Upset risk: 35% chance Pittsburgh Steelers wins outright."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -157005,16 +157061,16 @@
    "commence_time": "2026-12-15T01:30:00+00:00",
    "home": "Houston Rockets",
    "away": "New York Knicks",
-   "home_score": 108.5,
-   "away_score": 104.0,
-   "p_home": 0.6217,
-   "p_away": 0.3783,
+   "home_score": 109.0,
+   "away_score": 104.5,
+   "p_home": 0.6139,
+   "p_away": 0.3861,
    "p_draw": 0.0,
    "winner": "home",
    "model_home": 0.5916,
-   "market_home": 0.6232,
+   "market_home": 0.6151,
    "facts": [
-    "Vegas: Houston Rockets -4.5 \u00b7 O/U 212.5 (our ratings have New York Knicks 1.3 better than the spread; our ratings have 6.4 more points than the total).",
+    "Vegas: Houston Rockets -4.5 \u00b7 O/U 213.5 (our ratings have New York Knicks 1.3 better than the spread; our ratings have 5.4 more points than the total).",
     "Market win chance: New York Knicks 38% \u00b7 Houston Rockets 62%.",
     "Our ratings alone: New York Knicks 107.8 @ Houston Rockets 111.1, Houston Rockets 59% to win. The prediction gives them 0% of the say on the total and 5% on the winner, the weight they earned in testing.",
     "Backed by 5,655 blind-tested games (2022-2026): this method picked 67.9% of winners (Vegas alone 67.9%, our ratings alone 65.5%) and missed the total by 14.19 points on average (ratings alone 15.01).",
@@ -157027,7 +157083,7 @@
     "Power rank: New York Knicks #8 vs Houston Rockets #3 (of 30).",
     "Upset risk: 41% chance New York Knicks wins outright."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -157049,10 +157105,10 @@
    "p_away": 0.0301,
    "p_draw": 0.0,
    "winner": "home",
-   "model_home": 0.8747,
+   "model_home": 0.8741,
    "market_home": 0.9699,
    "facts": [
-    "Vegas: Wyoming Cowboys -21.5 \u00b7 O/U 161.5 (our ratings have Wyoming Cowboys 1.0 better than the spread; our ratings have 6.6 more points than the total).",
+    "Vegas: Wyoming Cowboys -21.5 \u00b7 O/U 161.5 (our ratings have 6.6 more points than the total).",
     "Market win chance: Winthrop Eagles 3% \u00b7 Wyoming Cowboys 97%.",
     "Our ratings alone: Winthrop Eagles 72.8 @ Wyoming Cowboys 95.3, Wyoming Cowboys 87% to win. The prediction gives them 15% of the say on the total and 0% on the winner, the weight they earned in testing.",
     "Backed by 17,422 blind-tested games (2022-2026): this method picked 72.8% of winners (Vegas alone 72.8%, our ratings alone 68.6%) and missed the total by 12.97 points on average (ratings alone 13.71).",
@@ -157061,11 +157117,11 @@
     "Season points per game: Winthrop Eagles 87.1 scored / 91.9 allowed; Wyoming Cowboys 81.1 scored / 65.4 allowed.",
     "Last 5: Winthrop Eagles 3-2 (avg margin +5.8); Wyoming Cowboys 3-2 (avg margin +13.0).",
     "Splits: Wyoming Cowboys 6-1 at home; Winthrop Eagles 1-6 on the road.",
-    "Power rank: Winthrop Eagles #296 vs Wyoming Cowboys #40 (of 375).",
+    "Power rank: Winthrop Eagles #294 vs Wyoming Cowboys #40 (of 375).",
     "Upset risk: 13% chance Winthrop Eagles wins outright.",
-    "Track record: teams we gave a 86% chance to win outright won 62% of the time (259 recent games tested)."
+    "Track record: teams we gave a 86% chance to win outright won 62% of the time (260 recent games tested)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -157103,7 +157159,7 @@
     "Upset chance: Phoenix Suns wins outright 43% of the time on our numbers.",
     "Track record: teams we gave a 45% chance to win outright won 42% of the time (53 recent games tested)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -157141,7 +157197,7 @@
     "Power rank: Minnesota Timberwolves #4 vs Utah Jazz #22 (of 30).",
     "Upset risk: 32% chance Utah Jazz wins outright."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -157163,12 +157219,12 @@
    "p_away": 0.4135,
    "p_draw": 0.0,
    "winner": "home",
-   "model_home": 0.7465,
+   "model_home": 0.7463,
    "market_home": 0.5865,
    "facts": [
     "Vegas: UC Davis Aggies -2.5 \u00b7 O/U 142.5 (our ratings have UC Davis Aggies 10.5 better than the spread; our ratings have 5.4 more points than the total).",
     "Market win chance: California Baptist Lancers 41% \u00b7 UC Davis Aggies 59%.",
-    "Our ratings alone: California Baptist Lancers 67.4 @ UC Davis Aggies 80.5, UC Davis Aggies 75% to win. The prediction gives them 15% of the say on the total and 0% on the winner, the weight they earned in testing.",
+    "Our ratings alone: California Baptist Lancers 67.5 @ UC Davis Aggies 80.5, UC Davis Aggies 75% to win. The prediction gives them 15% of the say on the total and 0% on the winner, the weight they earned in testing.",
     "Backed by 17,422 blind-tested games (2022-2026): this method picked 72.8% of winners (Vegas alone 72.8%, our ratings alone 68.6%) and missed the total by 12.97 points on average (ratings alone 13.71).",
     "California Baptist Lancers (5-5) @ UC Davis Aggies (6-4).",
     "UC Davis Aggies fresh off a 98-95 win over North Dakota State Bison (Thu 12/3).",
@@ -157179,7 +157235,7 @@
     "Power rank: California Baptist Lancers #325 vs UC Davis Aggies #307 (of 375).",
     "Upset risk: 25% chance California Baptist Lancers wins outright."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -157201,7 +157257,7 @@
    "p_away": 0.6269,
    "p_draw": 0.0,
    "winner": "away",
-   "model_home": 0.5682,
+   "model_home": 0.5683,
    "market_home": 0.3731,
    "facts": [
     "Vegas: Santa Clara Broncos -3.5 \u00b7 O/U 153.5 (our ratings have McNeese Cowboys 6.9 better than the spread; our ratings have 4.7 fewer points than the total).",
@@ -157217,7 +157273,7 @@
     "Upset chance: Santa Clara Broncos wins outright 43% of the time on our numbers.",
     "Track record: teams we gave a 44% chance to win outright won 39% of the time (127 recent games tested)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -157239,7 +157295,7 @@
    "p_away": 0.4495,
    "p_draw": 0.0,
    "winner": "home",
-   "model_home": 0.6573,
+   "model_home": 0.6572,
    "market_home": 0.5505,
    "facts": [
     "Vegas: Utah Tech Trailblazers -1.5 \u00b7 O/U 146.5 (our ratings have Utah Tech Trailblazers 6.4 better than the spread; our ratings have 4.1 more points than the total).",
@@ -157251,11 +157307,11 @@
     "Season points per game: Denver Pioneers 69.7 scored / 71.2 allowed; Utah Tech Trailblazers 83.3 scored / 78.9 allowed.",
     "Last 5: Denver Pioneers 3-2 (avg margin +1.6); Utah Tech Trailblazers 4-1 (avg margin +17.8).",
     "Splits: Utah Tech Trailblazers 5-1 at home; Denver Pioneers 3-6 on the road.",
-    "Power rank: Denver Pioneers #118 vs Utah Tech Trailblazers #234 (of 375).",
+    "Power rank: Denver Pioneers #119 vs Utah Tech Trailblazers #234 (of 375).",
     "Upset risk: 34% chance Denver Pioneers wins outright.",
     "Track record: teams we gave a 64% chance to win outright won 83% of the time (267 recent games tested)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -157277,7 +157333,7 @@
    "p_away": 0.4232,
    "p_draw": 0.0,
    "winner": "home",
-   "model_home": 0.6713,
+   "model_home": 0.6714,
    "market_home": 0.5768,
    "facts": [
     "Vegas: Colorado Avalanche -1.5 \u00b7 O/U 6.5 (our ratings agree).",
@@ -157293,7 +157349,7 @@
     "Head to head this season: Colorado Avalanche 0-1 (last: Colorado Avalanche 1 - Utah Mammoth 4, 11/18).",
     "Power rank: Utah Mammoth #17 vs Colorado Avalanche #3 (of 32)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -157331,7 +157387,7 @@
     "Head to head this season: Los Angeles Lakers 1-0 (last: Los Angeles Lakers 129 - New Orleans Pelicans 123, 12/2).",
     "Power rank: New Orleans Pelicans #25 vs Los Angeles Lakers #6 (of 30)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -157347,16 +157403,16 @@
    "commence_time": "2026-12-15T03:00:00+00:00",
    "home": "Stanford Cardinal",
    "away": "Northern Colorado Bears",
-   "home_score": 81.2,
-   "away_score": 59.7,
+   "home_score": 81.6,
+   "away_score": 60.1,
    "p_home": 0.974,
    "p_away": 0.026,
    "p_draw": 0.0,
    "winner": "home",
-   "model_home": 0.7861,
+   "model_home": 0.786,
    "market_home": 0.974,
    "facts": [
-    "Vegas: Stanford Cardinal -21.5 \u00b7 O/U 140.5 (our ratings have Northern Colorado Bears 5.9 better than the spread; our ratings have 2.2 more points than the total).",
+    "Vegas: Stanford Cardinal -21.5 \u00b7 O/U 141.5 (our ratings have Northern Colorado Bears 6.0 better than the spread; our ratings have 1.2 more points than the total).",
     "Market win chance: Northern Colorado Bears 3% \u00b7 Stanford Cardinal 97%.",
     "Our ratings alone: Northern Colorado Bears 63.6 @ Stanford Cardinal 79.1, Stanford Cardinal 79% to win. The prediction gives them 15% of the say on the total and 0% on the winner, the weight they earned in testing.",
     "Backed by 17,422 blind-tested games (2022-2026): this method picked 72.8% of winners (Vegas alone 72.8%, our ratings alone 68.6%) and missed the total by 12.97 points on average (ratings alone 13.71).",
@@ -157369,7 +157425,7 @@
     "Upset risk: 21% chance Northern Colorado Bears wins outright.",
     "Track record: teams we gave a 76% chance to win outright won 53% of the time (131 recent games tested)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -157391,12 +157447,12 @@
    "p_away": 0.4954,
    "p_draw": 0.0,
    "winner": "home",
-   "model_home": 0.7937,
+   "model_home": 0.7935,
    "market_home": 0.5046,
    "facts": [
     "Vegas: Oregon State Beavers -1.5 \u00b7 O/U 154.5 (our ratings have Oregon State Beavers 14.6 better than the spread; our ratings have 8.9 more points than the total).",
     "Market win chance: Arizona State Sun Devils 50% \u00b7 Oregon State Beavers 50%.",
-    "Our ratings alone: Arizona State Sun Devils 73.7 @ Oregon State Beavers 89.8, Oregon State Beavers 79% to win. The prediction gives them 15% of the say on the total and 0% on the winner, the weight they earned in testing.",
+    "Our ratings alone: Arizona State Sun Devils 73.7 @ Oregon State Beavers 89.7, Oregon State Beavers 79% to win. The prediction gives them 15% of the say on the total and 0% on the winner, the weight they earned in testing.",
     "Backed by 17,422 blind-tested games (2022-2026): this method picked 72.8% of winners (Vegas alone 72.8%, our ratings alone 68.6%) and missed the total by 12.97 points on average (ratings alone 13.71).",
     "Arizona State Sun Devils (8-2) @ Oregon State Beavers (11-0).",
     "Oregon State Beavers fresh off a 117-90 win over Lamar Cardinals (Fri 12/11).",
@@ -157407,7 +157463,7 @@
     "Upset risk: 21% chance Arizona State Sun Devils wins outright.",
     "Track record: teams we gave a 76% chance to win outright won 53% of the time (131 recent games tested)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -157429,7 +157485,7 @@
    "p_away": 0.3323,
    "p_draw": 0.0,
    "winner": "home",
-   "model_home": 0.588,
+   "model_home": 0.5881,
    "market_home": 0.6677,
    "facts": [
     "Vegas: San Jose Sharks -1.5 \u00b7 O/U 6.5 (our ratings have 1.3 more goals than the total).",
@@ -157445,7 +157501,7 @@
     "Head to head this season: San Jose Sharks 1-0 (last: Vancouver Canucks 2 - San Jose Sharks 3, 10/29).",
     "Power rank: Vancouver Canucks #32 vs San Jose Sharks #29 (of 32)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -157483,7 +157539,7 @@
     "Track record: teams we gave a 65% chance to win outright won 47% of the time (79 recent games tested).",
     "Best number: -230 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -157521,7 +157577,7 @@
     "Splits: Boston Bruins 11-8 at home; Florida Panthers 11-9 on the road.",
     "Head to head this season: Boston Bruins 1-1 (last: Boston Bruins 3 - Florida Panthers 7, 12/8)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -157543,7 +157599,7 @@
    "p_away": 0.4117,
    "p_draw": 0.0,
    "winner": "home",
-   "model_home": 0.5366,
+   "model_home": 0.5367,
    "market_home": 0.5883,
    "facts": [
     "Vegas: Buffalo Sabres -1.5 \u00b7 O/U 6.5 (our ratings have Calgary Flames 1.3 better than the spread).",
@@ -157559,7 +157615,7 @@
     "Splits: Buffalo Sabres 6-8 at home; Calgary Flames 7-11 on the road.",
     "Head to head this season: Buffalo Sabres 1-0 (last: Buffalo Sabres 4 - Calgary Flames 0, 12/3)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -157597,7 +157653,7 @@
     "Head to head this season: New Jersey Devils 2-0 (last: New Jersey Devils 9 - New York Rangers 2, 12/7).",
     "Power rank: New York Rangers #24 vs New Jersey Devils #2 (of 32)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -157619,7 +157675,7 @@
    "p_away": 0.5547,
    "p_draw": 0.0,
    "winner": "away",
-   "model_home": 0.3293,
+   "model_home": 0.3294,
    "market_home": 0.4453,
    "facts": [
     "Vegas: Tampa Bay Lightning -1.5 \u00b7 O/U 6.5 (our ratings agree).",
@@ -157635,7 +157691,7 @@
     "Head to head this season: Pittsburgh Penguins 1-0 (last: Pittsburgh Penguins 2 - Tampa Bay Lightning 1, 12/12).",
     "Power rank: Tampa Bay Lightning #13 vs Pittsburgh Penguins #23 (of 32)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -157657,7 +157713,7 @@
    "p_away": 0.6973,
    "p_draw": 0.0,
    "winner": "away",
-   "model_home": 0.3413,
+   "model_home": 0.3414,
    "market_home": 0.3027,
    "facts": [
     "Vegas: Carolina Hurricanes -1.5 \u00b7 O/U 6.5 (our ratings agree).",
@@ -157673,7 +157729,7 @@
     "Head to head this season: Columbus Blue Jackets 1-1 (last: Columbus Blue Jackets 3 - Carolina Hurricanes 2, 12/3).",
     "Power rank: Carolina Hurricanes #1 vs Columbus Blue Jackets #20 (of 32)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -157695,7 +157751,7 @@
    "p_away": 0.5186,
    "p_draw": 0.0,
    "winner": "away",
-   "model_home": 0.4403,
+   "model_home": 0.4411,
    "market_home": 0.4814,
    "facts": [
     "Vegas: Los Angeles Kings -1.5 \u00b7 O/U 5.5 (our ratings have Detroit Red Wings 1.2 better than the spread).",
@@ -157711,7 +157767,7 @@
     "Power rank: Los Angeles Kings #21 vs Detroit Red Wings #28 (of 32).",
     "Upset risk: 44% chance Detroit Red Wings wins outright."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -157733,7 +157789,7 @@
    "p_away": 0.4654,
    "p_draw": 0.0,
    "winner": "home",
-   "model_home": 0.5558,
+   "model_home": 0.5559,
    "market_home": 0.5346,
    "facts": [
     "Vegas: St. Louis Blues -1.5 \u00b7 O/U 6.5 (our ratings have Winnipeg Jets 1.1 better than the spread).",
@@ -157749,7 +157805,7 @@
     "Head to head this season: St. Louis Blues 1-0 (last: Winnipeg Jets 1 - St. Louis Blues 2, 10/20).",
     "Power rank: Winnipeg Jets #19 vs St. Louis Blues #16 (of 32)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -157771,7 +157827,7 @@
    "p_away": 0.3696,
    "p_draw": 0.0,
    "winner": "home",
-   "model_home": 0.6126,
+   "model_home": 0.6127,
    "market_home": 0.6304,
    "facts": [
     "Vegas: Nashville Predators -1.5 \u00b7 O/U 6.5 (our ratings agree).",
@@ -157787,7 +157843,7 @@
     "Head to head this season: Nashville Predators 1-0 (last: Nashville Predators 3 - Seattle Kraken 2, 12/12).",
     "Power rank: Seattle Kraken #27 vs Nashville Predators #11 (of 32)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -157809,7 +157865,7 @@
    "p_away": 0.3541,
    "p_draw": 0.0,
    "winner": "home",
-   "model_home": 0.616,
+   "model_home": 0.6161,
    "market_home": 0.6459,
    "facts": [
     "Vegas: Minnesota Wild -1.5 \u00b7 O/U 6.5 (our ratings agree).",
@@ -157825,7 +157881,7 @@
     "Head to head this season: Minnesota Wild 1-0 (last: Minnesota Wild 5 - Toronto Maple Leafs 2, 11/12).",
     "Power rank: Toronto Maple Leafs #26 vs Minnesota Wild #5 (of 32)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -157863,7 +157919,7 @@
     "Track record: teams we gave a 65% chance to win outright won 47% of the time (79 recent games tested).",
     "Best number: -440 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -157885,7 +157941,7 @@
    "p_away": 0.4546,
    "p_draw": 0.0,
    "winner": "home",
-   "model_home": 0.3516,
+   "model_home": 0.3517,
    "market_home": 0.5454,
    "facts": [
     "Vegas: Utah Mammoth -1.5 \u00b7 O/U 6.5 (our ratings have New York Islanders 2.4 better than the spread).",
@@ -157901,7 +157957,7 @@
     "Splits: Utah Mammoth 9-5 at home; New York Islanders 8-7 on the road.",
     "Power rank: New York Islanders #18 vs Utah Mammoth #17 (of 32)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -157923,7 +157979,7 @@
    "p_away": 0.4453,
    "p_draw": 0.0,
    "winner": "home",
-   "model_home": 0.5207,
+   "model_home": 0.5208,
    "market_home": 0.5547,
    "facts": [
     "Vegas: Dallas Stars -1.5 \u00b7 O/U 6.5 (our ratings have Washington Capitals 1.4 better than the spread).",
@@ -157939,7 +157995,7 @@
     "Head to head this season: Dallas Stars 1-0 (last: Dallas Stars 6 - Washington Capitals 5, 11/3).",
     "Power rank: Washington Capitals #8 vs Dallas Stars #7 (of 32)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -157977,7 +158033,7 @@
     "Track record: teams we gave a 55% chance to win outright won 42% of the time (64 recent games tested).",
     "Best number: -192 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2026-12-14T17:49:09.651883+00:00",
+   "updated_at": "2026-12-14T18:19:20.037547+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
