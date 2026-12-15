@@ -892,5 +892,19 @@
   "luck_control": "100 random tenths of all NHL ML bets through the same bar: 0 passed, 0 strong; luck alone gives ~0.07 passes across 10 tries at the ~1-in-150 base rate",
   "verdict": "dead: 0 of 10 passed. The market prices possession. High-shot-share dogs lost both arms (-13.8% on 100 tuning, -6.6% on 127 blind); the 'possession dog' that out-shoots the favorite lost both (-3.0% on 86, -4.5% on 116). High-faceoff dogs -7.6% / +0.8% (266 blind, se 7.0): a flip, not an edge. Favorites with a high shot share -5.9% / -0.7%, with a high faceoff share -9.0% / -5.4%. Fading a favorite with a low shot share: the fav went -2.9% / -10.0% (115 blind, se 8.1), the right direction but nowhere near the bar. Side note: this also says the PDO watch spot (cold-finishing dogs) isn't just good teams in disguise: low-shot-share dogs lost too (-16.5% / -3.4%).",
   "action": "Not wired. Dropped, not to be tweaked. Code: sportsedge/possessionstudy.py (rerunnable, not in the daily run)."
+ },
+ {
+  "date": "2026-12-15",
+  "idea": "Tennis tiebreak and record luck: is a player's lucky run priced as skill? Tiebreaks are close to coin flips once you know who's better, and a match record can run ahead of (or behind) the share of games a player actually won. If prices lean on the record, back the unlucky player and fade the lucky one (the tennis cousin of hockey PDO and the shooting/finishing luck studies; tennis luck was never tested). Per player and tour, from his last 20 EARLIER completed matches (10+ needed): tiebreak win % (a 7-6 set, 5+ played) with lucky = 70%+ and unlucky = 30% or less (fixed up front); record luck = match win % minus the win % his game share predicts (line fit on tuning seasons only: win% = -1.148 + 3.301 x game share), lucky / unlucky = top / bottom 20% of tuning values. Spots: own / opponent lucky / unlucky for each kind, plus 'luck gap' (own unlucky vs an opponent lucky). Bet at the Pinnacle close, -170 to +300, as dog (+100..+300), favorite and any price, ATP, WTA and both.",
+  "sports": [
+   "tennis_atp",
+   "tennis_wta"
+  ],
+  "data": "data/lines/tennis/hist_odds.csv.gz (tennis-data.co.uk results with set scores and Pinnacle closing odds), via sportsedge/tiebreakstudy.py",
+  "tuning": "2012-2019 (also fits the record-luck line and its cuts)",
+  "blind": "2021 on (2020 COVID tour left out), 81 variants",
+  "luck_control": "100 random tenths of all bets through the same bar: 0 passed, 0 strong; luck alone gives ~0.5 passes across 81 tries at the ~1-in-150 base rate",
+  "verdict": "watch, not wired: 1 of 81 passed, about what luck gives. The pass: WTA dogs whose record ran BEHIND their game share (unlucky) +2.8% on 2,124 tuning (se 2.8%) and +4.5% on 1,250 blind (se 3.7%), vs a WTA dog baseline of -2.5% / -3.5%. But it doesn't carry: ATP unlucky dogs lost both arms (-1.8% / -3.1%) and the pooled version is flat (+0.4% / -0.2%), and the tuning arm alone isn't clear of its own noise. Tiebreak luck isn't in the prices either way: backing tiebreak-unlucky players lost (-3.4% / -1.6% pooled), fading tiebreak-lucky ones lost (-0.4% / -3.5%). Lucky-record favorites lose a bit more than the vig (-5.7% / -5.8% vs a -3.2% to -4.1% favorite baseline) but never profit to fade. The market already discounts tennis luck.",
+  "action": "Not wired. WTA unlucky-record dogs logged as a watch spot only (no units, not on the board); rerun later as a fresh blind check on 2027+ matches, never re-tuned. Code: sportsedge/tiebreakstudy.py (rerunnable, not in the daily run)."
  }
 ]
