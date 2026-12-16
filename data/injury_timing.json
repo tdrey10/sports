@@ -125,10 +125,10 @@
  },
  "nba": {
   "sport": "nba",
-  "news": 106,
+  "news": 108,
   "key_news": 41,
   "questionable": {
-   "n": 56,
+   "n": 57,
    "clv_in_sample": {
     "bets": 28,
     "beat_close": 0.25,
@@ -136,18 +136,18 @@
     "avg_clv": -0.0321
    },
    "clv_blind": {
-    "bets": 28,
-    "beat_close": 0.321,
-    "se": 0.088,
-    "avg_clv": -0.0166
+    "bets": 29,
+    "beat_close": 0.31,
+    "se": 0.086,
+    "avg_clv": -0.0194
    },
    "verdict": "collecting"
   },
   "all": {
-   "n": 106,
-   "avg_news_move": -0.0108,
+   "n": 108,
+   "avg_news_move": -0.0103,
    "avg_drift": 0.0004,
-   "drift_same_way": 0.349,
+   "drift_same_way": 0.352,
    "graded": 105,
    "in_sample": {
     "bets": 52,
@@ -171,15 +171,15 @@
     "beat_close": 0.086
    },
    "clv_in_sample": {
-    "bets": 53,
-    "beat_close": 0.057,
-    "se": 0.032,
-    "avg_clv": -0.0251
+    "bets": 54,
+    "beat_close": 0.056,
+    "se": 0.031,
+    "avg_clv": -0.025
    },
    "clv_blind": {
-    "bets": 53,
-    "beat_close": 0.132,
-    "se": 0.047,
+    "bets": 54,
+    "beat_close": 0.13,
+    "se": 0.046,
     "avg_clv": -0.0214
    },
    "verdict": "no edge"
@@ -228,7 +228,7 @@
  },
  "nhl": {
   "sport": "nhl",
-  "news": 188,
+  "news": 191,
   "key_news": 23,
   "questionable": {
    "n": 32,
@@ -247,10 +247,10 @@
    "verdict": "collecting"
   },
   "all": {
-   "n": 188,
-   "avg_news_move": -0.001,
+   "n": 191,
+   "avg_news_move": -0.0007,
    "avg_drift": -0.0026,
-   "drift_same_way": 0.372,
+   "drift_same_way": 0.366,
    "graded": 188,
    "in_sample": {
     "bets": 94,
@@ -274,16 +274,16 @@
     "beat_close": 0.128
    },
    "clv_in_sample": {
-    "bets": 94,
-    "beat_close": 0.128,
+    "bets": 95,
+    "beat_close": 0.126,
     "se": 0.034,
-    "avg_clv": -0.0184
+    "avg_clv": -0.0182
    },
    "clv_blind": {
-    "bets": 94,
-    "beat_close": 0.128,
+    "bets": 96,
+    "beat_close": 0.125,
     "se": 0.034,
-    "avg_clv": -0.0215
+    "avg_clv": -0.0217
    },
    "verdict": "no edge"
   },
