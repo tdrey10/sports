@@ -906,5 +906,23 @@
   "luck_control": "100 random tenths of all bets through the same bar: 0 passed, 0 strong; luck alone gives ~0.5 passes across 81 tries at the ~1-in-150 base rate",
   "verdict": "watch, not wired: 1 of 81 passed, about what luck gives. The pass: WTA dogs whose record ran BEHIND their game share (unlucky) +2.8% on 2,124 tuning (se 2.8%) and +4.5% on 1,250 blind (se 3.7%), vs a WTA dog baseline of -2.5% / -3.5%. But it doesn't carry: ATP unlucky dogs lost both arms (-1.8% / -3.1%) and the pooled version is flat (+0.4% / -0.2%), and the tuning arm alone isn't clear of its own noise. Tiebreak luck isn't in the prices either way: backing tiebreak-unlucky players lost (-3.4% / -1.6% pooled), fading tiebreak-lucky ones lost (-0.4% / -3.5%). Lucky-record favorites lose a bit more than the vig (-5.7% / -5.8% vs a -3.2% to -4.1% favorite baseline) but never profit to fade. The market already discounts tennis luck.",
   "action": "Not wired. WTA unlucky-record dogs logged as a watch spot only (no units, not on the board); rerun later as a fresh blind check on 2027+ matches, never re-tuned. Code: sportsedge/tiebreakstudy.py (rerunnable, not in the daily run)."
+ },
+ {
+  "date": "2026-12-16",
+  "idea": "Common opponents: when both teams already played the same opponents this season, does comparing how each did against THOSE teams find sides the market misprices? Strength of schedule (11-04) averaged every opponent; this compares the same opponents head to head, a classic handicapper read, never tested. Per game, from earlier games of the same season only: each team's venue-adjusted margin vs each opponent (fixed home edge per sport, never tuned), averaged per opponent; common-opponent home margin = mean over shared opponents (never each other; 2+ shared in football, 3+ college hoops, 4+ MLB, 5+ NBA/NHL) of the difference, plus home edge. Market margin = minus the closing spread (NFL/NCAAF/NBA/NCAAB) or the no-vig moneyline turned into a margin (MLB/NHL). Cuts fixed up front: EDGE per sport (NFL 4, NCAAF 6, NBA 4, NCAAB 4, NHL 0.75, MLB 1.25 = about a third of a margin sd); spots: common opps like the side by EDGE+, by 2xEDGE+, dislike it by EDGE+. Bets at the real closing price: +100..+220 dog ML, -170..-120 lock-price favorite ML, spread in the four spread sports.",
+  "sports": [
+   "nfl",
+   "ncaaf",
+   "nba",
+   "ncaab",
+   "mlb",
+   "nhl"
+  ],
+  "data": "data/lines/espn/<sport> closing lines 2018+, via sportsedge/commonoppstudy.py",
+  "tuning": "2018-2021 seasons",
+  "blind": "2022 season on, 48 variants",
+  "luck_control": "100 random tenths of all dog / lock-price / spread bets through the same bar: 0 passed, 0 strong; luck alone gives ~0.3 passes across 48 tries at the ~1-in-150 base rate",
+  "verdict": "dead: 0 of 48 passed. The market already prices common opponents, and backing the read loses MORE than the vig: spread sides the common opponents like went -6.9% blind in the NBA (1,863 bets, se 2.2) and -5.8% in college hoops (2,807, se 1.8), worse than the ~-4.5% a random side loses; fading them was no better (NBA -1.8%, NCAAB -2.9%, still a loss). Dogs the read likes lost too (NBA -7.0% on 622, NCAAB -11.5% on 733, NHL -7.3% on 507, MLB -0.9% on 1,043). Lock-price NBA favorites it likes: -17.8% blind on 157 (se 6.8), a warning sign that a favorite looking great on paper is already over-bet. Football flipped sign between tuning and blind in nearly every arm (small samples). Nothing for the Dog of the Day here.",
+  "action": "Not wired. Dropped, not to be tweaked. Code: sportsedge/commonoppstudy.py (rerunnable, not in the daily run)."
  }
 ]

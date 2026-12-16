@@ -397,6 +397,17 @@ class Workspace:
         filled = backfill(self.ledger.entries.values(), res.scans)
         if filled:
             print(f"added game facts to {filled} open picks")
+        # Owner rule: 5-10 facts on every pick. Props skip the game facts, so they get the player's own.
+        if not self.demo:
+            from . import propfacts
+
+            try:
+                propped = propfacts.backfill(self.ledger.entries.values(), self.data_dir)
+            except Exception as exc:  # facts never stop a run
+                propped = 0
+                print("warning: prop facts failed:", exc)
+            if propped:
+                print(f"added player facts to {propped} open prop picks")
         # Owner, Nov 5: every open side pick says why that team, in stats (streaks, splits, rest...).
         from .insights import add_case
 
