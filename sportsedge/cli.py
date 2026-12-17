@@ -1123,6 +1123,21 @@ def cmd_pdo_study(args) -> int:
     return 0
 
 
+def cmd_ot_study(args) -> int:
+    """Overtime hangover (study of 2026-12-17), re-tested blind every morning; no units, never read by the board."""
+    from . import otstudy
+
+    data_dir = Path(args.data_dir)
+    res = otstudy.run(data_dir / "lines" / "espn", data_dir / "ot", refresh=args.fetch)
+    if not res["rows"]:
+        print("Overtime study: no lines yet")
+        return 0
+    res["watch"] = otstudy.watch(res)
+    print(otstudy.report(res))
+    (data_dir / "ot_study.json").write_text(json.dumps(res, indent=1, default=str))
+    return 0
+
+
 def cmd_tennis_history(args) -> int:
     from . import tennishist
 
@@ -1385,6 +1400,11 @@ def build_parser() -> argparse.ArgumentParser:
     pd = sub.add_parser("pdo-study", help="hockey PDO luck (shooting + save %%), blind, no units")
     pd.add_argument("--data-dir", default="data")
     pd.set_defaults(func=cmd_pdo_study)
+
+    ot = sub.add_parser("ot-study", help="overtime hangover (NBA/NHL/NFL/college hoops), blind, no units")
+    ot.add_argument("--fetch", action="store_true", help="check ESPN for overtime games not yet recorded first")
+    ot.add_argument("--data-dir", default="data")
+    ot.set_defaults(func=cmd_ot_study)
 
     th = sub.add_parser("tennis-history", help="tennis blind test on 2012+ closing odds (ATP and WTA)")
     th.add_argument("--fetch", action="store_true", help="refresh the odds history from the public archive first")
