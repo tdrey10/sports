@@ -924,5 +924,21 @@
   "luck_control": "100 random tenths of all dog / lock-price / spread bets through the same bar: 0 passed, 0 strong; luck alone gives ~0.3 passes across 48 tries at the ~1-in-150 base rate",
   "verdict": "dead: 0 of 48 passed. The market already prices common opponents, and backing the read loses MORE than the vig: spread sides the common opponents like went -6.9% blind in the NBA (1,863 bets, se 2.2) and -5.8% in college hoops (2,807, se 1.8), worse than the ~-4.5% a random side loses; fading them was no better (NBA -1.8%, NCAAB -2.9%, still a loss). Dogs the read likes lost too (NBA -7.0% on 622, NCAAB -11.5% on 733, NHL -7.3% on 507, MLB -0.9% on 1,043). Lock-price NBA favorites it likes: -17.8% blind on 157 (se 6.8), a warning sign that a favorite looking great on paper is already over-bet. Football flipped sign between tuning and blind in nearly every arm (small samples). Nothing for the Dog of the Day here.",
   "action": "Not wired. Dropped, not to be tweaked. Code: sportsedge/commonoppstudy.py (rerunnable, not in the daily run)."
+ },
+ {
+  "date": "2026-12-17",
+  "idea": "Overtime hangover: does a team whose last game went to overtime (extra minutes on the starters, often the night before another game) play worse than its price says, and does the side facing it play better? Lore: OT teams are flat next time out, worse on a back-to-back, and the team that LOST in OT is deflated. Closing prices may see only a 1-point/1-goal final, not the extra period. Never tested (rest, back-to-backs, close games and blown leads were, overtime never). Overtime flags come from ESPN's free scoreboard (status.period past regulation; NHL period 5 = shootout), saved as data/ot/<sport>.json. Spots fixed up front, never tuned: side off OT / off OT on a back-to-back (daily sports, <=36h) / lost its last game in OT / won its last game in OT / opponent off OT (side not) / opponent off OT on a back-to-back (side rested); totals: a team off OT, both off OT (over and under). Bets at the real closing price: +100..+220 dog ML, -170..-120 lock-price favorite ML, spread (NFL/NBA/NCAAB), totals.",
+  "sports": [
+   "nfl",
+   "nba",
+   "nhl",
+   "ncaab"
+  ],
+  "data": "data/lines/espn/<sport> closing lines 2018+ plus ESPN scoreboard periods (NBA 646 OT games of 12,552 = 5.1%, NHL 2,830 of 12,626 = 22%, NFL 155 of 2,681, NCAAB 3,050 of 55,485), via sportsedge/otstudy.py",
+  "tuning": "2018-2021 seasons",
+  "blind": "2022 season on, 76 variants",
+  "luck_control": "400 random tenths of all dog / lock-price / spread / total bets (100 per sport) through the same bar: 0 passed, 0 strong. At the ~1-in-150 base rate luck alone gives ~0.5 passes across 76 tries; we got 2 (about a 9% chance by luck alone).",
+  "verdict": "watch, not wired: 2 of 76 passed (both STRONG on the bar) but each blind z is only ~1.3, under the 1.65 luck guard. (1) NBA dog (+100..+220) whose opponent is off an OT game and it isn't: tuning 126 bets +13.0%, blind 149 bets +13.5% (se 10.2, z 1.32), positive in 6 of 9 seasons; the NBA pattern is coherent (lock-price NBA favorites off OT lost -25.7% tuning / -20.3% blind; NBA dogs that WON in OT lost -20.7% / -24.9%; NBA spread on the side that won in OT -19.4% / -12.1%). (2) NFL under when a team is off an OT game: tuning 106 +11.7%, blind 146 +10.1% (se 7.9, z 1.28), 7 of 9 seasons positive, small sample. Everything else lost or flipped: NHL OT is so common (22%) the market prices it (every NHL arm about -2% to -9%), college hoops loses about the vig everywhere (side off OT spread -4.6% both arms on 1,500-1,950 bets).",
+  "action": "Not wired (no units, not on the board). Both spots are watch items, never tweaked: rerun them blind with `hambino ot-study --fetch` (-> data/ot_study.json 'watch'; ESPN is asked only for months/days not finished yet, and the current month is never marked done early). Not added to the daily workflow: a change to the workflow file may not merge automatically, so a daily step is left for the owner to add by hand. If a watch spot's blind z clears 1.65 while still passing the bar, it becomes a candidate money spot for a human look. Takeaway for the Dog of the Day / Lock: an NBA side off an overtime game (favorite off OT, or a dog that just WON in OT) lost in both arms; a future filter could skip those."
  }
 ]
