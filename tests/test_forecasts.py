@@ -130,3 +130,40 @@ def test_prediction_study_trusts_vegas_when_it_predicts_better():
     b = res["blind"]
     assert b["total_error"]["blend"] <= b["total_error"]["ratings"]
     assert res["margin_per_logit"] > 0
+
+
+def test_prediction_study_falls_back_to_vegas_when_blind_seasons_say_the_weight_hurt():
+    # Bug fix Dec 18: the tuning seasons picked a ratings weight that made the BLIND predictions
+    # worse than Vegas alone (all nine nonzero weights in the Dec 18 study). A weight that loses blind isn't
+    # earned: that number sticks with Vegas (weight 0), and the tuned weight is kept for the record.
+    import random
+
+    from sportsedge import forecaststudy
+
+    rng = random.Random(7)
+    rows = []
+    for i in range(4000):
+        season = 2018 + i // 500
+        true_total, true_margin = rng.uniform(6, 11), rng.gauss(0, 1.5)
+        hs = max(0, round((true_total + true_margin) / 2 + rng.gauss(0, 2)))
+        as_ = max(0, round((true_total - true_margin) / 2 + rng.gauss(0, 2)))
+        p = 1 / (1 + 2.718 ** (-true_margin / 2.4))
+        ml = lambda p: -100 * p / (1 - p) if p >= 0.5 else 100 * (1 - p) / p  # noqa: E731
+        # Ratings know the true total in the tuning seasons (so tuning trusts them fully), then
+        # turn to noise in the blind seasons: the tuned total weight must not survive.
+        m_total = true_total if season <= 2021 else true_total + rng.gauss(0, 6)
+        rows.append({"season": season, "post": False, "hs": hs, "as": as_,
+                     "m_total": m_total, "m_margin": true_margin + rng.gauss(0, 2),
+                     "p_home": min(max(p + rng.gauss(0, 0.15), 0.05), 0.95),
+                     "total": true_total + rng.gauss(0, 1.5), "spread": -1.5, "ml": {"home": ml(p), "away": ml(1 - p)}})
+    res = forecaststudy.analyze(rows, "mlb")
+    assert res["tuned_weights"]["total"] > 0.5  # tuning loved the ratings
+    assert res["weights"]["total"] == 0.0 and "total" in res["vegas_fallback"]
+    b = res["blind"]
+    assert b["total_error"]["blend"] == b["total_error"]["vegas"]  # Vegas alone on the total
+    for k in ("margin", "win"):  # a weight the blind seasons did not reject is kept as tuned
+        if k not in res["vegas_fallback"]:
+            assert res["weights"][k] == res["tuned_weights"][k]
+    # model_trust (the live board's edge check) reads the guarded weight, not the tuned one.
+    from sportsedge.tiers import model_trust
+    assert model_trust({"mlb": res})["mlb:totals"] == 0.0

@@ -113,6 +113,26 @@ def analyze(rows: list[dict], sport: str, tune_last: int = TUNE_LAST) -> dict | 
     w_margin = _best(mse(mm, vm, M, tune & has_m))
     decided = M != 0
     w_win = _best([ll(w * pm + (1 - w) * q, tune & decided) for w in WEIGHTS])
+    tuned = {"total": w_total, "margin": w_margin, "win": w_win}
+    # Blind guard (Dec 18): a weight only counts as EARNED if the blind seasons agree. When the
+    # tuned weight makes the blind prediction worse than Vegas alone (total / margin miss, winner
+    # log loss), the prediction sticks with Vegas for that number (weight 0). In the 2026-12-18 run
+    # all nine nonzero tuned weights (MLB total/margin/winner, NHL total, NBA margin/winner, NFL
+    # margin, NCAAF winner, NCAAB total) predicted worse than Vegas in the blind seasons.
+    # model_trust reads these weights, so a model-only edge in those markets no longer counts as
+    # backed (proven bet types and spots keep their full edge).
+    b, bd, bm_ = blind, blind & decided, blind & has_m
+    fallback = []
+    if w_total and np.mean(np.abs(w_total * mt[b] + (1 - w_total) * vt[b] - T[b])) > np.mean(np.abs(vt[b] - T[b])):
+        w_total = 0.0
+        fallback.append("total")
+    if w_margin and bm_.any() and (np.mean(np.abs(w_margin * mm[bm_] + (1 - w_margin) * vm[bm_] - M[bm_]))
+                                   > np.mean(np.abs(vm[bm_] - M[bm_]))):
+        w_margin = 0.0
+        fallback.append("margin")
+    if w_win and bd.any() and ll(w_win * pm + (1 - w_win) * q, bd) > ll(q, bd):
+        w_win = 0.0
+        fallback.append("win")
     bt, bm, bp = w_total * mt + (1 - w_total) * vt, w_margin * mm + (1 - w_margin) * vm, w_win * pm + (1 - w_win) * q
     # Playoff games: how far the blend runs from the actual total (the regular season sets the weights).
     post_adj = 0.0
@@ -124,13 +144,14 @@ def analyze(rows: list[dict], sport: str, tune_last: int = TUNE_LAST) -> dict | 
         h, a = (t + m) / 2, (t - m) / 2
         return round(float(np.nanmean(((np.abs(h - hs) + np.abs(a - as_)) / 2)[mask])), 2)
 
-    b, bd, bm_ = blind, blind & decided, blind & has_m
     mae = lambda x, y, m: round(float(np.mean(np.abs(x[m] - y[m]))), 2)  # noqa: E731
     acc = lambda p, m: round(float(np.mean((p[m] > 0.5) == (M[m] > 0))), 3)  # noqa: E731
     return {
         "tune_seasons": f"{int(season[tune].min())}-{tune_last}", "blind_seasons": f"{tune_last + 1}-{int(season.max())}",
         "games": {"tune": int(tune.sum()), "blind": int(b.sum())},
         "weights": {"total": w_total, "margin": w_margin, "win": w_win},
+        "tuned_weights": tuned,
+        "vegas_fallback": fallback,
         "margin_per_logit": round(k, 3) if k is not None else None,
         "postseason_total_adj": post_adj,
         "blind": {
