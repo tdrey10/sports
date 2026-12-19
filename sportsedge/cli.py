@@ -1105,6 +1105,16 @@ def cmd_shop_study(args) -> int:
     res = shopstudy.run(src)
     print(shopstudy.report(res))
     (data_dir / "shop_study.json").write_text(json.dumps(res, indent=1, default=str))
+    # Study of 2026-12-19 (book disagreement and the lone mover), same archive: rerun blind every
+    # morning as the archive grows. Research only (no units); it never stops the shop study.
+    try:
+        from . import bookspreadstudy
+
+        bs = bookspreadstudy.run(src)
+        print(bookspreadstudy.report(bs))
+        (data_dir / "book_study.json").write_text(json.dumps(bs, indent=1, default=str))
+    except Exception as exc:
+        print(f"book disagreement study failed: {exc}")
     return 0
 
 
