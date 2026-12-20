@@ -167,3 +167,21 @@ def test_prediction_study_falls_back_to_vegas_when_blind_seasons_say_the_weight_
     # model_trust (the live board's edge check) reads the guarded weight, not the tuned one.
     from sportsedge.tiers import model_trust
     assert model_trust({"mlb": res})["mlb:totals"] == 0.0
+
+
+def test_prediction_cards_state_the_upset_chance_from_the_prediction_not_ratings_alone():
+    # Bug (Dec 20): a card read "Washington 75%" beside "Upset risk: 40% chance Arizona State wins"
+    # (our ratings alone). Every upset number on a prediction card must match the posted prediction.
+    provider, scans = _scans()
+    fs = forecasts.build(scans, Settings(), provider.now, _study(0.0, 0.0))
+    checked = 0
+    for f in fs:
+        assert not any(x.startswith(("Upset risk", "Upset chance", "Track record")) for x in f.facts)
+        probs = {"home": f.p_home, "away": f.p_away}
+        dog = max(probs, key=probs.get) if f.winner == "draw" else ("away" if f.winner == "home" else "home")
+        line = [x for x in f.facts if x.startswith("Upset watch:")]
+        assert len(line) == 1
+        team = f.home if dog == "home" else f.away
+        assert line[0] == f"Upset watch: {team} wins it outright {probs[dog]:.0%} of the time on this prediction."
+        checked += 1
+    assert checked

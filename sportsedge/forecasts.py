@@ -27,7 +27,11 @@ from .forecaststudy import COUNT, blend, logit
 from .odds import implied_prob, no_vig
 
 KEEP_DAYS = 14
-DROP = ("Best price", "Model ", "Projected score")  # shown on the card in their own way
+DROP = ("Best price", "Model ", "Projected score",  # shown on the card in their own way
+        # Bug fix (Dec 20): these come from our ratings-only win chance, so on a prediction card
+        # they disagreed with the posted (Vegas-weighted) number: "75% to win" next to "40% upset
+        # risk". The card states the upset chance from the prediction itself instead.
+        "Upset risk", "Upset chance", "Track record")
 
 
 @dataclass
@@ -213,6 +217,11 @@ def build(scans: list[SportScan], settings: Settings, now: datetime, study: dict
                                  f"{b['total_error']['ratings']}).")
                 else:
                     facts.append("No history test for this league yet: it uses the average weights of the tested sports.")
+            others = [s for s in sides if s != winner and s != "draw"]
+            if others:
+                dog = max(others, key=lambda s: p[s])
+                facts.append(f"Upset watch: {ctx.home if dog == 'home' else ctx.away} wins it outright "
+                             f"{p[dog]:.0%} of the time on this prediction.")
             side = winner if winner != "draw" else "home"
             pick = next((x for x in scan.picks if x.event_id == ev_id and x.market == "h2h" and x.side == side
                          and not x.is_prop), None)
