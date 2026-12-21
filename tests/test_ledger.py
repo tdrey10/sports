@@ -605,3 +605,16 @@ def test_a_formula_dog_under_the_floor_is_pulled():
     c.reasons = ["r", ENGINE_MARK]
     L.publish([c], NOW)
     assert [e.status for e in L.withdraw(Settings(proven=set()), NOW)] == ["void"]
+
+
+def test_sharp_money_picks_get_their_own_tier_record():
+    # Bug fix Dec 21: by_tier skipped the Sharp Value tier, so its money record never showed in the breakdown.
+    from sportsedge.ledger import Ledger
+
+    ledger = Ledger()
+    ledger.publish([card(make_pick(), tier="sharp", units=1.0)], START)
+    for e in ledger.entries.values():
+        e.status, e.profit = "won", 0.91
+    stats = ledger.stats(START)
+    assert stats["by_tier"]["sharp"]["won"] == 1
+    assert stats["by_tier"]["value"]["won"] == 0  # not counted under another tier
