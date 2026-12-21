@@ -380,6 +380,10 @@ def refresh(provider, root, now: datetime) -> int:
         if p.exists():
             ledger = Ledger.load(p)
             graded += refresh_scores(provider, ledger, now)
+            if p.name in (path(root).name, LEGS):
+                from .doctorclose import fill
+
+                fill(ledger, root, now)  # owner, Dec 21: save the closing line on The Doctor's slips
             if any(e.sport.startswith("tennis_") and not e.settled for e in ledger.entries.values()):
                 from . import tennis
 
@@ -464,6 +468,12 @@ def _flat(entries) -> dict:
     return {"won": won, "lost": lost, "push": push, "units": round(units, 2), "pending": sum(not e.settled for e in entries)}
 
 
+def _close(entries) -> dict:
+    from .doctorclose import summary
+
+    return summary(entries)
+
+
 def scoreboard(ours: Ledger, root) -> dict | None:
     """Both records since the contest started, one unit flat each."""
     p = path(root)
@@ -485,6 +495,7 @@ def scoreboard(ours: Ledger, root) -> dict | None:
     grim_p, grim_parlays = _parlay_record([p for p in ours.parlays if p.created_at >= START.isoformat()] + gl.parlays, entries)
     return {"since": START.isoformat(), "names": {"you": "The Doctor", "us": "Grim"},
             "leans": _flat(grim), "you": _record(yours),
+            "you_close": _close([*yours, *legs.entries.values()]),
             "grim_picks": [{"selection": e.selection, "matchup": e.matchup, "odds": e.odds, "start": e.start.isoformat(),
                             "status": e.status, "final": e.final, "money": e.units > 0}
                            for e in sorted(grim, key=lambda e: e.start, reverse=True)[:10]],
