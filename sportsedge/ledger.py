@@ -777,7 +777,9 @@ class Ledger:
             }
 
         week_ago = now - timedelta(days=7)
-        by_tier = {t: summary([e for e in plays if e.tier == t]) for t in ("lock", "dog", "prop", "value", "early", "live_win", "live_plus")}
+        by_tier = {t: summary([e for e in plays if e.tier == t]) for t in ("lock", "dog", "prop", "value", "early", "sharp", "live_win", "live_plus")}
+        # Dec 21: the Sharp Value tier (price shopping, proven in football) carries money but was missing here,
+        # so its record (college football 7-5, +2.25u) never showed up in the tier breakdown.
         by_tier["live"] = summary([e for e in plays if e.tier in LIVE_TIERS])
         # Each sport's record: its unit plays, and every graded pick (leans count as 1 unit).
         by_sport = {}

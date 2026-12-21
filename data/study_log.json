@@ -985,5 +985,22 @@
   "blind": "2022-2026 seasons, 72 variants (6 sports x 6 spots x over/under)",
   "luck_control": "600 random tenths of all totals (100 per sport, random over or under at the closing price) through the same bar: 1 passed (about 1 in 600). At that rate luck alone gives ~0.1 passes across 72 tries; we got 0.",
   "verdict": "dead, nothing wired: 0 of 72 passed. The total already prices a team's last game. Closest: NBA under when both teams are off a dud, tuning 276 bets +2.6% (se 5.7) / blind 302 bets +4.9% (se 5.5), and NBA over when both are off a shootout, +1.3% on 264 / +4.0% on 314 (se 5.4): both under one standard error, and their mirrors lost (NBA under after shootouts -10.1% / -13.0%). Fading a shootout with the under lost in NBA, NHL blind (-18.6% on 321) and college hoops; chasing it with the over lost in college hoops, MLB and both football leagues. MLB overs lose 4-11% in every spot (the over juice). Nothing near the bar; dropped."
+ },
+ {
+  "date": "2026-12-21",
+  "idea": "Unfamiliar role: does the market misprice a team playing a role it rarely plays? Role = share of a team's EARLIER lined games this season in which it closed the moneyline favorite (min games: NFL/college football 4, college hoops 8, NBA/NHL 10, MLB 20). Cuts fixed up front, never tuned: usual favorite 75%+, usual dog 25% or less, never a dog yet 100%. Spots (closing moneyline; dogs +100..+220, favorites -170..-120): usual favorite as a dog (back the dog / back the favorite against it), never a dog this season now a dog, usual dog as a lock-price favorite (back it / back the dog against it), role swap (usual-favorite dog vs usual-dog favorite). Never tested: earlier studies used season record gaps, results vs prices, last-game price whiplash and a market rating, never the share of games spent as the favorite.",
+  "sports": [
+   "nfl",
+   "ncaaf",
+   "nba",
+   "ncaab",
+   "mlb",
+   "nhl"
+  ],
+  "data": "ESPN closing moneylines data/lines/espn/<sport>/*.csv.gz (2018+ lined seasons), via sportsedge/rolestudy.py",
+  "tuning": "2018-2021 seasons (in-sample record; cuts fixed up front, nothing tuned)",
+  "blind": "2022-2026 seasons, 36 variants (6 sports x 6 spots)",
+  "luck_control": "600 random tenths of all +100..+220 dogs and -170..-120 favorites (100 per sport) through the same bar: 8 passed (2 strong), about 1 in 75. At that rate luck alone gives ~0.5 passes across 36 tries; we got 0.",
+  "verdict": "dead, nothing wired: 0 of 36 passed. The market prices a team's role. Good teams as rare dogs lost blind in 5 of 6 sports (MLB -9.7% on 477, NHL -6.4% on 450, college hoops -5.1% on 824, NFL -12.6% on 109, NBA -4.2% on 329); only college football won blind (+9.3% on 240) after losing in tuning (-8.4% on 134). Never-a-dog-yet dogs: too few outside college (NBA/NHL/MLB under 10 blind). Usual dogs as lock-price favorites lost blind in all 6 sports (-4.6% to -16.1%, ~1,300 bets) but tuning was only about the usual -3% to -4% vig for that price band, so it is no edge to fade them: backing the dog against them was +7.1% NBA (132), +6.2% NHL (193), +4.9% college football (80) blind but lost in tuning in NBA/NHL (-4.8%, -23.5%); best blind z 1.27 (MLB favorite vs a usual favorite turned dog, +5.3% on 408 after -4.3% tuning). Nothing near the bar; dropped."
  }
 ]
