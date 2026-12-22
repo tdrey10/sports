@@ -1,7 +1,11 @@
 import gzip
 import json
+from argparse import Namespace
 
-from sportsedge import shopstudy
+import pytest
+import requests
+
+from sportsedge import cli, shopstudy
 
 
 def test_best_price_against_the_other_books_consensus():
@@ -39,3 +43,59 @@ def test_football_sharp_value_skips_edges_over_four_percent():
     from sportsedge.sharp import MAX_EV, MAX_EV_BY_SPORT
 
     assert MAX_EV_BY_SPORT["nfl"] == MAX_EV_BY_SPORT["ncaaf"] == 0.04 < MAX_EV
+
+
+class _Resp:
+    def __init__(self, status, content=b"x"):
+        self.status_code, self.content = status, content
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise requests.HTTPError(f"{self.status_code} error")
+
+
+class _Archive:
+    """The public archive: football months exist, summer months are 404."""
+
+    def __init__(self, broken=""):
+        self.urls, self.broken = [], broken
+
+    def get(self, url, timeout=0):
+        self.urls.append(url)
+        if self.broken and self.broken in url:
+            return _Resp(403)
+        return _Resp(404 if url.endswith(("-04.csv", "-05.csv", "-06.csv")) else 200)
+
+
+def test_fetch_never_asks_githubs_rate_limited_api(tmp_path):
+    # Dec 22, 2026: "403 rate limit exceeded" from api.github.com, so the study saved nothing.
+    s = _Archive()
+    shopstudy.fetch(tmp_path, s)
+    assert not any("api.github.com" in u for u in s.urls)
+    names = {f.name for f in (tmp_path / "results").iterdir()}
+    assert {"nfl-2020-01.csv", "nfl-2024-10.csv", "ncaaf-2024-10.csv"} <= names
+    assert "nfl-2024-05.csv" not in names  # a month the archive doesn't have is skipped
+    assert (tmp_path / shopstudy.COMPLETE).exists()
+    again = _Archive()
+    shopstudy.fetch(tmp_path, again)
+    assert not any("2024-10" in u for u in again.urls)  # past months are kept
+
+
+def test_fetch_fails_loudly_when_the_archive_has_no_results(tmp_path):
+    class Empty(_Archive):
+        def get(self, url, timeout=0):
+            return _Resp(404 if "/games/" in url else 200)
+
+    with pytest.raises(FileNotFoundError):
+        shopstudy.fetch(tmp_path, Empty())
+    assert not (tmp_path / shopstudy.COMPLETE).exists()
+
+
+def test_an_incomplete_download_keeps_the_last_saved_study(tmp_path, monkeypatch):
+    monkeypatch.setattr(shopstudy.time, "sleep", lambda s: None)
+    monkeypatch.setattr(shopstudy.requests, "Session", lambda: _Archive(broken="games/ncaaf"))
+    saved = tmp_path / "shop_study.json"
+    saved.write_text('{"rows": ["yesterday"]}')
+    args = Namespace(data_dir=str(tmp_path), fetch=True)
+    assert cli.cmd_shop_study(args) == 1  # shows up as an error in the run, not a silent pass
+    assert saved.read_text() == '{"rows": ["yesterday"]}'

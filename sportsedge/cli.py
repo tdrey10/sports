@@ -1099,6 +1099,10 @@ def cmd_shop_study(args) -> int:
             shopstudy.fetch(src)
         except Exception as exc:  # keep testing on what was saved
             print(f"could not refresh the odds history: {exc}")
+            if not (src / shopstudy.COMPLETE).exists():
+                # Bug fix Dec 22: half a download crashed the study (or would grade it on missing games).
+                print("price-shopping study: download incomplete, keeping the last saved results")
+                return 1
     if not (src / "americanfootball_nfl.jsonl.gz").exists():
         print("price-shopping study: no odds history yet")
         return 0

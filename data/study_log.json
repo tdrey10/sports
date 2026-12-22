@@ -1002,5 +1002,21 @@
   "blind": "2022-2026 seasons, 36 variants (6 sports x 6 spots)",
   "luck_control": "600 random tenths of all +100..+220 dogs and -170..-120 favorites (100 per sport) through the same bar: 8 passed (2 strong), about 1 in 75. At that rate luck alone gives ~0.5 passes across 36 tries; we got 0.",
   "verdict": "dead, nothing wired: 0 of 36 passed. The market prices a team's role. Good teams as rare dogs lost blind in 5 of 6 sports (MLB -9.7% on 477, NHL -6.4% on 450, college hoops -5.1% on 824, NFL -12.6% on 109, NBA -4.2% on 329); only college football won blind (+9.3% on 240) after losing in tuning (-8.4% on 134). Never-a-dog-yet dogs: too few outside college (NBA/NHL/MLB under 10 blind). Usual dogs as lock-price favorites lost blind in all 6 sports (-4.6% to -16.1%, ~1,300 bets) but tuning was only about the usual -3% to -4% vig for that price band, so it is no edge to fade them: backing the dog against them was +7.1% NBA (132), +6.2% NHL (193), +4.9% college football (80) blind but lost in tuning in NBA/NHL (-4.8%, -23.5%); best blind z 1.27 (MLB favorite vs a usual favorite turned dog, +5.3% on 408 after -4.3% tuning). Nothing near the bar; dropped."
+ },
+ {
+  "date": "2026-12-22",
+  "idea": "Fast and slow starters: does the first-half market miss teams that always play their best ball early (or start flat)? Start index = a side's average first-half margin this season minus SHARE x its average final margin, earlier games only, resets each season (SHARE = how much of a final margin is there at the half, fit on tuning seasons; MLB half = first five innings). Fast = top quarter of tuning indexes, slow = bottom quarter, fixed up front. Spots: fast starter, slow starter, fast vs slow opponent, slow vs fast opponent. Bets at real closing prices: first-half ML, first-half spread (-170..+220), full-game +100..+220 dog ML, -170..-120 favorite ML. Never tested: earlier studies used the last game's second half, last game's blown lead and the half vs full-game price gap, never a season-long first-half profile.",
+  "sports": [
+   "nfl",
+   "ncaaf",
+   "nba",
+   "ncaab",
+   "mlb"
+  ],
+  "data": "ESPN first-half scores and closing first-half/full-game prices data/lines/espn/<sport>/*.csv.gz (2018+), via sportsedge/faststartstudy.py. NHL skipped (no first-period lines); no NFL first-half lines for 2023 and almost none for NBA 2024-2025.",
+  "tuning": "2018-2021 seasons (SHARE and quarter cuts only)",
+  "blind": "2022-2026 seasons, 80 variants (5 sports x 4 spots x 4 bets)",
+  "luck_control": "500 random tenths (25 per sport and bet kind) through the same bar: 3 passed (0 strong), so ~0.5 passes expected across 80 tries. Tougher check: the start indexes shuffled between games of the same season 200 times, whole grid rerun: 0.8 passes on average, 2+ passes in 21.5% of shuffles, a pass with blind z 1.9 or better in 11.5%. We got 2, best z 1.90: not beyond luck.",
+  "verdict": "watch, not wired, no units: 2 of 80 passed (neither STRONG) and they are one spot counted twice: NFL fast starter vs a slow starter, first-half ML (tuning 51 bets +14.2%, blind 64 bets +23.6%, z 1.90) and first-half spread (tuning 79 bets +2.1%, blind 91 bets +16.5%, z 1.69). The first-half spread won in all 4 blind seasons with lines (2022 +25%, 2024 +9%, 2025 +19%, 2026 +7%) but lost in 2020 and 2021. Shuffled noise does as well about 1 time in 5 to 9, so no money; look again once the 2026 playoffs and 2027 season add bets, same rules, no retuning. Everything else is dead: big samples lose about the vig both arms (college hoops first-half spreads -4.6% to -6.7% blind, MLB first-five ML -3.1% to -6.2%), and it says nothing for full-game dogs."
  }
 ]
