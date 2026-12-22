@@ -28,6 +28,7 @@ import json
 import math
 import random
 import statistics
+import time
 from collections import defaultdict
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -37,7 +38,8 @@ import requests
 from .nflhist import PROVEN_BETS
 
 RAW = "https://raw.githubusercontent.com/D503therapper/autonomous-crypto-engine/main/data/sports/"
-API = "https://api.github.com/repos/D503therapper/autonomous-crypto-engine/contents/data/sports/games/"
+FIRST_MONTH = (2020, 1)
+COMPLETE = "fetched.ok"  # written only when a whole download worked
 SPORTS = {"nfl": "americanfootball_nfl", "ncaaf": "americanfootball_ncaaf"}
 TUNE_LAST = 2022
 HOURS = (1, 6, 24)
@@ -58,27 +60,56 @@ def _season(d: datetime) -> int:
     return d.year if d.month >= 7 else d.year - 1
 
 
+def _months(now: datetime) -> list[str]:
+    y, m = FIRST_MONTH
+    out = []
+    while (y, m) <= (now.year, now.month):
+        out.append(f"{y}-{m:02d}")
+        y, m = (y, m + 1) if m < 12 else (y + 1, 1)
+    return out
+
+
+def _get(s, url: str, timeout: int, tries: int = 3, wait: float = 2.0):
+    """The file, or None when the archive doesn't have it (404). Other errors are retried, then raised."""
+    for i in range(tries):
+        try:
+            r = s.get(url, timeout=timeout)
+            if r.status_code == 404:
+                return None
+            r.raise_for_status()
+            return r
+        except requests.RequestException:
+            if i == tries - 1:
+                raise
+            time.sleep(wait * (i + 1))
+
+
 def fetch(dest: Path, session: requests.Session | None = None) -> Path:
-    """Odds history and 2020+ results for NFL and college football into ``dest``."""
+    """Odds history and 2020+ results for NFL and college football into ``dest``.
+
+    Bug fix Dec 22: the list of result files came from GitHub's API, which refused it (60 calls an
+    hour per address, shared by every Actions run on that machine), so the study crashed and
+    saved nothing. The files are named by month, so ask for each month and skip the ones that aren't there.
+    """
     s = session or requests.Session()
     dest = Path(dest)
     (dest / "results").mkdir(parents=True, exist_ok=True)
+    now = datetime.now()
     for sport, key in SPORTS.items():
-        r = s.get(RAW + f"odds_history/{key}.jsonl.gz", timeout=120)
-        r.raise_for_status()
+        r = _get(s, RAW + f"odds_history/{key}.jsonl.gz", 120)
+        if r is None:
+            raise FileNotFoundError(f"no {key} odds history in the archive")
         (dest / f"{key}.jsonl.gz").write_bytes(r.content)
-        listing = s.get(API + sport, timeout=60)
-        listing.raise_for_status()
-        for item in listing.json():
-            name = item["name"]
-            if not name.endswith(".csv") or name[:4] < "2020":
-                continue
-            out = dest / "results" / f"{sport}-{name}"
-            if out.exists() and name[:7] < datetime.now().strftime("%Y-%m"):
+        for month in _months(now):
+            out = dest / "results" / f"{sport}-{month}.csv"
+            if out.exists() and month < now.strftime("%Y-%m"):
                 continue  # past months don't change
-            f = s.get(RAW + f"games/{sport}/{name}", timeout=60)
-            f.raise_for_status()
-            out.write_bytes(f.content)
+            f = _get(s, RAW + f"games/{sport}/{month}.csv", 60)
+            if f is not None:
+                out.write_bytes(f.content)
+        if not any((dest / "results").glob(f"{sport}-*.csv")):
+            raise FileNotFoundError(f"no {sport} results in the archive")
+    (dest / COMPLETE).write_text(now.isoformat())
     return dest
 
 
