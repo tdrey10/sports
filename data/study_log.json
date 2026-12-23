@@ -1018,5 +1018,18 @@
   "blind": "2022-2026 seasons, 80 variants (5 sports x 4 spots x 4 bets)",
   "luck_control": "500 random tenths (25 per sport and bet kind) through the same bar: 3 passed (0 strong), so ~0.5 passes expected across 80 tries. Tougher check: the start indexes shuffled between games of the same season 200 times, whole grid rerun: 0.8 passes on average, 2+ passes in 21.5% of shuffles, a pass with blind z 1.9 or better in 11.5%. We got 2, best z 1.90: not beyond luck.",
   "verdict": "watch, not wired, no units: 2 of 80 passed (neither STRONG) and they are one spot counted twice: NFL fast starter vs a slow starter, first-half ML (tuning 51 bets +14.2%, blind 64 bets +23.6%, z 1.90) and first-half spread (tuning 79 bets +2.1%, blind 91 bets +16.5%, z 1.69). The first-half spread won in all 4 blind seasons with lines (2022 +25%, 2024 +9%, 2025 +19%, 2026 +7%) but lost in 2020 and 2021. Shuffled noise does as well about 1 time in 5 to 9, so no money; look again once the 2026 playoffs and 2027 season add bets, same rules, no retuning. Everything else is dead: big samples lose about the vig both arms (college hoops first-half spreads -4.6% to -6.7% blind, MLB first-five ML -3.1% to -6.2%), and it says nothing for full-game dogs."
+ },
+ {
+  "date": "2026-12-23",
+  "idea": "League games vs non-league games in college sports: does the market price the switch from strangers in November to league play? Spots fixed up front: league home / road, a side's first league game of the season (home / road), non-league home / road, and non-league games between a much stronger and a much weaker league. +100..+220 dog ML, -170..-120 favorite ML, spreads, and overs / unders.",
+  "sports": [
+   "ncaab",
+   "ncaaf"
+  ],
+  "data": "ESPN closing lines data/lines/espn/<sport>/*.csv.gz (2018+), via sportsedge/leaguestudy.py. No conference column in the archive, so leagues are read from LAST season's schedule (who met or shared opponents in Jan-Feb for hoops, Oct-Nov for football). Label check: 92-94% of Jan-Mar hoops games and 1% of November ones come out as league games; football is rougher (about 80% in Oct-Nov). This season's missing totals filled from our own saved closing lines.",
+  "tuning": "2018-2021 seasons (league-strength cut only: top quarter of gaps)",
+  "blind": "2022-2026 seasons, 60 variants (2 sports x 30)",
+  "luck_control": "500 random tenths of the same bets (50 per sport and bet kind) through the same bar: 2 passed (0 strong), so luck alone gives ~0.2 passes across 60 tries. We got 0.",
+  "verdict": "dead, nothing wired: 0 of 60 passed. The market prices league play. Closest: college hoops non-league home dogs +100 to +220 (tuning 445 bets +11.2%, blind 790 bets +3.1%, z 0.73), under one standard error. Avoid list: hoops favorites -170 to -120 on the road in non-league games lost 9.6% blind (485) and in their league opener lost 25.3% (60); road dogs in league play lost 6.6% (2,802). Spreads and totals lose about the vig or worse in every big sample."
  }
 ]

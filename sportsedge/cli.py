@@ -982,7 +982,7 @@ def cmd_espn_history(args) -> int:
     for sport in args.sports:
         folder = data_dir / "lines" / "espn" / sport
         if src is not None and (src / sport).exists():
-            print(f"{espnhist.build(src / sport, folder, sport)} {sport.upper()} games saved")
+            print(f"{espnhist.build(src / sport, folder, sport, data_dir / 'games' / sport)} {sport.upper()} games saved")
         if sport not in espnhist.GRID or not any(folder.glob("*.csv.gz")):
             continue  # NFL and college football have longer model tests of their own; here they feed the studies
         out[sport] = espnhist.run(folder, sport)
