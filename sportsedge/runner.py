@@ -187,6 +187,12 @@ def run_cycle(
     if d503 and not held:
         _audit(ledger, now, d5_root)
     ledger.withdraw(settings, now)
+    try:  # owner, Dec 22: injury news after a money play posts pulls it before the game (newscheck.py)
+        from . import newscheck
+
+        newscheck.pull(ledger, d5_root, now)
+    except Exception as exc:  # the news check never stops the board
+        log.warning("news check failed: %s", exc)
     if not held:
         ledger.post_parlays(now)
     ledger.update_prices(out.scans, now)
