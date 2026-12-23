@@ -59,7 +59,9 @@ def test_the_spot_gets_money_only_while_it_beats_luck(tmp_path):
     (tmp_path / "line_studies.json").write_text(json.dumps({"rows": [
         ROW, {**ROW, "sport": "nhl", "blind": {"bets": 155, "flat_roi": 0.108, "se": 0.093}}]}))
     got = proven.passed(tmp_path)
-    assert [(r["sport"], r["market"]) for r in got] == [("nba", "moneyline dog")]  # NHL's z of 1.16 is luck-sized
+    assert [(r["sport"], r["market"]) for r in got if not r.get("watch")] == [("nba", "moneyline dog")]
+    # NHL's z of 1.16 is luck-sized: no full stake, only the small near-miss bet (owner, Dec 22)
+    assert [(r["sport"], r["market"]) for r in got if r.get("watch")] == [("nhl", "moneyline dog")]
 
 
 def _board(now, home_ml, away_ml):
@@ -82,3 +84,11 @@ def test_a_dog_off_a_shock_loss_posts_at_half_a_unit_inside_the_tested_prices(mo
     assert "upset as a big favorite" in c.reasons[0]
     assert proven.find([_board(now, 240, -300)], now, tmp_path) == []  # +240 is past the tested +220
     assert proven.find([_board(now, -120, 100)], now, tmp_path) == []  # the Celtics won as a dog: not this spot
+
+
+def test_near_miss_needs_both_halves_and_100_bets():
+    base = {**ROW, "blind": {"bets": 155, "flat_roi": 0.108, "se": 0.093}}
+    assert proven.on_watch(base)
+    assert not proven.on_watch({**base, "in_sample": {"bets": 170, "flat_roi": -0.01}})  # lost on the tuning years
+    assert not proven.on_watch({**base, "blind": {"bets": 90, "flat_roi": 0.108, "se": 0.093}})  # too few blind bets
+    assert not proven.on_watch(ROW)  # beats luck: a full stake, not a near miss

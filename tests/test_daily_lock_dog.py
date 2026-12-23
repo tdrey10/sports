@@ -165,7 +165,7 @@ def test_paused_props_drop_to_no_money_before_their_game(monkeypatch):
     led.publish([c], NOW - timedelta(hours=6))
     assert len(_pause_props(led, NOW)) == 1
     e = next(iter(led.entries.values()))
-    assert e.units == 0 and e.reasons[0].startswith("No money: the props spot is paused")
+    assert e.units == 0 and e.reasons[0] == proven.PROPS_PAUSED
 
 
 def test_lock_funnel_says_which_rule_stopped_the_lock_and_changes_nothing():

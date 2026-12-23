@@ -50,6 +50,8 @@ def grade(card) -> tuple[str, str]:
         return "A", "A strong spot, but at this price there's not much room for error."
     if card.units > 0 and kind == "PROVEN":
         return "A", "A proven spot: it beat the books on games the system never saw, by more than luck."
+    if card.units > 0 and kind == "WATCH":
+        return "B", "Made money on old games and on games the system never saw, but it could still be luck. A small bet."
     if card.units > 0 and kind in ("CLV", "RECORD"):
         return "B", ev.get("why") or "Good signs but not fully proven yet, so a small bet."
     if card.units > 0:
@@ -64,7 +66,7 @@ def score(card, g: str, ev_pct: float, edge_pts: float | None, lo: float, dec: f
     risk 10. Design weights, not proven ones: the letter grade stays on the evidence, and a bet with no
     positive EV is NO BET whatever this says."""
     ev = card.evidence or {}
-    proj = {"STRONG": 30, "PROVEN": 24, "CLV": 15, "RECORD": 15}.get(ev.get("kind"), 5)
+    proj = {"STRONG": 30, "PROVEN": 24, "CLV": 15, "RECORD": 15, "WATCH": 15}.get(ev.get("kind"), 5)
     val = round(max(min(ev_pct / 10, 1), 0) * 30)
     mkt = 0 if edge_pts is None else round(max(min(edge_pts / 5, 1), 0) * 15)
     data = 15 - (5 if card.pick.market_prob is None else 0) - (5 if any("questionable" in r.lower() for r in card.reasons) else 0)

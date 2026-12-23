@@ -52,7 +52,8 @@ def test_a_study_with_few_graded_lines_says_collecting(tmp_path):
     assert res["props"] == 2 and all(r["verdict"] == "collecting" for r in res["rows"])
 
 
-def test_once_it_passes_a_props_card_posts_with_units(monkeypatch, tmp_path):
+def test_once_it_passes_a_props_card_posts_with_units(tmp_path, monkeypatch):
+    monkeypatch.setattr(proven, "PROPS_MONEY", True)  # the clean-under rule, for when props come back
     passed = {"market": "over", "variant": "usage: a rotation teammate out, points 1.5+ over the line", "verdict": "PROVEN",
               "study": "NBA usage (points props)", "sport": "nba",
               "blind": {"bets": 90, "flat_roi": 0.2, "se": 0.08}, "in_sample": {"bets": 90, "flat_roi": 0.05}}
@@ -73,7 +74,8 @@ def test_once_it_passes_a_props_card_posts_with_units(monkeypatch, tmp_path):
     assert proven.find([scan], now, tmp_path) == []
 
 
-def test_a_clean_under_bets_half_a_unit_and_says_where_the_proof_comes_from(monkeypatch, tmp_path):
+def test_a_clean_under_bets_half_a_unit_and_says_where_the_proof_comes_from(tmp_path, monkeypatch):
+    monkeypatch.setattr(proven, "PROPS_MONEY", True)  # the clean-under rule, for when props come back
     """Owner, Nov 29: 'they need to be better' - a starter with nobody out, half a unit, honest proof."""
     rec = lambda roi: {"bets": 120, "flat_roi": roi, "se": 0.06}  # noqa: E731
     rows = [{"market": "under", "variant": "usage: points 1.5+ under the line", "verdict": "PROVEN",
@@ -105,7 +107,8 @@ def test_a_clean_under_bets_half_a_unit_and_says_where_the_proof_comes_from(monk
     assert propusage.clean_under(0.0, 0.6) and not propusage.clean_under(0.1, 1.0) and not propusage.clean_under(0.0, 0.2)
 
 
-def test_a_clean_under_with_a_questionable_rotation_teammate_gets_no_money(monkeypatch, tmp_path):
+def test_a_clean_under_with_a_questionable_rotation_teammate_gets_no_money(tmp_path, monkeypatch):
+    monkeypatch.setattr(proven, "PROPS_MONEY", True)  # the clean-under rule, for when props come back
     """Bug fix, Dec 12: a teammate listed questionable counted as playing, then sat at tip-off. Live money unders
     on a starter went 4-9 with a questionable rotation teammate vs 24-19 without: no money then, tracked only."""
     rec = lambda roi: {"bets": 120, "flat_roi": roi, "se": 0.06}  # noqa: E731
