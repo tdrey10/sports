@@ -31,7 +31,7 @@ FIELDS = ["seen_at", "event_id", "start", "team", "side", "player", "pos", "tier
 BOOK = "draftkings"  # the board's book: one consistent line over time
 MIN_BETS = 100  # below this the study is still collecting
 KEY_TIERS = ("Key", "Starter")
-MAX_FAV, DOG = -150, (100, 300)
+MAX_FAV, DOG = -200, (100, 300)  # owner, Dec 23 (was -150)
 NEWS_MINUTES = 45  # a proven spot posts only on fresh news: the price the study bet at
 
 

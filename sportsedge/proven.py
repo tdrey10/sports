@@ -65,7 +65,7 @@ def no_money(card, why: str = PROPS_PAUSED) -> None:
 
 
 UNITS = {"STRONG": 1.0, "PROVEN": 0.5, "CLV": 0.5}  # CLV: beats the close blind (the "or edge" proof)
-MAX_FAV = -150  # owner's rule (the studies tested to -170)
+MAX_FAV = -200  # owner, Dec 23: "If it's not over -200 post it" (was -150; the studies tested to -170)
 DOG = (100, 300)
 SPORTS = ("nfl", "ncaaf", "nba", "ncaab", "nhl", "mlb")
 WIND_MPH = 15

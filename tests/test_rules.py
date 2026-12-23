@@ -13,10 +13,10 @@ from sportsedge.tiers import build_cards
 from tests.test_ledger import make_pick
 
 
-def test_never_bet_worse_than_minus_150():
-    s = Settings(min_ev=0.0)  # owner, Oct 24: -150, the D503 rule
-    ok = make_pick(american=-150, ev=0.03)
-    too_short = make_pick(american=-151, ev=0.03, event_id="ev2")
+def test_never_bet_worse_than_minus_200():
+    s = Settings(min_ev=0.0)  # owner, Dec 23: "If it's not over -200 post it" (was -150)
+    ok = make_pick(american=-200, ev=0.03)
+    too_short = make_pick(american=-201, ev=0.03, event_id="ev2")
     assert qualifying([ok, too_short], s) == [ok]
 
 
@@ -427,7 +427,7 @@ def test_daily_card_fills_only_with_sides_that_beat_the_price_once_vegas_is_trus
     for c in card:
         assert c.tier == "lean" and c.units == 0 and c.pick.ev >= DAILY_FLOOR_EV and c.pick.win_prob >= 0.45
         assert trusted_ev(c.pick, settings) > 0 and abs(c.pick.model_prob - c.pick.market_prob) <= LEAN_MAX_GAP
-        assert -170 <= c.pick.american <= 300
+        assert -200 <= c.pick.american <= 300
     assert len({c.pick.event_id for c in card}) == len(card)  # one per game
     full = build_cards(scans, settings, provider.now, posted_today=DAILY_MIN)
     assert not any(c.reasons and c.reasons[0].startswith("Daily card") for c in full)
