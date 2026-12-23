@@ -31,8 +31,8 @@ def test_proven_cards_price_their_tested_edge_and_respect_the_150_cap():
     c = proven._card("NBA", ctx, pick, row, "Wolves off a blowout win (20+)")
     assert c.units == 1.0 and c.proven.startswith("STRONG")
     assert abs(c.pick.win_prob - (1 + 0.032) / (1 + 100 / 115)) < 1e-3  # +9.35% less one standard error
-    assert proven._fits("moneyline favorite", make_pick(market="h2h", point=None, american=-150))
-    assert not proven._fits("moneyline favorite", make_pick(market="h2h", point=None, american=-160))
+    assert proven._fits("moneyline favorite", make_pick(market="h2h", point=None, american=-200))
+    assert not proven._fits("moneyline favorite", make_pick(market="h2h", point=None, american=-210))
     assert not proven._fits("moneyline dog", make_pick(market="h2h", point=None, american=320))
 
 

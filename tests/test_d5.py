@@ -32,12 +32,12 @@ def test_lock_sizing_ladder():
     assert lock_units(strong) == 3.0  # weighed and own read both beat the price: Max Play
 
 
-def test_lock_never_past_minus_150_and_never_forced():
-    too_short = side(-160, 0.68, 0.68, eid="a")
+def test_lock_never_past_minus_200_and_never_forced():
+    too_short = side(-210, 0.75, 0.75, eid="a")  # owner, Dec 23: -200 is the limit (was -150)
     fair = side(-140, 0.58, 0.58, eid="b")  # no edge
     board = choose([too_short, fair], NOW)
     assert not [t for t, *_ in board if t == "lock"]
-    assert all(s.odds >= -150 for _, _, s, _ in board)
+    assert all(s.odds >= -200 for _, _, s, _ in board)
 
 
 def test_dog_needs_the_gate_and_is_held_to_one_unit_until_proven():
