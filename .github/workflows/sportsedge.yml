@@ -176,6 +176,12 @@ jobs:
           if [ -z "$ARGS" ] && [ "$M" -lt 30 ] && { [ "$H" = "22" ] || { [ "$D" = "7" ] && [ "$H" = "16" ]; }; }; then
             ARGS="--props --props-sports nfl,nba --props-hours 8 --prop-markets player_pass_yds,player_rush_yds,player_reception_yds,player_receptions,player_points,player_rebounds,player_assists,player_threes,player_points_rebounds_assists"
           fi
+          # Owner, Dec 22 ("You should be reviewing all day and if players sit out or bets change"): NBA points
+          # props again every hour from 17:00 to 02:00 UTC (9 AM-6 PM PT), free from ESPN, so a prop is re-read after
+          # injury news instead of waiting for the next twice-a-day look.
+          if [ -z "$ARGS" ] && [ "$M" -lt 30 ] && { [ "$H" -ge 17 ] || [ "$H" -le 2 ]; }; then
+            ARGS="--props --props-sports nba --props-hours 10 --prop-markets player_points"
+          fi
           sportsedge run nfl,ncaaf,nba,ncaab,mlb,nhl,soccer $ARGS ${{ inputs.sharp && '--sharp-now' || '' }}
 
       # UFC research: fights, DraftKings lines (ESPN drops them after each fight, so they are saved
