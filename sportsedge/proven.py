@@ -32,7 +32,10 @@ log = logging.getLogger(__name__)
 # Owner, Dec 22 (Gui Santos had 10 by half on a 10.5 under): "Wasting my money on stupid ass bets that are wishy
 # washy". Money props were 68-56, +1.57u since Nov 24: about 1% on estimated -115 prices, no better than a coin
 # flip. Off money, tracked; they come back only if the tracked record proves itself.
-PROPS_MONEY = False
+# Then: "The player prop would be good if you aren't guessing. Shit like Steph being out you shouldn't miss." Replayed
+# with the injury log: the money unders a teammate's news hit before tip went 16-22 (-4.04u); the rest 52-34
+# (+5.61u). newscheck.py now pulls those before the game, so the clean unders go back on money.
+PROPS_MONEY = True
 PROPS_PAUSED = "No money: player props are off money (owner's call, Dec 22). Tracked only."
 PROPS_NOT_CLEAN = ("No money: props only bet a starter with no teammate out. A bench guy's minutes swing, and with a "
                    "teammate out he gets more shots, so those unders lost. Tracked only.")
