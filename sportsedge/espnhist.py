@@ -87,8 +87,36 @@ def first_half(sport: str, linescore: str | None) -> float | None:
     return sum(parts[:n])
 
 
-def build(src: Path, out: Path, sport: str) -> int:
-    """Write data/lines/<sport>/<season>.csv.gz from the source archive. Returns games written."""
+def own_totals(folder: Path | None) -> dict[str, dict]:
+    """event id -> our own saved final with a closing total and both prices (data/games/<sport>, archive.py)."""
+    out = {}
+    for f in sorted(Path(folder).glob("*.csv")) if folder else []:
+        with open(f, newline="") as fh:
+            for r in csv.DictReader(fh):
+                if _f(r.get("close_total")) and _ml(r.get("close_over_price")) and _ml(r.get("close_under_price")):
+                    out[r["event_id"]] = r
+    return out
+
+
+def fill_total(row: dict, own: dict[str, dict]) -> bool:
+    """Bug fix, Dec 23: since this fall the source has the moneyline and spread but no total on a lot of college
+    games (461 of 2,160 lined college hoops games this season), so every totals study, the altitude over
+    included, was re-tested on a partial season. Fill the hole with the closing total we saved ourselves.
+    Only a lined game with no total, and only when both archives hold the same final score."""
+    mine = own.get(row["game_id"])
+    if not mine or row.get("total_line") or not row.get("home_moneyline"):
+        return False
+    if any(_f(mine.get(k)) != _f(row.get(k)) for k in ("home_score", "away_score")):
+        return False
+    row.update({"total_line": mine["close_total"], "over_odds": mine["close_over_price"],
+                "under_odds": mine["close_under_price"]})
+    return True
+
+
+def build(src: Path, out: Path, sport: str, own_games: Path | None = None) -> int:
+    """Write data/lines/<sport>/<season>.csv.gz from the source archive. Returns games written.
+    ``own_games`` (data/games/<sport>): our own saved closing totals, for games the source has no total on."""
+    own, filled = own_totals(own_games), 0
     rows_by_season: dict[int, list[dict]] = defaultdict(list)
     last_played: dict[str, date] = {}
     first_day: dict[int, date] = {}
@@ -128,6 +156,7 @@ def build(src: Path, out: Path, sport: str) -> int:
         oh, oa = _ml(r.get("ml_home_open")), _ml(r.get("ml_away_open"))
         if oh and oa:
             row.update({"open_home_ml": oh, "open_away_ml": oa})
+        filled += fill_total(row, own)
         rows_by_season[season].append(row)
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -138,6 +167,8 @@ def build(src: Path, out: Path, sport: str) -> int:
         w.writerows(rows)
         # mtime=0: the same seasons give the same bytes, so an unchanged season is no new commit.
         (out / f"{season}.csv.gz").write_bytes(gzip.compress(buf.getvalue().encode(), mtime=0))
+    if filled:
+        print(f"{sport.upper()}: {filled} closing totals the source was missing filled from our own saved lines")
     return sum(len(v) for v in rows_by_season.values())
 
 

@@ -73,3 +73,45 @@ def test_preseason_games_are_left_out_and_first_halves_are_summed(tmp_path):
     assert espnhist.first_half("mlb", "0,1,0,2,0,3,0,0,0") == 3
     assert espnhist.first_half("ncaab", "41,33") == 41
     assert espnhist.first_half("nba", "20") is None and espnhist.first_half("nhl", "1,2,0") is None
+
+
+def _own(tmp_path, rows):
+    from sportsedge.archive import GAME_FIELDS
+
+    folder = tmp_path / "own"
+    folder.mkdir()
+    with open(folder / "2024-01.csv", "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=GAME_FIELDS)
+        w.writeheader()
+        for r in rows:
+            w.writerow({"home_score": 100, "away_score": 90, "close_total": 180.5, "close_over_price": -112.0,
+                        "close_under_price": -108.0, **r})
+    return folder
+
+
+def test_a_missing_closing_total_is_filled_from_our_own_saved_lines(tmp_path):
+    """Dec 23: the source stopped carrying totals on many college games, so the totals studies ran on a partial season."""
+    ml = {"ml_home": "-150", "ml_away": "130"}
+    src = _src(tmp_path, [
+        _game(1, "2024-01-01T00:00Z", "A", "B", 100, 90, **ml),  # no total: filled
+        _game(2, "2024-01-02T00:00Z", "A", "C", 100, 90, **ml, total="200.5", over_odds="-110", under_odds="-110"),
+        _game(3, "2024-01-03T00:00Z", "A", "D", 100, 91, **ml),  # our file has another final score: left alone
+        _game(4, "2024-01-04T00:00Z", "A", "E", 100, 90),  # never lined in the source: left alone
+        _game(5, "2024-01-05T00:00Z", "A", "F", 100, 90, **ml),  # our own total has no under price: left alone
+    ])
+    own = _own(tmp_path, [{"event_id": i} for i in (1, 2, 3, 4)] + [{"event_id": 5, "close_under_price": ""}])
+    out = tmp_path / "lines"
+    espnhist.build(src, out, "nba", own)
+    games = {g.gid: g for g in nflhist.load(out)}
+    assert (games["1"].total, games["1"].under_odds) == (180.5, -108)
+    assert games["2"].total == 200.5  # the source's own total always wins
+    assert games["3"].total is games["4"].total is games["5"].total is None
+    first = (out / "2023.csv.gz").read_bytes()
+    espnhist.build(src, out, "nba", own)
+    assert (out / "2023.csv.gz").read_bytes() == first  # still byte-for-byte repeatable
+
+
+def test_build_without_our_own_archive_changes_nothing(tmp_path):
+    src = _src(tmp_path, [_game(1, "2024-01-01T00:00Z", "A", "B", 100, 90, ml_home="-150", ml_away="130")])
+    espnhist.build(src, tmp_path / "x", "nba", tmp_path / "nope")
+    assert nflhist.load(tmp_path / "x")[0].total is None
