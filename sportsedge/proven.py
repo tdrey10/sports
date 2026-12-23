@@ -29,8 +29,11 @@ log = logging.getLogger(__name__)
 # Owner, Nov 29: "these prop bets you keep putting are trash", then "they don't need to come off but they need
 # to be better". Money only on the clean unders (a starter, no rotation teammate out: propusage.clean_under);
 # the rest post at no money, tracked. PROPS_MONEY = False takes every prop off money.
-PROPS_MONEY = True
-PROPS_PAUSED = "No money: the props spot is paused (owner's call, Nov 29). Tracked only."
+# Owner, Dec 22 (Gui Santos had 10 by half on a 10.5 under): "Wasting my money on stupid ass bets that are wishy
+# washy". Money props were 68-56, +1.57u since Nov 24: about 1% on estimated -115 prices, no better than a coin
+# flip. Off money, tracked; they come back only if the tracked record proves itself.
+PROPS_MONEY = False
+PROPS_PAUSED = "No money: player props are off money (owner's call, Dec 22). Tracked only."
 PROPS_NOT_CLEAN = ("No money: props only bet a starter with no teammate out. A bench guy's minutes swing, and with a "
                    "teammate out he gets more shots, so those unders lost. Tracked only.")
 # Bug fix, Dec 12: the proof's "nobody out" comes from the box score (who actually sat), but live a teammate listed
@@ -110,7 +113,7 @@ def passed(root="data") -> list[dict]:
         key = (r.get("study"), r.get("variant"))
         if r.get("verdict") and key in LINE_SPOTS:
             out.append({**r, "kind": "line", "market": LINE_SPOTS[key]})
-    return [r for r in out if beats_luck(r)]
+    return [r for r in out if beats_luck(r)] + [{**r, "watch": True} for r in out if on_watch(r)]
 
 
 # Owner, Oct 31 (1-5 on college football dogs: "these picks are terrible, it needs to be better"). Each sport
@@ -124,6 +127,22 @@ def beats_luck(row: dict) -> bool:
     b = row.get("blind") or {}
     roi, se = b.get("flat_roi"), b.get("se")
     return bool(roi is not None and se and roi / se >= MIN_Z)
+
+
+# Owner, Dec 22 ("Everything you think is worth putting money on put units behind it"): a spot that made money on
+# the years it was tuned on AND on the blind years, 100+ blind bets, but not by enough to rule out luck yet (1.0 to
+# 1.65 standard errors), posts as a B: a quarter unit. Small, because some of these will turn out to be luck.
+WATCH_Z = 1.0
+WATCH_MIN_BETS = 100
+WATCH_UNITS = 0.25
+
+
+def on_watch(row: dict) -> bool:
+    b, t = row.get("blind") or {}, row.get("in_sample") or {}
+    roi, se = b.get("flat_roi"), b.get("se")
+    return bool(row.get("verdict") in ("STRONG", "PROVEN") and roi is not None and se
+                and WATCH_Z <= roi / se < MIN_Z and (b.get("bets") or 0) >= WATCH_MIN_BETS
+                and (t.get("flat_roi") or 0) > 0)
 
 
 LINE_SPOTS = {
@@ -167,12 +186,14 @@ def _card(sport_name: str, ctx, pick: Pick, row: dict, label: str) -> Card:
     dec = american_to_decimal(pick.american)
     p = min((1 + keep) / dec, 0.97)
     pick = replace(pick, win_prob=p, model_prob=p, ev=p * dec - 1)
-    units = UNITS[row["verdict"]]
-    word = "STRONG" if row["verdict"] == "STRONG" else "PROVEN"
+    units = WATCH_UNITS if row.get("watch") else UNITS[row["verdict"]]
+    word = "WATCH" if row.get("watch") else "STRONG" if row["verdict"] == "STRONG" else "PROVEN"
     reasons = [
         f"✅ Money play · {units:g}u: {label}.",
         _track_record(b, t, word),
-        "We only put money on spots that already made money in the past. This one did.",
+        ("Small bet: this spot made money on old games and on games the system never saw, but not by enough yet to "
+         "rule out luck." if row.get("watch") else
+         "We only put money on spots that already made money in the past. This one did."),
     ] + ([row["bet_early"]] if row.get("bet_early") else [])
     n, roi = full_record(b, t)
     head = f"{pick.selection} at {pick.american:+.0f}: {label}. {_cents(roi)} for every $1 bet in this spot since 2018 ({n} bets)."
@@ -214,7 +235,7 @@ def _track_record(b: dict, t: dict, word: str) -> str:
     n, roi = full_record(b, t)
     return (f"The proof: from 2018 to 2026 this spot came up {n} times and {'made' if roi >= 0 else 'lost'} about "
             f"${abs(roi) * 100:.0f} for every $100 bet. And on the {b['bets']} games from 2022 on, which we never used "
-            f"to build it, it {'made' if b['flat_roi'] >= 0 else 'lost'} ${abs(b['flat_roi']) * 100:.0f} per $100, so it's not luck.")
+            f"to build it, it {'made' if b['flat_roi'] >= 0 else 'lost'} ${abs(b['flat_roi']) * 100:.0f} per $100" + (", but not by enough yet to rule out luck." if word == "WATCH" else ", so it's not luck."))
 
 
 def _clv_card(sport_name: str, ctx, pick: Pick, row: dict, label: str) -> Card:

@@ -108,7 +108,7 @@ def spot_key(proven: str) -> str:
     """A proven tag without its grade ("STRONG: 40 upset hangover · dog ML" -> "40 upset hangover · dog ML"), so a
     spot keeps one CLV record when a rerun moves it between STRONG, PROVEN and CLV."""
     head, sep, rest = proven.partition(": ")
-    return rest if sep and head in ("STRONG", "PROVEN", "CLV") else proven
+    return rest if sep and head in ("STRONG", "PROVEN", "CLV", "WATCH") else proven
 
 
 # Money picks posted before Dec 5 carry no proven tag, so spot_clv couldn't see them and a spot's own CLV record
@@ -248,7 +248,7 @@ def _beats_luck(e) -> bool:
     """The blind test on a proven pick's scorecard clears proven.MIN_Z (no numbers to read: leave it up)."""
     import re
 
-    from .proven import MIN_Z
+    from .proven import MIN_Z, WATCH_Z
 
     proof = (e.scorecard or {}).get("validation") or ""
     m = re.search(r"Blind \d+ bets ([+-][\d.]+)% \(standard error ([\d.]+)%\)", proof)
@@ -256,7 +256,8 @@ def _beats_luck(e) -> bool:
         from .d5.board import MONEY_TIERS, PROVEN_EVIDENCE  # a formula tier's record (the early dogs, the NHL Lock)
 
         return not any(ev.get("text") == proof and k not in MONEY_TIERS for k, ev in PROVEN_EVIDENCE.items())
-    return float(m[2]) == 0 or float(m[1]) / float(m[2]) >= MIN_Z
+    bar = WATCH_Z if (getattr(e, "proven", "") or "").startswith("WATCH") else MIN_Z  # owner, Dec 22: small B bets on near misses
+    return float(m[2]) == 0 or float(m[1]) / float(m[2]) >= bar
 
 
 class Ledger:
