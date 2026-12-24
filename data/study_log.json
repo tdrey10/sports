@@ -1031,5 +1031,22 @@
   "blind": "2022-2026 seasons, 60 variants (2 sports x 30)",
   "luck_control": "500 random tenths of the same bets (50 per sport and bet kind) through the same bar: 2 passed (0 strong), so luck alone gives ~0.2 passes across 60 tries. We got 0.",
   "verdict": "dead, nothing wired: 0 of 60 passed. The market prices league play. Closest: college hoops non-league home dogs +100 to +220 (tuning 445 bets +11.2%, blind 790 bets +3.1%, z 0.73), under one standard error. Avoid list: hoops favorites -170 to -120 on the road in non-league games lost 9.6% blind (485) and in their league opener lost 25.3% (60); road dogs in league play lost 6.6% (2,802). Spreads and totals lose about the vig or worse in every big sample."
+ },
+ {
+  "date": "2026-12-24",
+  "idea": "Favorites -200 to -171: does the new favorite cap (moved from -150 to -200 on Dec 23) pay? Earlier studies all stopped at -170. Fixed up front, nothing tuned: (1) every moneyline favorite in the band, home and road, per sport; (2) the four favorite spots that carry money today (NBA off a blowout win, NBA 3rd+ straight home game, college football vs a team on a 3+ game losing streak, college hoops hot team), same rules, new prices; (3) two of them in a parlay, legs paired in start order within a sport and day.",
+  "sports": [
+   "nfl",
+   "ncaaf",
+   "nba",
+   "ncaab",
+   "mlb",
+   "nhl"
+  ],
+  "data": "ESPN closing lines data/lines/espn/<sport>/*.csv.gz (2018+), via sportsedge/favcapstudy.py.",
+  "tuning": "2018-2021 seasons (nothing tuned; used only as the first half of the bar)",
+  "blind": "2022-2026 seasons, 28 variants (6 sports x 4, plus the 4 money spots)",
+  "luck_control": "300 random tenths of the same bets (50 per sport) through the same bar: 4 passed (0 strong), so luck alone gives ~0.4 passes across 28 tries. We got 0.",
+  "verdict": "dead, nothing wired: 0 of 28 passed. The four money spots don't carry over: together at -200 to -171 they lost 12.9% in tuning (159 bets) and 7.2% blind (247 bets, z -1.5; -38u in all), against +3.0% and +7.2% at the -170 to -101 prices they were proven on. All four lost in both arms, though no one spot's loss is beyond luck. Plain favorites in the band: blind NBA -7.9% (660), MLB -5.6% (1,759), NHL -4.5% (885), college hoops -4.0% (1,674), college football -2.4% (320); NFL +4.9% (177) but -14.3% in tuning. Parlays don't rescue them: blind college hoops -5.3% (699), MLB -8.9% (653), NBA -4.2% (165), NHL -3.8% (251); football parlays were up but lost 15% to 33% in tuning. Avoid list: MLB home favorites -200 to -171 lost 7.6% and 7.7%, both arms. Stakes left alone (the owner set the -200 cap); a money card past -170 now says its record doesn't cover that price."
  }
 ]

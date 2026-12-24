@@ -66,6 +66,13 @@ def no_money(card, why: str = PROPS_PAUSED) -> None:
 
 UNITS = {"STRONG": 1.0, "PROVEN": 0.5, "CLV": 0.5}  # CLV: beats the close blind (the "or edge" proof)
 MAX_FAV = -200  # owner, Dec 23: "If it's not over -200 post it" (was -150; the studies tested to -170)
+# Study of Dec 24 (favcapstudy.py): every spot that carries money on a favorite was proven at -170 or better. At -200 to
+# -171 those same spots lost in the tuning years (159 bets, -12.9%) and the blind ones (247 bets, -7.2%). The owner's
+# call is to post to -200, so they still post at their stake, but the card says its record doesn't cover the price.
+TESTED_FAV = -170
+PAST_TESTED = ("Heads up: this price is steeper than -170, and the record above only covers -170 or better. At -171 to "
+               "-200 the same kind of spots lost about $9 per $100 (406 past games), so the proof doesn't carry over to "
+               "this price. In a parlay it's the same story: a parlay doesn't fix a bad price.")
 DOG = (100, 300)
 SPORTS = ("nfl", "ncaaf", "nba", "ncaab", "nhl", "mlb")
 WIND_MPH = 15
@@ -198,6 +205,8 @@ def _card(sport_name: str, ctx, pick: Pick, row: dict, label: str) -> Card:
          "rule out luck." if row.get("watch") else
          "We only put money on spots that already made money in the past. This one did."),
     ] + ([row["bet_early"]] if row.get("bet_early") else [])
+    if pick.market == "h2h" and pick.american < TESTED_FAV:
+        reasons[2:3] = [PAST_TESTED]  # not "this one made money": it never has at this price
     n, roi = full_record(b, t)
     head = f"{pick.selection} at {pick.american:+.0f}: {label}. {_cents(roi)} for every $1 bet in this spot since 2018 ({n} bets)."
     return Card(tier="value", units=units, headline=head, reasons=reasons, sport=pick.sport, sport_name=sport_name,
