@@ -1048,5 +1048,22 @@
   "blind": "2022-2026 seasons, 28 variants (6 sports x 4, plus the 4 money spots)",
   "luck_control": "300 random tenths of the same bets (50 per sport) through the same bar: 4 passed (0 strong), so luck alone gives ~0.4 passes across 28 tries. We got 0.",
   "verdict": "dead, nothing wired: 0 of 28 passed. The four money spots don't carry over: together at -200 to -171 they lost 12.9% in tuning (159 bets) and 7.2% blind (247 bets, z -1.5; -38u in all), against +3.0% and +7.2% at the -170 to -101 prices they were proven on. All four lost in both arms, though no one spot's loss is beyond luck. Plain favorites in the band: blind NBA -7.9% (660), MLB -5.6% (1,759), NHL -4.5% (885), college hoops -4.0% (1,674), college football -2.4% (320); NFL +4.9% (177) but -14.3% in tuning. Parlays don't rescue them: blind college hoops -5.3% (699), MLB -8.9% (653), NBA -4.2% (165), NHL -3.8% (251); football parlays were up but lost 15% to 33% in tuning. Avoid list: MLB home favorites -200 to -171 lost 7.6% and 7.7%, both arms. Stakes left alone (the owner set the -200 cap); a money card past -170 now says its record doesn't cover that price."
+ },
+ {
+  "date": "2026-12-25",
+  "idea": "Totals and spreads by season stage: do lines go soft early (still leaning on last year), mid-season or late (tired legs, teams with nothing to play for)? Both teams in the same phase, using the phases fixed on 10-22 for the moneyline season-timing study, not re-cut. Over and under in six sports, favorite and dog against the spread in the four with a real spread, at the closing price, regular season only. Partly seen before: the factor study's 'first 5 games' spot (2 in football), and 12-01 looked at late games for bad teams only.",
+  "sports": [
+   "nfl",
+   "ncaaf",
+   "nba",
+   "ncaab",
+   "mlb",
+   "nhl"
+  ],
+  "data": "ESPN closing lines data/lines/espn/<sport>/*.csv.gz (2018+), via sportsedge/stagestudy.py.",
+  "tuning": "2018-2021 seasons (nothing tuned; used only as the first half of the bar)",
+  "blind": "2022-2026 seasons, 68 variants",
+  "luck_control": "1,000 random tenths of the same bets (50 per sport and bet kind) through the same bar: 8 passed (0 strong), so luck alone gives ~0.5 passes across 68 tries. We got 1 (0 strong).",
+  "verdict": "watch, not wired, no units: 1 of 68 passed, about what luck gives. The pass: NBA over when both teams have played 70+ games, +1.3% tuning (472 bets, se 4.3) / +5.5% blind (723, se 3.5, z 1.57, under the 1.65 luck guard); up in 2018, 2020, 2023, 2024 and 2025, down in 2021 and 2022. Looked at after the fact (so not proof): the nearby cuts are up too (65+ games in: -3.7% / +3.4%; 77+: +4.5% / +10.9% on 315), so it may be a real end-of-season story, but the tuning profit is well inside its own noise. Same rule, no re-cutting: look again once the April 2027 games are in. Avoid list, both arms: NBA unders with both teams 70+ games in lost 10.2% / 14.5%, and NBA spread dogs there lost 8.6% / 10.6%. Nearly everything else loses about the vig or worse on big samples (college hoops spreads and totals -0.7% to -8.4% in every phase, MLB overs -3.5% to -8.5%). Closest football cell: NFL spread dogs with both teams in their first 3 games, +8.1% tuning (184) / +2.1% blind (240), z 0.34: nothing."
  }
 ]
