@@ -158333,9 +158333,9 @@
    "close_point": null,
    "status": "live",
    "live": {
-    "home": 22.0,
-    "away": 32.0,
-    "detail": "8:46 - 2nd"
+    "home": 54.0,
+    "away": 61.0,
+    "detail": "5:10 - 3rd"
    },
    "final": null,
    "result_value": null,
@@ -158435,9 +158435,9 @@
    "close_point": 10.5,
    "status": "live",
    "live": {
-    "home": 22.0,
-    "away": 32.0,
-    "detail": "8:46 - 2nd"
+    "home": 54.0,
+    "away": 61.0,
+    "detail": "5:10 - 3rd"
    },
    "final": null,
    "result_value": null,
@@ -158566,8 +158566,12 @@
    "close_odds": -113.0,
    "close_fair": 0.5190618363853308,
    "close_point": 47.5,
-   "status": "pending",
-   "live": null,
+   "status": "live",
+   "live": {
+    "home": 7.0,
+    "away": 0.0,
+    "detail": "14:46 - 2nd"
+   },
    "final": null,
    "result_value": null,
    "profit": null,
@@ -160025,7 +160029,7 @@
    "best_rank": 8,
    "score": null,
    "spots": [],
-   "current_odds": -191.0,
+   "current_odds": -185.0,
    "current_point": null,
    "current_book": "draftkings",
    "history": [
@@ -160068,10 +160072,15 @@
      "2026-12-25T01:14:42.332522+00:00",
      -191.0,
      null
+    ],
+    [
+     "2026-12-25T18:47:07.866297+00:00",
+     -185.0,
+     null
     ]
    ],
-   "close_odds": -191.0,
-   "close_fair": 0.6385973892912988,
+   "close_odds": -185.0,
+   "close_fair": 0.631077058129355,
    "close_point": null,
    "status": "pending",
    "live": null,
@@ -166517,34 +166526,53 @@
    "hit_prob": 0.3286,
    "kind": "heat",
    "extra": {}
+  },
+  {
+   "id": "0d48801459180d21",
+   "day": "2026-12-25",
+   "created_at": "2026-12-25T18:47:07.866297+00:00",
+   "size": 3,
+   "legs": [
+    "64a24a90720d6712",
+    "45e3a24146cd6d20",
+    "04b798be5d02def3"
+   ],
+   "leg_odds": [
+    -115.0,
+    -115.0,
+    -197.0
+   ],
+   "units": 0.0,
+   "decimal": 5.2695,
+   "hit_prob": 0.2215,
+   "kind": "dabble",
+   "extra": {}
+  },
+  {
+   "id": "7ad795d4627bb26e",
+   "day": "2026-12-25",
+   "created_at": "2026-12-25T18:47:07.866297+00:00",
+   "size": 4,
+   "legs": [
+    "64a24a90720d6712",
+    "45e3a24146cd6d20",
+    "04b798be5d02def3",
+    "43d3ef8c05e5733a"
+   ],
+   "leg_odds": [
+    -115.0,
+    -115.0,
+    -197.0,
+    -169.0
+   ],
+   "units": 0.0,
+   "decimal": 8.3876,
+   "hit_prob": 0.1486,
+   "kind": "dabble",
+   "extra": {}
   }
  ],
  "forecasts": [
-  {
-   "id": "tennis_atp:martin landaluce|federico cina|2026-12-11",
-   "sport": "tennis_atp",
-   "sport_name": "Tennis \u00b7 ATP",
-   "event_id": "atp:187750",
-   "commence_time": "2026-12-11T18:30:00+00:00",
-   "home": "Federico Cina",
-   "away": "Martin Landaluce",
-   "home_score": 1.0,
-   "away_score": 2.0,
-   "p_home": 0.4842,
-   "p_away": 0.5158,
-   "p_draw": 0.0,
-   "winner": "away",
-   "model_home": 0.4842,
-   "market_home": 0.2669,
-   "facts": [],
-   "updated_at": "2026-12-11T18:13:33.839303+00:00",
-   "status": "final",
-   "final_home": 0,
-   "final_away": 3,
-   "live": null,
-   "correct": true,
-   "graded_at": "2026-12-11T21:13:43.048039+00:00"
-  },
   {
    "id": "bundesliga:401884704",
    "sport": "bundesliga",
@@ -187855,9 +187883,9 @@
    "final_home": null,
    "final_away": null,
    "live": {
-    "home": 22.0,
-    "away": 32.0,
-    "detail": "8:46 - 2nd"
+    "home": 54.0,
+    "away": 61.0,
+    "detail": "5:10 - 3rd"
    },
    "correct": null,
    "graded_at": null
@@ -187893,10 +187921,14 @@
     "Head to head this season: Chicago Bears 0-1 (last: Chicago Bears 7 - Green Bay Packers 31, 10/11)."
    ],
    "updated_at": "2026-12-25T17:53:21.049643+00:00",
-   "status": "pending",
+   "status": "live",
    "final_home": null,
    "final_away": null,
-   "live": null,
+   "live": {
+    "home": 7.0,
+    "away": 0.0,
+    "detail": "14:46 - 2nd"
+   },
    "correct": null,
    "graded_at": null
   },
@@ -187914,7 +187946,7 @@
    "p_away": 0.3198,
    "p_draw": 0.0,
    "winner": "home",
-   "model_home": 0.7019,
+   "model_home": 0.7018,
    "market_home": 0.6802,
    "facts": [
     "Vegas: Boston Celtics -6.5 \u00b7 O/U 226.5 (our ratings agree).",
@@ -187930,7 +187962,7 @@
     "Power rank: Miami Heat #15 vs Boston Celtics #1 (of 30).",
     "Best number: -230 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -187968,7 +188000,7 @@
     "Splits: Denver Broncos 6-0 at home; Buffalo Bills 6-1 on the road.",
     "Power rank: Buffalo Bills #3 vs Denver Broncos #10 (of 32)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188006,7 +188038,7 @@
     "Power rank: Philadelphia 76ers #23 vs Los Angeles Lakers #6 (of 30).",
     "Best number: -112 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188044,7 +188076,7 @@
     "Head to head this season: Minnesota Timberwolves 1-0 (last: Minnesota Timberwolves 113 - Oklahoma City Thunder 106, 11/25).",
     "Power rank: Oklahoma City Thunder #10 vs Minnesota Timberwolves #5 (of 30)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188082,7 +188114,7 @@
     "Splits: Seattle Seahawks 6-2 at home; Los Angeles Rams 4-2 on the road.",
     "Power rank: Los Angeles Rams #8 vs Seattle Seahawks #4 (of 32)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188100,18 +188132,18 @@
    "away": "Denver Nuggets",
    "home_score": 115.5,
    "away_score": 120.0,
-   "p_home": 0.3614,
-   "p_away": 0.6386,
+   "p_home": 0.3689,
+   "p_away": 0.6311,
    "p_draw": 0.0,
    "winner": "away",
-   "model_home": 0.4696,
-   "market_home": 0.3614,
+   "model_home": 0.4695,
+   "market_home": 0.3689,
    "facts": [
     "Vegas: Denver Nuggets -4.5 \u00b7 O/U 235.5 (our ratings have Golden State Warriors 3.4 better than the spread; our ratings have 4.2 fewer points than the total).",
-    "Market win chance: Denver Nuggets 64% \u00b7 Golden State Warriors 36%.",
+    "Market win chance: Denver Nuggets 63% \u00b7 Golden State Warriors 37%.",
     "Our ratings alone: Denver Nuggets 116.2 @ Golden State Warriors 115.1, Golden State Warriors 47% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
     "Backed by 5,738 blind-tested games (2022-2026): this method picked 67.9% of winners (Vegas alone 67.9%, our ratings alone 65.5%) and missed the total by 14.19 points on average (ratings alone 15.0).",
-    "Upset watch: Golden State Warriors wins it outright 36% of the time on this prediction.",
+    "Upset watch: Golden State Warriors wins it outright 37% of the time on this prediction.",
     "Denver Nuggets (16-12) @ Golden State Warriors (15-15).",
     "Denver Nuggets fresh off a 132-110 win over Los Angeles Lakers (Wed 12/23).",
     "Season points per game: Denver Nuggets 116.1 scored / 114.9 allowed; Golden State Warriors 113.2 scored / 113.7 allowed.",
@@ -188120,7 +188152,7 @@
     "Head to head this season: Golden State Warriors 2-0 (last: Denver Nuggets 117 - Golden State Warriors 142, 12/10).",
     "Power rank: Denver Nuggets #13 vs Golden State Warriors #19 (of 30)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188158,7 +188190,7 @@
     "Power rank: Leeds United #7 vs Aston Villa #8 (of 23).",
     "Best number: +120 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188196,7 +188228,7 @@
     "Power rank: AFC Bournemouth #10 vs Tottenham Hotspur #13 (of 23).",
     "Best number: +125 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188214,27 +188246,27 @@
    "away": "Brighton & Hove Albion",
    "home_score": 1.0,
    "away_score": 1.5,
-   "p_home": 0.2354,
-   "p_away": 0.5093,
-   "p_draw": 0.2553,
+   "p_home": 0.225,
+   "p_away": 0.5219,
+   "p_draw": 0.2531,
    "winner": "away",
    "model_home": 0.2303,
-   "market_home": 0.2354,
+   "market_home": 0.225,
    "facts": [
     "Vegas: Brighton & Hove Albion -0.5 \u00b7 O/U 2.5 (our ratings agree).",
-    "Market win chance: Brighton & Hove Albion 51% \u00b7 Fulham 24% \u00b7 draw 26%.",
+    "Market win chance: Brighton & Hove Albion 52% \u00b7 Fulham 23% \u00b7 draw 25%.",
     "Our ratings alone: Brighton & Hove Albion 1.4 @ Fulham 0.9, Fulham 23% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
     "No history test for this league yet: it uses the average weights of the tested sports.",
-    "Upset watch: Fulham wins it outright 24% of the time on this prediction.",
+    "Upset watch: Fulham wins it outright 23% of the time on this prediction.",
     "Brighton & Hove Albion (9-4-3) @ Fulham (2-7-7).",
     "Brighton & Hove Albion fresh off a 4-0 blowout of Ipswich Town (Sun 12/20).",
     "Season goals per game: Brighton & Hove Albion 2.0 scored / 0.7 allowed; Fulham 0.9 scored / 1.4 allowed.",
     "Last 5: Brighton & Hove Albion 2-1-2 (avg margin +0.8); Fulham 0-3-2 (avg margin -1.2).",
     "Splits: Fulham 1-4-2 at home; Brighton & Hove Albion 3-3-2 on the road.",
     "Power rank: Brighton & Hove Albion #2 vs Fulham #17 (of 23).",
-    "Best number: -110 at DraftKings (checked 2 books)."
+    "Best number: -115 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188272,7 +188304,7 @@
     "Power rank: Brentford #4 vs Ipswich Town #23 (of 23).",
     "Best number: -150 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188310,7 +188342,7 @@
     "Power rank: Sunderland #18 vs Everton #15 (of 23).",
     "Best number: -110 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188348,7 +188380,7 @@
     "Best number: -142 at DraftKings (checked 1 books).",
     "Northwestern Wildcats missing: T. McGlinchey, J. Fussell."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188366,15 +188398,15 @@
    "away": "Liverpool",
    "home_score": 1.0,
    "away_score": 2.5,
-   "p_home": 0.152,
-   "p_away": 0.6471,
-   "p_draw": 0.201,
+   "p_home": 0.1497,
+   "p_away": 0.6563,
+   "p_draw": 0.1939,
    "winner": "away",
    "model_home": 0.4184,
-   "market_home": 0.152,
+   "market_home": 0.1497,
    "facts": [
     "Vegas: Liverpool -1.5 \u00b7 O/U 3.5 (our ratings have Hull City 1.8 better than the spread; our ratings have 1.1 fewer goals than the total).",
-    "Market win chance: Liverpool 65% \u00b7 Hull City 15% \u00b7 draw 20%.",
+    "Market win chance: Liverpool 66% \u00b7 Hull City 15% \u00b7 draw 19%.",
     "Our ratings alone: Liverpool 1.1 @ Hull City 1.3, Hull City 42% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
     "No history test for this league yet: it uses the average weights of the tested sports.",
     "Upset watch: Hull City wins it outright 15% of the time on this prediction.",
@@ -188384,9 +188416,9 @@
     "Last 5: Liverpool 2-1-2 (avg margin -0.2); Hull City 3-1-1 (avg margin +0.8).",
     "Splits: Hull City 3-0-5 at home; Liverpool 4-1-2 on the road.",
     "Power rank: Liverpool #6 vs Hull City #5 (of 23).",
-    "Best number: -195 at DraftKings (checked 2 books)."
+    "Best number: -205 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188424,7 +188456,7 @@
     "Best number: -218 at DraftKings (checked 1 books).",
     "No injury report is published for this league, so this one rides on form, scoring, head to head and the number."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188462,7 +188494,7 @@
     "Power rank: Manchester City #3 vs Newcastle United #9 (of 23).",
     "Best number: -115 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188500,7 +188532,7 @@
     "Best number: -270 at DraftKings (checked 1 books).",
     "North Carolina Tar Heels missing: J. Washington, J. Warren."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188518,12 +188550,12 @@
    "away": "Cincinnati Bengals",
    "home_score": 22.5,
    "away_score": 31.0,
-   "p_home": 0.2126,
-   "p_away": 0.7874,
+   "p_home": 0.2114,
+   "p_away": 0.7886,
    "p_draw": 0.0,
    "winner": "away",
    "model_home": 0.3284,
-   "market_home": 0.2126,
+   "market_home": 0.2114,
    "facts": [
     "Vegas: Cincinnati Bengals -8.5 \u00b7 O/U 53.5 (our ratings have Indianapolis Colts 2.7 better than the spread; our ratings have 4.2 fewer points than the total).",
     "Market win chance: Cincinnati Bengals 79% \u00b7 Indianapolis Colts 21%.",
@@ -188536,9 +188568,9 @@
     "Last 5: Cincinnati Bengals 2-3 (avg margin -4.8); Indianapolis Colts 2-3 (avg margin -0.8).",
     "Splits: Indianapolis Colts 2-4 at home; Cincinnati Bengals 4-4 on the road.",
     "Power rank: Cincinnati Bengals #13 vs Indianapolis Colts #25 (of 32).",
-    "Best number: -404 at DraftKings (checked 1 books)."
+    "Best number: -407 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188554,8 +188586,8 @@
    "commence_time": "2026-12-26T22:30:00+00:00",
    "home": "Central Michigan Chippewas",
    "away": "Marshall Thundering Herd",
-   "home_score": 21.0,
-   "away_score": 24.5,
+   "home_score": 20.5,
+   "away_score": 24.0,
    "p_home": 0.3834,
    "p_away": 0.6166,
    "p_draw": 0.0,
@@ -188563,7 +188595,7 @@
    "model_home": 0.5501,
    "market_home": 0.3834,
    "facts": [
-    "Vegas: Marshall Thundering Herd -3.5 \u00b7 O/U 45.5 (our ratings have Central Michigan Chippewas 5.7 better than the spread; our ratings have 6.2 fewer points than the total).",
+    "Vegas: Marshall Thundering Herd -3.5 \u00b7 O/U 44.5 (our ratings have Central Michigan Chippewas 5.7 better than the spread; our ratings have 5.2 fewer points than the total).",
     "Market win chance: Marshall Thundering Herd 62% \u00b7 Central Michigan Chippewas 38%.",
     "Our ratings alone: Marshall Thundering Herd 18.6 @ Central Michigan Chippewas 20.8, Central Michigan Chippewas 55% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
     "Backed by 3,740 blind-tested games (2022-2026): this method picked 74.4% of winners (Vegas alone 74.4%, our ratings alone 68.4%) and missed the total by 12.36 points on average (ratings alone 12.78).",
@@ -188576,7 +188608,7 @@
     "Best number: -175 at DraftKings (checked 1 books).",
     "Central Michigan Chippewas missing: J. Allen."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188614,7 +188646,7 @@
     "Splits: Florida Panthers 10-5 at home; Tampa Bay Lightning 9-9 on the road.",
     "Head to head this season: Florida Panthers 0-1 (last: Tampa Bay Lightning 2 - Florida Panthers 1, 11/28)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188652,7 +188684,7 @@
     "Splits: Boston Bruins 12-10 at home; New York Islanders 10-8 on the road.",
     "Head to head this season: Boston Bruins 0-1 (last: Boston Bruins 2 - New York Islanders 5, 12/22)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188690,7 +188722,7 @@
     "Splits: Buffalo Sabres 9-8 at home; New Jersey Devils 11-6 on the road.",
     "Power rank: New Jersey Devils #2 vs Buffalo Sabres #11 (of 32)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188728,7 +188760,7 @@
     "Splits: Montreal Canadiens 7-12 at home; Toronto Maple Leafs 6-11 on the road.",
     "Head to head this season: Montreal Canadiens 2-0 (last: Montreal Canadiens 4 - Toronto Maple Leafs 2, 11/7)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188750,7 +188782,7 @@
    "p_away": 0.2512,
    "p_draw": 0.0,
    "winner": "home",
-   "model_home": 0.7589,
+   "model_home": 0.7588,
    "market_home": 0.7488,
    "facts": [
     "Vegas: Carolina Hurricanes -1.5 \u00b7 O/U 6.5 (our ratings agree).",
@@ -188766,7 +188798,7 @@
     "Splits: Carolina Hurricanes 13-4 at home; Pittsburgh Penguins 6-11 on the road.",
     "Power rank: Pittsburgh Penguins #21 vs Carolina Hurricanes #1 (of 32)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188804,7 +188836,7 @@
     "Splits: Nashville Predators 8-10 at home; Detroit Red Wings 6-10 on the road.",
     "Head to head this season: Nashville Predators 1-0 (last: Nashville Predators 3 - Detroit Red Wings 2, 11/28)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188842,7 +188874,7 @@
     "Splits: Minnesota Wild 10-7 at home; Winnipeg Jets 9-11 on the road.",
     "Head to head this season: Minnesota Wild 1-1 (last: Winnipeg Jets 1 - Minnesota Wild 3, 12/12)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188880,7 +188912,7 @@
     "Best number: -170 at DraftKings (checked 1 books).",
     "UCF Knights missing: A. Barnett III, D. Thomas Jr., L. Carter."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188898,12 +188930,12 @@
    "away": "Washington Commanders",
    "home_score": 24.8,
    "away_score": 17.8,
-   "p_home": 0.7519,
-   "p_away": 0.2481,
+   "p_home": 0.7513,
+   "p_away": 0.2487,
    "p_draw": 0.0,
    "winner": "home",
    "model_home": 0.7237,
-   "market_home": 0.7519,
+   "market_home": 0.7513,
    "facts": [
     "Vegas: Minnesota Vikings -7 \u00b7 O/U 42.5 (our ratings have 7.3 fewer points than the total).",
     "Market win chance: Washington Commanders 25% \u00b7 Minnesota Vikings 75%.",
@@ -188916,9 +188948,9 @@
     "Last 5: Washington Commanders 3-2 (avg margin +1.4); Minnesota Vikings 3-2 (avg margin +0.0).",
     "Splits: Minnesota Vikings 5-2 at home; Washington Commanders 2-4 on the road.",
     "Power rank: Washington Commanders #21 vs Minnesota Vikings #9 (of 32).",
-    "Best number: -329 at DraftKings (checked 1 books)."
+    "Best number: -328 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188956,7 +188988,7 @@
     "Splits: Washington Capitals 9-9 at home; Columbus Blue Jackets 8-8 on the road.",
     "Power rank: Columbus Blue Jackets #23 vs Washington Capitals #9 (of 32)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -188994,7 +189026,7 @@
     "Splits: Calgary Flames 7-9 at home; Vancouver Canucks 5-16 on the road.",
     "Head to head this season: Calgary Flames 0-1 (last: Calgary Flames 1 - Vancouver Canucks 4, 10/3)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -189032,7 +189064,7 @@
     "Splits: Los Angeles Kings 6-10 at home; Utah Mammoth 10-13 on the road.",
     "Head to head this season: Los Angeles Kings 1-0 (last: Utah Mammoth 1 - Los Angeles Kings 4, 12/5)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -189070,7 +189102,7 @@
     "Splits: San Jose Sharks 10-8 at home; Vegas Golden Knights 9-9 on the road.",
     "Head to head this season: San Jose Sharks 2-0 (last: San Jose Sharks 4 - Vegas Golden Knights 3, 12/16)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -189108,7 +189140,7 @@
     "Power rank: Chelsea #11 vs Coventry City #22 (of 23).",
     "Best number: -150 at bet365 (checked 2 books)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -189146,7 +189178,7 @@
     "Power rank: Nottingham Forest #12 vs Manchester United #14 (of 23).",
     "Best number: +105 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -189164,12 +189196,12 @@
    "away": "Carolina Panthers",
    "home_score": 19.8,
    "away_score": 22.8,
-   "p_home": 0.4205,
-   "p_away": 0.5795,
+   "p_home": 0.4187,
+   "p_away": 0.5813,
    "p_draw": 0.0,
    "winner": "away",
    "model_home": 0.4525,
-   "market_home": 0.4205,
+   "market_home": 0.4187,
    "facts": [
     "Vegas: Carolina Panthers -3 \u00b7 O/U 42.5 (our ratings have Pittsburgh Steelers 1.4 better than the spread; our ratings have 1.7 more points than the total).",
     "Market win chance: Carolina Panthers 58% \u00b7 Pittsburgh Steelers 42%.",
@@ -189184,7 +189216,7 @@
     "Splits: Pittsburgh Steelers 6-0-1 at home; Carolina Panthers 4-3 on the road.",
     "Power rank: Carolina Panthers #14 vs Pittsburgh Steelers #16 (of 32)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -189202,18 +189234,18 @@
    "away": "Tampa Bay Buccaneers",
    "home_score": 19.8,
    "away_score": 22.8,
-   "p_home": 0.4152,
-   "p_away": 0.5848,
+   "p_home": 0.4134,
+   "p_away": 0.5866,
    "p_draw": 0.0,
    "winner": "away",
    "model_home": 0.4951,
-   "market_home": 0.4152,
+   "market_home": 0.4134,
    "facts": [
     "Vegas: Tampa Bay Buccaneers -3 \u00b7 O/U 42.5 (our ratings have Atlanta Falcons 2.8 better than the spread).",
-    "Market win chance: Tampa Bay Buccaneers 58% \u00b7 Atlanta Falcons 42%.",
+    "Market win chance: Tampa Bay Buccaneers 59% \u00b7 Atlanta Falcons 41%.",
     "Our ratings alone: Tampa Bay Buccaneers 20.8 @ Atlanta Falcons 20.7, Atlanta Falcons 50% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
     "Backed by 1,363 blind-tested games (2022-2026): this method picked 67.5% of winners (Vegas alone 67.5%, our ratings alone 64.1%) and missed the total by 10.21 points on average (ratings alone 10.65).",
-    "Upset watch: Atlanta Falcons wins it outright 42% of the time on this prediction.",
+    "Upset watch: Atlanta Falcons wins it outright 41% of the time on this prediction.",
     "Tampa Bay Buccaneers (5-9) @ Atlanta Falcons (4-10).",
     "Tampa Bay Buccaneers coming off a 20-32 loss to New Orleans Saints (Sun 12/20).",
     "Season points per game: Tampa Bay Buccaneers 22.6 scored / 23.1 allowed; Atlanta Falcons 18.7 scored / 25.3 allowed.",
@@ -189222,7 +189254,7 @@
     "Head to head this season: Atlanta Falcons 0-1 (last: Atlanta Falcons 0 - Tampa Bay Buccaneers 16, 11/1).",
     "Power rank: Tampa Bay Buccaneers #17 vs Atlanta Falcons #26 (of 32)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -189260,7 +189292,7 @@
     "Power rank: Arizona Cardinals #32 vs New Orleans Saints #24 (of 32).",
     "Best number: -285 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -189298,7 +189330,7 @@
     "Splits: Baltimore Ravens 1-5 at home; Cleveland Browns 2-5 on the road.",
     "Head to head this season: Baltimore Ravens 0-1 (last: Baltimore Ravens 10 - Cleveland Browns 13, 10/18)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -189336,7 +189368,7 @@
     "Splits: Miami Dolphins 0-6 at home; Los Angeles Chargers 2-5 on the road.",
     "Power rank: Los Angeles Chargers #28 vs Miami Dolphins #31 (of 32)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -189354,19 +189386,19 @@
    "away": "New England Patriots",
    "home_score": 22.2,
    "away_score": 19.2,
-   "p_home": 0.5795,
-   "p_away": 0.4205,
+   "p_home": 0.5909,
+   "p_away": 0.4091,
    "p_draw": 0.0,
    "winner": "home",
    "model_home": 0.4906,
-   "market_home": 0.5795,
+   "market_home": 0.5909,
    "facts": [
     "Vegas: New York Jets -3 \u00b7 O/U 41.5 (our ratings have New England Patriots 3.3 better than the spread).",
-    "Market win chance: New England Patriots 42% \u00b7 New York Jets 58%.",
+    "Market win chance: New England Patriots 41% \u00b7 New York Jets 59%.",
     "Wind forecast 4 mph at an outdoor stadium.",
     "Our ratings alone: New England Patriots 20.7 @ New York Jets 20.4, New York Jets 49% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
     "Backed by 1,363 blind-tested games (2022-2026): this method picked 67.5% of winners (Vegas alone 67.5%, our ratings alone 64.1%) and missed the total by 10.21 points on average (ratings alone 10.65).",
-    "Upset watch: New England Patriots wins it outright 42% of the time on this prediction.",
+    "Upset watch: New England Patriots wins it outright 41% of the time on this prediction.",
     "New England Patriots (8-6) @ New York Jets (5-9).",
     "New York Jets fresh off a 35-14 blowout of Arizona Cardinals (Sun 12/20).",
     "Season points per game: New England Patriots 22.4 scored / 21.9 allowed; New York Jets 21.5 scored / 23.4 allowed.",
@@ -189374,7 +189406,7 @@
     "Splits: New York Jets 1-5 at home; New England Patriots 4-4 on the road.",
     "Head to head this season: New York Jets 0-1 (last: New York Jets 19 - New England Patriots 26, 10/18)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -189412,7 +189444,7 @@
     "Power rank: Arsenal #1 vs Crystal Palace #19 (of 23).",
     "Best number: -240 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -189450,7 +189482,7 @@
     "Power rank: Tennessee Titans #30 vs Las Vegas Raiders #27 (of 32).",
     "Best number: -153 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -189488,7 +189520,7 @@
     "Last 5: San Francisco 49ers 5-0 (avg margin +12.6); Kansas City Chiefs 2-3 (avg margin +3.6).",
     "Splits: Kansas City Chiefs 5-1 at home; San Francisco 49ers 5-1 on the road."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -189526,7 +189558,7 @@
     "Power rank: Jacksonville Jaguars #2 vs Dallas Cowboys #20 (of 32).",
     "Best number: -206 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2026-12-25T17:53:21.049643+00:00",
+   "updated_at": "2026-12-25T18:47:07.866297+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
