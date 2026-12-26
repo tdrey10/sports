@@ -1065,5 +1065,18 @@
   "blind": "2022-2026 seasons, 68 variants",
   "luck_control": "1,000 random tenths of the same bets (50 per sport and bet kind) through the same bar: 8 passed (0 strong), so luck alone gives ~0.5 passes across 68 tries. We got 1 (0 strong).",
   "verdict": "watch, not wired, no units: 1 of 68 passed, about what luck gives. The pass: NBA over when both teams have played 70+ games, +1.3% tuning (472 bets, se 4.3) / +5.5% blind (723, se 3.5, z 1.57, under the 1.65 luck guard); up in 2018, 2020, 2023, 2024 and 2025, down in 2021 and 2022. Looked at after the fact (so not proof): the nearby cuts are up too (65+ games in: -3.7% / +3.4%; 77+: +4.5% / +10.9% on 315), so it may be a real end-of-season story, but the tuning profit is well inside its own noise. Same rule, no re-cutting: look again once the April 2027 games are in. Avoid list, both arms: NBA unders with both teams 70+ games in lost 10.2% / 14.5%, and NBA spread dogs there lost 8.6% / 10.6%. Nearly everything else loses about the vig or worse on big samples (college hoops spreads and totals -0.7% to -8.4% in every phase, MLB overs -3.5% to -8.5%). Closest football cell: NFL spread dogs with both teams in their first 3 games, +8.1% tuning (184) / +2.1% blind (240), z 0.34: nothing."
+ },
+ {
+  "date": "2026-12-26",
+  "idea": "Run lines and puck lines vs the moneyline: does the -1.5 / +1.5 price say the same thing as the moneyline and the total? The Oct 11 spread-vs-moneyline study left MLB and NHL out, and later studies only bet the 1.5 inside a spot. Fixed up front: every -1.5 favorite and +1.5 underdog side, home and road; lowest and highest third of totals; the moneyline favorite getting +1.5 and the moneyline underdog laying -1.5; and bets where P(win by 2+), fit on tuning seasons from the no-vig moneyline, total and home/road, beats the no-vig 1.5 price by 2+ or 4+ points. Prices -200 to +220 only.",
+  "sports": [
+   "mlb",
+   "nhl"
+  ],
+  "data": "ESPN closing lines data/lines/espn/{mlb,nhl}/*.csv.gz (2018+), via sportsedge/runlinestudy.py. 19,705 MLB and 10,538 NHL games with a clean 1.5 line, moneyline and total.",
+  "tuning": "2018-2021 seasons (the fit and the total cuts)",
+  "blind": "2022-2026 seasons, 28 variants (2 sports x 14)",
+  "luck_control": "800 random tenths of the same bets (200 per sport and side) through the same bar: 6 passed (1 strong), so luck alone gives ~0.2 passes across 28 tries. We got 0.",
+  "verdict": "dead, nothing wired: 0 of 28 passed. The 1.5 price already matches the moneyline and total: our fit's blind log loss is .6781 vs the price's .6782 in MLB and .6554 vs .6558 in the NHL, far less than the vig. Closest: MLB +1.5 when the moneyline says 2+ points more, -0.5% tuning (875 bets) / +2.7% blind (487, z 0.61). At 4+ points the samples are tiny (under 60 blind bets in three of four) and flip sign. Avoid list, both arms: MLB home -1.5 lost 5.8% / 5.5% (6,582 blind), NHL home -1.5 lost 4.2% / 7.5% (3,678), MLB home +1.5 lost 3.0% / 4.7% (5,326). Laying 1.5 at home to dodge a big moneyline price is a losing habit."
  }
 ]

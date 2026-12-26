@@ -152,6 +152,24 @@ def test_a_moved_player_prop_gets_no_fake_clv():
 
 
 
+def test_prop_line_moves_counts_started_money_props_by_which_way_the_number_went():
+    # Review of Dec 26: props have no CLV (assumed prices), so the number they closed at is the only check
+    # on whether the book came our way. Under wants the line to fall, over wants it to rise.
+    L = Ledger()
+    closes = [("under", 10.5, 9.5), ("under", 20.5, 22.5), ("over", 5.5, 6.5), ("under", 8.5, 8.5)]
+    L.publish([card(make_pick("player_points", side, line, american=-115, player=f"P{i}", market_prob=0.5,
+                              event_id=f"ev{i}")) for i, (side, line, _) in enumerate(closes)], NOW)
+    for i, (_, _, close) in enumerate(closes):
+        e = next(e for e in L.entries.values() if e.player == f"P{i}")
+        e.current_point, e.units = close, 0.5
+    after = START + timedelta(hours=1)
+    assert L.prop_line_moves(NOW)["props"] == 0  # not started: the number can still move
+    assert L.prop_line_moves(after) == {"props": 4, "toward": 2, "against": 1, "same": 1, "points": 0.0}
+    next(e for e in L.entries.values() if e.player == "P0").units = 0.0  # a no-unit lean
+    next(e for e in L.entries.values() if e.player == "P1").status = "void"  # scratched
+    assert L.prop_line_moves(after) == {"props": 2, "toward": 1, "against": 0, "same": 1, "points": 1.0}
+
+
 def test_an_assumed_prop_price_has_no_clv():
     # Bug (Dec 3): ESPN shows prop lines but no prop prices, so props post at an assumed -115 ("draftkings_est")
     # and the "close" is a flat 50%: every prop read exactly -6.5% CLV and beat the close 0 times in 54, which

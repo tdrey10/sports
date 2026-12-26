@@ -711,6 +711,24 @@ class Ledger:
             groups[key].append(e.clv)
         return {k: _trust(v) for k, v in groups.items()}
 
+    def prop_line_moves(self, now: datetime) -> dict:
+        """Where the number went after we posted each money prop (review of Dec 26). ESPN shows prop lines without
+        prices, so props have no CLV at all, and they are most of our money bets. The number itself still moves:
+        Under 15.5 that closes 14.5 means the book came toward us. A report only: no stake reads this. The last
+        number we saw stands in for the close, and one alternate-number jump can swing the average, so read the
+        toward/against count first."""
+        out = {"props": 0, "toward": 0, "against": 0, "same": 0, "points": 0.0}
+        for e in self.entries.values():
+            if not e.player or e.units <= 0 or e.tier in LIVE_TIERS or e.status == "void" or e.start > now \
+                    or e.point is None or e.current_point is None or e.side not in ("over", "under"):
+                continue
+            move = (e.point - e.current_point) * (1 if e.side == "under" else -1)
+            out["props"] += 1
+            out["toward" if move > 0 else "against" if move < 0 else "same"] += 1
+            out["points"] += move
+        out["points"] = round(out["points"], 1)
+        return out
+
     def learn_weights(self, min_picks: int = 60) -> dict[str, float]:
         """Learn how much to trust the market vs. the model from graded picks.
 
