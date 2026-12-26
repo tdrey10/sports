@@ -507,6 +507,10 @@ class Workspace:
         path = write_site(self.site_dir, data)
         o = data["stats"]["overall"]
         print(f"dashboard: {path}  (record {o['won']}-{o['lost']}, {o['units']:+.1f}u, bankroll ${data['stats']['bankroll']:,.2f})")
+        pm = self.ledger.prop_line_moves(now)
+        if pm["props"]:
+            print(f"money props after we posted: line moved our way {pm['toward']}, against us {pm['against']}, "
+                  f"didn't move {pm['same']} ({pm['points']:+.1f} points in all)")
 
 
 def _watch(data_dir, now) -> dict | None:
