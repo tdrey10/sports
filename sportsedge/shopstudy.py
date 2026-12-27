@@ -69,8 +69,11 @@ def _months(now: datetime) -> list[str]:
     return out
 
 
-def _get(s, url: str, timeout: int, tries: int = 3, wait: float = 2.0):
-    """The file, or None when the archive doesn't have it (404). Other errors are retried, then raised."""
+def _get(s, url: str, timeout: int, tries: int = 5, wait: float = 2.0):
+    """The file, or None when the archive doesn't have it (404). Other errors are retried, then raised.
+
+    Bug fix Dec 27: GitHub's file host answered 503 (too many connections) for longer than the old two
+    short waits (2s, 4s), so the morning study saved nothing. Now it waits 2, 4, 8, then 16 seconds."""
     for i in range(tries):
         try:
             r = s.get(url, timeout=timeout)
@@ -81,7 +84,7 @@ def _get(s, url: str, timeout: int, tries: int = 3, wait: float = 2.0):
         except requests.RequestException:
             if i == tries - 1:
                 raise
-            time.sleep(wait * (i + 1))
+            time.sleep(wait * 2 ** i)
 
 
 def fetch(dest: Path, session: requests.Session | None = None) -> Path:

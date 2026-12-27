@@ -1164,10 +1164,12 @@ def cmd_tennis_history(args) -> int:
     if args.fetch:
         import requests
 
+        from . import shopstudy, tennis
+
         try:
-            r = requests.get("https://raw.githubusercontent.com/D503therapper/autonomous-crypto-engine/main/"
-                             "data/sports/tennis/hist_odds.csv.gz", timeout=120)
-            r.raise_for_status()
+            r = shopstudy._get(requests.Session(), tennis.RAW + "hist_odds.csv.gz", 120)
+            if r is None:
+                raise FileNotFoundError("no hist_odds.csv.gz in the tennis archive")
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(r.content)
         except Exception as exc:  # keep testing on the saved seasons
@@ -1176,10 +1178,8 @@ def cmd_tennis_history(args) -> int:
     print(tennishist.report(res))
     src = data_dir / "_src" / "tennis"
     if args.fetch:
-        from . import tennis
-
         try:
-            tennis.fetch(src)
+            tennis.fetch(src, tries=5)
         except Exception as exc:
             print(f"could not refresh ESPN tennis results: {exc}")
     if (src / "matches.csv").exists():
@@ -1187,6 +1187,13 @@ def cmd_tennis_history(args) -> int:
 
         res["form"] = tennisform.run(src / "matches.csv", path)
         print(tennisform.report(res["form"]))
+    else:
+        # Bug fix Dec 27: with no match list the form study was wiped from the file. Keep the last one.
+        try:
+            res["form"] = json.loads((data_dir / "tennis_history.json").read_text())["form"]
+            print("tennis form test: no match list today, keeping the last saved results")
+        except (OSError, ValueError, KeyError):
+            print("tennis form test: no match list and no saved results")
     (data_dir / "tennis_history.json").write_text(json.dumps(res, indent=1, default=str))
     return 0
 

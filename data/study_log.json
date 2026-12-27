@@ -1078,5 +1078,18 @@
   "blind": "2022-2026 seasons, 28 variants (2 sports x 14)",
   "luck_control": "800 random tenths of the same bets (200 per sport and side) through the same bar: 6 passed (1 strong), so luck alone gives ~0.2 passes across 28 tries. We got 0.",
   "verdict": "dead, nothing wired: 0 of 28 passed. The 1.5 price already matches the moneyline and total: our fit's blind log loss is .6781 vs the price's .6782 in MLB and .6554 vs .6558 in the NHL, far less than the vig. Closest: MLB +1.5 when the moneyline says 2+ points more, -0.5% tuning (875 bets) / +2.7% blind (487, z 0.61). At 4+ points the samples are tiny (under 60 blind bets in three of four) and flip sign. Avoid list, both arms: MLB home -1.5 lost 5.8% / 5.5% (6,582 blind), NHL home -1.5 lost 4.2% / 7.5% (3,678), MLB home +1.5 lost 3.0% / 4.7% (5,326). Laying 1.5 at home to dodge a big moneyline price is a losing habit."
+ },
+ {
+  "date": "2026-12-27",
+  "idea": "Small-conference games in college sports: are prices softer where few people watch? The question came from our own record (college hoops Locks 1-9; 8 of the 10 games had a small-conference team, none had a big-conference one). Fixed up front, nothing tuned: teams ranked each season by LAST season's league strength (top quarter big, bottom third small, rest middle), games where both teams are in the same group. Bets: -170 to -120 favorite ML (the Lock's price), +100 to +220 dog ML, spread favorite and dog, over, under, at the closing price, regular season.",
+  "sports": [
+   "ncaab",
+   "ncaaf"
+  ],
+  "data": "ESPN closing lines data/lines/espn/{ncaab,ncaaf}/*.csv.gz (2018+), leagues inferred from the previous season's schedule (leaguestudy), via sportsedge/smallconfstudy.py.",
+  "tuning": "2018-2021 seasons (nothing tuned; used only as the first half of the bar)",
+  "blind": "2022-2026 seasons, 36 variants",
+  "luck_control": "1,200 random tenths of the same bets (100 per sport and bet kind) through the same bar: 9 passed (3 strong), so luck alone gives ~0.3 passes across 36 tries. We got 0.",
+  "verdict": "dead, nothing wired: 0 of 36 passed. Small games are not softer, they cost more. Avoid list: college hoops favorites -170 to -120 with both teams from small conferences lost 10.7% tuning (751 bets) and 7.5% blind (1,070, z -2.9), and lost in all nine seasons. Other hoops favorites at that price lost 2.7% and 3.8%, so the extra loss is z -2.2 tuning but only z -1.2 blind: likely, not certain. Our own Locks in that exact spot are 0-4. Small-conference spread favorites are bad too (-7.1% / -7.6%, 3,553 blind). The other side doesn't pay either: small-conference dogs lost 1.8% / 3.3% on the ML and 1.6% / 1.2% against the spread. Closest to a bet: college football middle-conference dogs, +9.8% tuning (215) / +5.1% blind (402, z 0.8), under the bar. Next step, not done yet: when there's a choice, let the Lock pass over small-conference hoops favorites."
  }
 ]
