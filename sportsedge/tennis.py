@@ -24,6 +24,7 @@ import requests
 
 from .forecasts import Forecast
 from .odds import no_vig
+from .shopstudy import _get
 from .tennishist import Elo, Match, Params
 
 RAW = "https://raw.githubusercontent.com/D503therapper/autonomous-crypto-engine/main/data/sports/tennis/"
@@ -32,13 +33,15 @@ TOURS = {"atp": "ATP", "wta": "WTA"}
 SURFACE = {"hard": "Hard", "clay": "Clay", "grass": "Grass", "carpet": "Carpet"}
 
 
-def fetch(dest: Path, session: requests.Session | None = None) -> Path:
+def fetch(dest: Path, session: requests.Session | None = None, tries: int = 3) -> Path:
+    """Today's lines and ESPN results. A busy file host (503) gets a few short retries (bug fix Dec 27)."""
     dest = Path(dest)
     dest.mkdir(parents=True, exist_ok=True)
     s = session or requests.Session()
     for name in FILES:
-        r = s.get(RAW + name, timeout=60)
-        r.raise_for_status()
+        r = _get(s, RAW + name, 60, tries=tries)
+        if r is None:
+            raise FileNotFoundError(f"no {name} in the tennis archive")
         (dest / name).write_bytes(r.content)
     return dest
 
