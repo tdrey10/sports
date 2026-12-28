@@ -229,3 +229,22 @@ def test_off_slot_keeps_a_no_injury_report_line_first():
     c.reasons = ["No bet: no injury report for NHL, so injuries are unknown. Tracked as a lean only.", "r"]
     off_slot([c])
     assert c.reasons[0].startswith("No bet: no injury report") and c.reasons[1].startswith("Not today's Lock")
+
+
+def test_the_lock_passes_over_a_small_conference_favorite_when_it_has_a_choice(monkeypatch):
+    """Dec 28: small-conference hoops favorites at the Lock's price lost in all nine seasons; our Locks there are 0-4."""
+    from sportsedge import smallconfstudy
+
+    small = _lean("small", -140, 0.64, 0.56, 0.06, sport="ncaab")
+    monkeypatch.setattr(smallconfstudy, "small_games", lambda sport, games, root: set(games))
+    other = _lean("other", -130, 0.60, 0.56, 0.05)  # NBA, a smaller gap
+    assert [e.event_id for e in daily_lock_dog(_ledger(small, other), NOW)] == ["other"]
+    small = _lean("small", -140, 0.64, 0.56, 0.06, sport="ncaab")
+    assert [e.event_id for e in daily_lock_dog(_ledger(small), NOW)] == ["small"]  # still a Lock every day
+
+    def broken(*a):
+        raise OSError("no archive")
+
+    monkeypatch.setattr(smallconfstudy, "small_games", broken)
+    small, other = _lean("small", -140, 0.64, 0.56, 0.06, sport="ncaab"), _lean("other", -130, 0.60, 0.56, 0.05)
+    assert [e.event_id for e in daily_lock_dog(_ledger(small, other), NOW)] == ["small"]  # a failed check changes nothing

@@ -1091,5 +1091,17 @@
   "blind": "2022-2026 seasons, 36 variants",
   "luck_control": "1,200 random tenths of the same bets (100 per sport and bet kind) through the same bar: 9 passed (3 strong), so luck alone gives ~0.3 passes across 36 tries. We got 0.",
   "verdict": "dead, nothing wired: 0 of 36 passed. Small games are not softer, they cost more. Avoid list: college hoops favorites -170 to -120 with both teams from small conferences lost 10.7% tuning (751 bets) and 7.5% blind (1,070, z -2.9), and lost in all nine seasons. Other hoops favorites at that price lost 2.7% and 3.8%, so the extra loss is z -2.2 tuning but only z -1.2 blind: likely, not certain. Our own Locks in that exact spot are 0-4. Small-conference spread favorites are bad too (-7.1% / -7.6%, 3,553 blind). The other side doesn't pay either: small-conference dogs lost 1.8% / 3.3% on the ML and 1.6% / 1.2% against the spread. Closest to a bet: college football middle-conference dogs, +9.8% tuning (215) / +5.1% blind (402, z 0.8), under the bar. Next step, not done yet: when there's a choice, let the Lock pass over small-conference hoops favorites."
+ },
+ {
+  "date": "2026-12-28",
+  "idea": "NBA props by game situation: does the GAME a player is in make his line soft? Most of our money bets are NBA points unders, and the only thing ever tested on props is the player's own average against his line. Fixed up front, nothing re-cut: team favored by 8+, getting 8+, spread 3 or less, high / low game total, back-to-back, big / small line for the market, line moved up / down since our first look. Over and under, five markets (points, rebounds, assists, threes, pts+reb+ast), at the last line logged.",
+  "sports": [
+   "nba"
+  ],
+  "data": "Our own graded prop lines data/props_graded/nba (25,613 props, 477 games since Oct 20, 2026) joined to data/players/nba and data/lines/espn/nba, via sportsedge/propspotstudy.py. The feed shows no prop prices, so every bet is graded at an ASSUMED -115. Errors are by game, not by prop.",
+  "tuning": "first half of the dates (to Nov 22, 2026); quarter cuts from there only",
+  "blind": "second half of the dates (Nov 22 on), 100 variants. Same season, so weaker evidence than an unseen season.",
+  "luck_control": "400 random tenths of the games (40 per market and side) through the same bar: 6 passed (0 strong), so luck alone gives ~1.5 passes across 100 tries. We got 4, all of them line moves.",
+  "verdict": "dead, nothing wired. 0 of the 80 game-situation variants passed: blowouts, close games, totals, back-to-backs and line size don't make a prop soft (points unders on a back-to-back: -2.8% / -9.3%). The 4 passes are all 'bet against the line move' (assists over after the line fell +29.7% / +27.7%, assists under after it rose +19.5% / +15.7%, rebounds and threes unders after a rise) and they aren't real: the lines jump a whole number, and the over hit 58% at the first assists number but 38% at the last, so the fair number sits between and the book puts the difference in a price we can't see. Marked UNPRICED, never for money. Every over loses blind (-5% to -12.5%); every under too (-0.5% to -7.9%). Check on the bet that does carry money (points unders, a starter with nobody out, 1.5+ under the line): graded at the first line we saw instead of the last, it still holds, +11.7% tuning (256) / +12.8% blind (179) vs +11.1% / +19.7% at the last line. Now saved every morning in prop_usage.json."
  }
 ]

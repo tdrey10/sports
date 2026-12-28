@@ -52,3 +52,14 @@ def test_the_study_is_logged_with_its_luck_control():
     log = json.loads((Path(__file__).resolve().parents[1] / "data" / "study_log.json").read_text())
     row = next(x for x in log if x["date"] == "2026-12-27" and "Small-conference" in x["idea"])
     assert row["luck_control"] and row["verdict"].startswith("dead")
+
+
+def test_todays_small_conference_games_are_found_by_name(monkeypatch):
+    from sportsedge import factorstudy
+
+    names = {"Smalls": "A", "Tinys": "B", "Bigs": "C"}
+    monkeypatch.setattr(factorstudy, "history", lambda sport, root: ([_game(0, "A", "B", 2026)], names))
+    monkeypatch.setattr(S, "season_groups", lambda games, sport: {2026: {"A": "small", "B": "small", "C": "big"}})
+    games = [("Smalls", "Tinys"), ("Smalls", "Bigs"), ("Mystery", "Unknown")]
+    assert S.small_games("ncaab", games) == {("Smalls", "Tinys")}
+    assert S.small_games("ncaaf", games) == set() and S.small_games("ncaab", []) == set()

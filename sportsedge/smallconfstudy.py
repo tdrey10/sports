@@ -49,6 +49,20 @@ def season_groups(games: list[G], sport: str) -> dict[int, dict[str, str]]:
     return {s + 1: groups(strengths(gs, league_map(gs, sport), sport)) for s, gs in by.items()}
 
 
+def small_games(sport: str, matchups: list[tuple[str, str]], root="data") -> set[tuple[str, str]]:
+    """Which of these (home, away) games are small-conference on both sides, by display name. College hoops only: that
+    is where the Lock's price lost (-10.7% tuning, -7.5% blind, every season). A team we can't place never counts."""
+    if sport != "ncaab" or not matchups:
+        return set()
+    from . import factorstudy
+
+    games, names = factorstudy.history(sport, root)
+    if not games:
+        return set()
+    grp = season_groups(games, sport).get(games[-1].season, {})
+    return {(h, a) for h, a in matchups if grp.get(names.get(h)) == grp.get(names.get(a)) == "small"}
+
+
 def bets(g: G) -> list[tuple[str, float, float]]:
     """(kind, price, result) for every bet this game offers."""
     out = list(total_bets(g))
