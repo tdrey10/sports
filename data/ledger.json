@@ -170065,7 +170065,7 @@
    "best_rank": 4,
    "score": null,
    "spots": [],
-   "current_odds": -192.0,
+   "current_odds": -185.0,
    "current_point": null,
    "current_book": "draftkings",
    "history": [
@@ -170133,10 +170133,15 @@
      "2026-12-28T06:53:16.143980+00:00",
      -192.0,
      null
+    ],
+    [
+     "2026-12-28T08:53:10.581613+00:00",
+     -185.0,
+     null
     ]
    ],
-   "close_odds": -192.0,
-   "close_fair": 0.6392836775131409,
+   "close_odds": -185.0,
+   "close_fair": 0.6303940339138867,
    "close_point": null,
    "status": "pending",
    "live": null,
@@ -170284,6 +170289,107 @@
    "proven": ""
   },
   {
+   "id": "042d16bc306a20d6",
+   "created_at": "2026-12-28T08:53:10.581613+00:00",
+   "day": "2026-12-28",
+   "tier": "lean",
+   "units": 0.0,
+   "sport": "nhl",
+   "sport_name": "NHL",
+   "event_id": "401893013",
+   "commence_time": "2026-12-29T00:00:00+00:00",
+   "home": "Buffalo Sabres",
+   "away": "Detroit Red Wings",
+   "matchup": "Detroit Red Wings @ Buffalo Sabres",
+   "market": "h2h",
+   "market_label": "Moneyline",
+   "side": "home",
+   "point": null,
+   "player": null,
+   "selection": "Buffalo Sabres ML",
+   "headline": "Small lean on Buffalo Sabres: we think they win 57% of the time. At -142 you need 59% to make money, so it's not worth a bet.",
+   "reasons": [
+    "Lean \u00b7 no units",
+    "We give them a 57% chance to win. The betting odds give them 57%.",
+    "\ud83d\udcc8 Buffalo Sabres have won 7 straight.",
+    "\ud83d\udcc8 Detroit Red Wings are missing Sam Montembeault, Mason Appleton.",
+    "\ud83d\udcc8 8-2 in their last 10, winning by 1.0 goals a game.",
+    "\ud83d\udcc8 #9 in our power ranks; Detroit Red Wings are #27 (of 32).",
+    "Why: the stronger team.",
+    "Since the odds opened, the money has been going against them.",
+    "\ud83d\ude91 Buffalo Sabres without Josh Norris, Jason Zucker, Mattias Samuelsson, Noah Ostlund.",
+    "Engine: Script Leaks ratings."
+   ],
+   "book": "draftkings",
+   "odds": -142.0,
+   "model_prob": 0.5674365390124785,
+   "win_prob": 0.5674365390124785,
+   "ev": -0.03296026449986067,
+   "market_prob": 0.5674365390124785,
+   "best_rank": null,
+   "score": null,
+   "spots": [],
+   "current_odds": -142.0,
+   "current_point": null,
+   "current_book": "draftkings",
+   "history": [
+    [
+     "2026-12-28T08:53:10.581613+00:00",
+     -142.0,
+     null
+    ]
+   ],
+   "close_odds": -142.0,
+   "close_fair": 0.5674365390124785,
+   "close_point": null,
+   "status": "pending",
+   "live": null,
+   "final": null,
+   "result_value": null,
+   "profit": null,
+   "graded_at": null,
+   "grade": "NO BET",
+   "scorecard": {
+    "grade": "NO BET",
+    "why": "Not worth it at this price.",
+    "score": {
+     "total": 0,
+     "projection": 5,
+     "ev": 0,
+     "market": 0,
+     "data": 15,
+     "risk": 0
+    },
+    "checked_at": "2026-12-28T08:53:33.009387+00:00",
+    "book": "draftkings",
+    "odds": -142.0,
+    "model_prob": 0.5674,
+    "engine_prob": 0.5674,
+    "implied_prob": 0.5868,
+    "fair_market_prob": 0.5674,
+    "fair_odds": -131,
+    "edge_pts": 0.0,
+    "ev_pct": -3.3,
+    "range": [
+     0.5174,
+     0.6174
+    ],
+    "range_how": "our numbers' best guess, give or take (not proven)",
+    "min_odds": -131,
+    "validation": "None: this kind of bet hasn't been proven.",
+    "factors": [
+     "We give them a 57% chance to win. The betting odds give them 57%.",
+     "Why: the stronger team.",
+     "Since the odds opened, the money has been going against them.",
+     "\ud83d\ude91 Buffalo Sabres without Josh Norris, Jason Zucker, Mattias Samuelsson, Noah Ostlund."
+    ],
+    "risks": [
+     "Not proven: our numbers alone have lost money in past tests."
+    ]
+   },
+   "proven": ""
+  },
+  {
    "id": "7aa20ea7bdd44658",
    "created_at": "2026-12-28T08:23:08.627170+00:00",
    "day": "2026-12-28",
@@ -170376,6 +170482,107 @@
      "Why: opponent missing key players.",
      "Since the odds opened, the money has been coming in on them.",
      "\ud83d\ude91 Washington Capitals without Boone Jenner, Jakob Chychrun."
+    ],
+    "risks": [
+     "Not proven: our numbers alone have lost money in past tests."
+    ]
+   },
+   "proven": ""
+  },
+  {
+   "id": "92a008f65badf99a",
+   "created_at": "2026-12-28T08:53:10.581613+00:00",
+   "day": "2026-12-28",
+   "tier": "lean",
+   "units": 0.0,
+   "sport": "nhl",
+   "sport_name": "NHL",
+   "event_id": "401893017",
+   "commence_time": "2026-12-29T01:00:00+00:00",
+   "home": "Winnipeg Jets",
+   "away": "San Jose Sharks",
+   "matchup": "San Jose Sharks @ Winnipeg Jets",
+   "market": "h2h",
+   "market_label": "Moneyline",
+   "side": "home",
+   "point": null,
+   "player": null,
+   "selection": "Winnipeg Jets ML",
+   "headline": "Small lean on Winnipeg Jets: we think they win 57% of the time. At -142 you need 59% to make money, so it's not worth a bet.",
+   "reasons": [
+    "Lean \u00b7 no units",
+    "We give them a 57% chance to win. The betting odds give them 57%.",
+    "\ud83d\udcc8 San Jose Sharks are missing Yaroslav Askarov, Igor Chernyshov, Quentin Musty.",
+    "\ud83d\udcc8 6-4 in their last 10, winning by 0.3 goals a game.",
+    "\ud83d\udcc8 They outscore teams by -0.0 a game; San Jose Sharks are at -0.7.",
+    "\ud83d\udcc8 #17 in our power ranks; San Jose Sharks are #28 (of 32).",
+    "Why: the stronger team.",
+    "Since the odds opened, the money has been coming in on them.",
+    "\ud83d\ude91 Winnipeg Jets without Nico Daws, Gabriel Vilardi, Dylan DeMelo, Nick Bjugstad.",
+    "Engine: Script Leaks ratings."
+   ],
+   "book": "draftkings",
+   "odds": -142.0,
+   "model_prob": 0.5674365390124785,
+   "win_prob": 0.5674365390124785,
+   "ev": -0.03296026449986067,
+   "market_prob": 0.5674365390124785,
+   "best_rank": null,
+   "score": null,
+   "spots": [],
+   "current_odds": -142.0,
+   "current_point": null,
+   "current_book": "draftkings",
+   "history": [
+    [
+     "2026-12-28T08:53:10.581613+00:00",
+     -142.0,
+     null
+    ]
+   ],
+   "close_odds": -142.0,
+   "close_fair": 0.5674365390124785,
+   "close_point": null,
+   "status": "pending",
+   "live": null,
+   "final": null,
+   "result_value": null,
+   "profit": null,
+   "graded_at": null,
+   "grade": "NO BET",
+   "scorecard": {
+    "grade": "NO BET",
+    "why": "Not worth it at this price.",
+    "score": {
+     "total": 0,
+     "projection": 5,
+     "ev": 0,
+     "market": 0,
+     "data": 15,
+     "risk": 0
+    },
+    "checked_at": "2026-12-28T08:53:33.009419+00:00",
+    "book": "draftkings",
+    "odds": -142.0,
+    "model_prob": 0.5674,
+    "engine_prob": 0.5674,
+    "implied_prob": 0.5868,
+    "fair_market_prob": 0.5674,
+    "fair_odds": -131,
+    "edge_pts": 0.0,
+    "ev_pct": -3.3,
+    "range": [
+     0.5174,
+     0.6174
+    ],
+    "range_how": "our numbers' best guess, give or take (not proven)",
+    "min_odds": -131,
+    "validation": "None: this kind of bet hasn't been proven.",
+    "factors": [
+     "We give them a 57% chance to win. The betting odds give them 57%.",
+     "Why: the stronger team.",
+     "Since the odds opened, the money has been coming in on them.",
+     "\ud83d\ude91 Winnipeg Jets without Nico Daws, Gabriel Vilardi, Dylan DeMelo, Nick Bjugstad."
     ],
     "risks": [
      "Not proven: our numbers alone have lost money in past tests."
@@ -194573,27 +194780,27 @@
    "away": "Army Black Knights",
    "home_score": 20.0,
    "away_score": 23.5,
-   "p_home": 0.3607,
-   "p_away": 0.6393,
+   "p_home": 0.3696,
+   "p_away": 0.6304,
    "p_draw": 0.0,
    "winner": "away",
    "model_home": 0.4116,
-   "market_home": 0.3607,
+   "market_home": 0.3696,
    "facts": [
     "Vegas: Army Black Knights -3.5 \u00b7 O/U 43.5 (our ratings have 3.6 more points than the total).",
-    "Market win chance: Army Black Knights 64% \u00b7 Virginia Tech Hokies 36%.",
+    "Market win chance: Army Black Knights 63% \u00b7 Virginia Tech Hokies 37%.",
     "Our ratings alone: Army Black Knights 25.5 @ Virginia Tech Hokies 21.6, Virginia Tech Hokies 41% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
     "Backed by 3,745 blind-tested games (2022-2026): this method picked 74.4% of winners (Vegas alone 74.4%, our ratings alone 68.4%) and missed the total by 12.35 points on average (ratings alone 12.77).",
-    "Upset watch: Virginia Tech Hokies wins it outright 36% of the time on this prediction.",
+    "Upset watch: Virginia Tech Hokies wins it outright 37% of the time on this prediction.",
     "Army Black Knights (6-5) @ Virginia Tech Hokies (6-6).",
     "Army Black Knights fresh off a 35-17 blowout of Rice Owls (Sat 11/28).",
     "Season points per game: Army Black Knights 30.1 scored / 23.2 allowed; Virginia Tech Hokies 30.2 scored / 26.7 allowed.",
     "Last 5: Army Black Knights 2-3 (avg margin -2.6); Virginia Tech Hokies 1-4 (avg margin -13.8).",
     "Power rank: Army Black Knights #57 vs Virginia Tech Hokies #80 (of 138).",
-    "Best number: -192 at DraftKings (checked 1 books).",
+    "Best number: -185 at DraftKings (checked 1 books).",
     "Virginia Tech Hokies missing: S. Peterkin, B. Davis, T. Heath, L. Stuewe."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -194631,7 +194838,7 @@
     "Splits: Minnesota Wild 10-8 at home; Vegas Golden Knights 9-10 on the road.",
     "Head to head this season: Minnesota Wild 1-0 (last: Vegas Golden Knights 2 - Minnesota Wild 4, 10/12)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -194669,7 +194876,7 @@
     "Power rank: Charleston Southern Buccaneers #167 vs Old Dominion Monarchs #94 (of 376).",
     "Best number: -940 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -194694,7 +194901,7 @@
    "model_home": 0.5312,
    "market_home": 0.7644,
    "facts": [
-    "Vegas: Arizona Wildcats -10 \u00b7 O/U 50.5 (our ratings have Duke Blue Devils 8.7 better than the spread; our ratings have 5.4 fewer points than the total).",
+    "Vegas: Arizona Wildcats -10 \u00b7 O/U 50.5 (our ratings have Duke Blue Devils 8.7 better than the spread; our ratings have 5.5 fewer points than the total).",
     "Market win chance: Duke Blue Devils 24% \u00b7 Arizona Wildcats 76%.",
     "Our ratings alone: Duke Blue Devils 21.9 @ Arizona Wildcats 23.2, Arizona Wildcats 53% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
     "Backed by 3,745 blind-tested games (2022-2026): this method picked 74.4% of winners (Vegas alone 74.4%, our ratings alone 68.4%) and missed the total by 12.35 points on average (ratings alone 12.77).",
@@ -194707,7 +194914,7 @@
     "Best number: -355 at DraftKings (checked 1 books).",
     "Arizona Wildcats missing: T. Spivey, D. Austin."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -194735,7 +194942,7 @@
     "Vegas: Kentucky Wildcats -30.5 \u00b7 O/U 146.5 (our ratings have Gardner-Webb Runnin' Bulldogs 7.4 better than the spread; our ratings have 3.6 more points than the total).",
     "Upset watch: Gardner-Webb Runnin' Bulldogs wins it outright 12% of the time on this prediction."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -194763,7 +194970,7 @@
     "Vegas: Ole Miss Rebels -34.5 \u00b7 O/U 141.5 (our ratings have Jackson State Tigers 3.0 better than the spread; our ratings have 4.1 more points than the total).",
     "Upset watch: Jackson State Tigers wins it outright 5% of the time on this prediction."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -194801,7 +195008,7 @@
     "Splits: Buffalo Sabres 10-8 at home; Detroit Red Wings 6-11 on the road.",
     "Power rank: Detroit Red Wings #27 vs Buffalo Sabres #9 (of 32)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -194839,7 +195046,7 @@
     "Splits: Florida Panthers 11-5 at home; Nashville Predators 11-8 on the road.",
     "Power rank: Nashville Predators #12 vs Florida Panthers #8 (of 32)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -194877,7 +195084,7 @@
     "Last 5: Edmonton Oilers 4-1 (avg margin +0.8); Washington Capitals 3-2 (avg margin +0.2).",
     "Splits: Washington Capitals 10-9 at home; Edmonton Oilers 16-5 on the road."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -194915,7 +195122,7 @@
     "Splits: Carolina Hurricanes 14-4 at home; Tampa Bay Lightning 9-10 on the road.",
     "Head to head this season: Carolina Hurricanes 1-0 (last: Carolina Hurricanes 3 - Tampa Bay Lightning 1, 11/25)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -194953,7 +195160,7 @@
     "Power rank: New Orleans Pelicans #27 vs Toronto Raptors #21 (of 30).",
     "Best number: -184 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -194991,7 +195198,7 @@
     "Power rank: Campbell Fighting Camels #93 vs Mississippi State Bulldogs #66 (of 376).",
     "Best number: -2200 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -195029,7 +195236,7 @@
     "Power rank: Stetson Hatters #284 vs Central Arkansas Bears #21 (of 376).",
     "Best number: -1060 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -195054,10 +195261,10 @@
    "model_home": 0.9136,
    "market_home": null,
    "facts": [
-    "Vegas: Texas Tech Red Raiders -37.5 \u00b7 O/U 132.5 (our ratings have Mississippi Valley State Delta Devils 10.9 better than the spread; our ratings have 1.3 fewer points than the total).",
+    "Vegas: Texas Tech Red Raiders -37.5 \u00b7 O/U 132.5 (our ratings have Mississippi Valley State Delta Devils 10.9 better than the spread; our ratings have 1.2 fewer points than the total).",
     "Upset watch: Mississippi Valley State Delta Devils wins it outright 9% of the time on this prediction."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -195095,7 +195302,7 @@
     "Splits: Boston Celtics 14-2 at home; Cleveland Cavaliers 5-9 on the road.",
     "Power rank: Cleveland Cavaliers #19 vs Boston Celtics #1 (of 30)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -195123,7 +195330,7 @@
     "Vegas: Oklahoma Sooners -27.5 \u00b7 O/U 143.5 (our ratings have UL Monroe Warhawks 7.8 better than the spread; our ratings have 5.2 more points than the total).",
     "Upset watch: UL Monroe Warhawks wins it outright 16% of the time on this prediction."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -195161,7 +195368,7 @@
     "Power rank: Washington State Cougars #234 vs LSU Tigers #22 (of 376).",
     "Best number: -3500 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -195205,20 +195412,20 @@
    "commence_time": "2026-12-29T01:00:00+00:00",
    "home": "Winnipeg Jets",
    "away": "San Jose Sharks",
-   "home_score": 3.5,
-   "away_score": 3.0,
-   "p_home": 0.5768,
-   "p_away": 0.4232,
+   "home_score": 3.4,
+   "away_score": 3.1,
+   "p_home": 0.5674,
+   "p_away": 0.4326,
    "p_draw": 0.0,
    "winner": "home",
    "model_home": 0.5928,
-   "market_home": 0.5768,
+   "market_home": 0.5674,
    "facts": [
     "Vegas: Winnipeg Jets -1.5 \u00b7 O/U 6.5 (our ratings agree).",
-    "Market win chance: San Jose Sharks 42% \u00b7 Winnipeg Jets 58%.",
+    "Market win chance: San Jose Sharks 43% \u00b7 Winnipeg Jets 57%.",
     "Our ratings alone: San Jose Sharks 3.0 @ Winnipeg Jets 3.6, Winnipeg Jets 59% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
     "Backed by 6,041 blind-tested games (2022-2026): this method picked 59.7% of winners (Vegas alone 59.7%, our ratings alone 58.0%) and missed the total by 1.84 goals on average (ratings alone 1.85).",
-    "Upset watch: San Jose Sharks wins it outright 42% of the time on this prediction.",
+    "Upset watch: San Jose Sharks wins it outright 43% of the time on this prediction.",
     "San Jose Sharks (20-21) @ Winnipeg Jets (20-20).",
     "Winnipeg Jets fresh off a 3-2 win over Minnesota Wild (Sat 12/26).",
     "Starting goalies: Alex Nedeljkovic (0.901 career save %, 6,683 shots) vs Stuart Skinner (0.901 career save %, 6,830 shots).",
@@ -195227,7 +195434,7 @@
     "Splits: Winnipeg Jets 10-9 at home; San Jose Sharks 9-13 on the road.",
     "Power rank: San Jose Sharks #28 vs Winnipeg Jets #17 (of 32)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -195265,7 +195472,7 @@
     "Power rank: New York Giants #20 vs Detroit Lions #7 (of 32).",
     "Best number: -323 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -195303,7 +195510,7 @@
     "Splits: Phoenix Suns 7-9 at home; Golden State Warriors 5-12 on the road.",
     "Head to head this season: Phoenix Suns 1-1 (last: Phoenix Suns 113 - Golden State Warriors 116, 11/2)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -195331,7 +195538,7 @@
     "Vegas: Arizona Wildcats -36.5 \u00b7 O/U 151.5 (our ratings have Incarnate Word Cardinals 6.8 better than the spread; our ratings have 2.6 more points than the total).",
     "Upset watch: Incarnate Word Cardinals wins it outright 6% of the time on this prediction."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -195369,7 +195576,7 @@
     "Splits: Vancouver Canucks 3-15 at home; Los Angeles Kings 9-10 on the road.",
     "Head to head this season: Vancouver Canucks 1-0 (last: Vancouver Canucks 3 - Los Angeles Kings 2, 12/12)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -195407,7 +195614,7 @@
     "Power rank: Cornell Big Red #100 vs Washington Huskies #208 (of 376).",
     "Best number: -1140 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -195445,7 +195652,7 @@
     "Power rank: Minnesota Timberwolves #5 vs Denver Nuggets #10 (of 30).",
     "Best number: -196 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -195473,7 +195680,7 @@
     "Vegas: Virginia Cavaliers -10.5 \u00b7 O/U 139.5 (our ratings have Clemson Tigers 11.5 better than the spread; our ratings have 4.2 more points than the total).",
     "Upset watch: Virginia Cavaliers wins it outright 48% of the time on this prediction."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -195511,7 +195718,7 @@
     "Best number: -625 at DraftKings (checked 1 books).",
     "South Carolina Gamecocks missing: D. Stewart, J. Sellers, J. Gibson."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -195549,7 +195756,7 @@
     "Power rank: Brighton & Hove Albion #2 vs Tottenham Hotspur #13 (of 23).",
     "Best number: +145 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -195587,7 +195794,7 @@
     "Power rank: Leeds United #8 vs Hull City #7 (of 23).",
     "Best number: -115 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -195625,7 +195832,7 @@
     "Power rank: Manchester City #3 vs Everton #16 (of 23).",
     "Best number: -155 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -195663,7 +195870,7 @@
     "Best number: -135 at DraftKings (checked 1 books).",
     "Clemson Tigers missing: C. Vizzina, D. Eziomume, C. Turner, P. Streko."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -195685,7 +195892,7 @@
    "p_away": 0.522,
    "p_draw": 0.0,
    "winner": "away",
-   "model_home": 0.6037,
+   "model_home": 0.6038,
    "market_home": 0.478,
    "facts": [
     "Vegas: Syracuse Orange -1.5 \u00b7 O/U 158.5 (our ratings have Florida State Seminoles 6.6 better than the spread; our ratings have 1.8 more points than the total).",
@@ -195701,7 +195908,7 @@
     "Power rank: Syracuse Orange #14 vs Florida State Seminoles #138 (of 376).",
     "Best number: -120 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -195739,7 +195946,7 @@
     "Power rank: NC State Wolfpack #80 vs Miami Hurricanes #8 (of 376).",
     "Best number: -516 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -195777,7 +195984,7 @@
     "Best number: -185 at DraftKings (checked 1 books).",
     "Oregon Ducks missing: I. Hooks, A. Flowers, J. McClellan."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -195815,7 +196022,7 @@
     "Power rank: San Diego State Aztecs #50 vs UCLA Bruins #5 (of 376).",
     "Best number: -429 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -195853,7 +196060,7 @@
     "Best number: -305 at DraftKings (checked 1 books).",
     "Auburn Tigers missing: E. Smith, N. Davenport."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -195891,7 +196098,7 @@
     "Power rank: Brentford #4 vs Coventry City #23 (of 23).",
     "Best number: -120 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -195929,7 +196136,7 @@
     "Power rank: Nottingham Forest #12 vs Newcastle United #9 (of 23).",
     "Best number: +110 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -195967,7 +196174,7 @@
     "Power rank: Sunderland #17 vs Manchester United #14 (of 23).",
     "Best number: -170 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -196005,7 +196212,7 @@
     "Power rank: Arsenal #1 vs Fulham #18 (of 23).",
     "Best number: -205 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -196043,7 +196250,7 @@
     "Power rank: AFC Bournemouth #11 vs Crystal Palace #19 (of 23).",
     "Best number: +105 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -196081,7 +196288,7 @@
     "Best number: -180 at DraftKings (checked 1 books).",
     "Kentucky Wildcats missing: L. Watkins, T. Mizell."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -196119,7 +196326,7 @@
     "Power rank: Chelsea #10 vs Ipswich Town #22 (of 23).",
     "Best number: -170 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -196157,7 +196364,7 @@
     "Power rank: Liverpool #6 vs Aston Villa #5 (of 23).",
     "Upset case: better defense (1.0 allowed vs 1.4)."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -196195,7 +196402,7 @@
     "Best number: -115 at DraftKings (checked 1 books).",
     "Miami Hurricanes missing: J. Moore, C. Brown, L. Gilbert."
    ],
-   "updated_at": "2026-12-28T08:23:08.627170+00:00",
+   "updated_at": "2026-12-28T08:53:10.581613+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
