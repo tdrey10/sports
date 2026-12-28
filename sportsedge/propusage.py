@@ -144,6 +144,7 @@ def run(root="data") -> dict:
     half = graded[len(graded) // 2]["start"] if graded else ""
     book, gi = Book(), 0
     recs: dict = {}
+    first = {"in_sample": Record(), "blind": Record()}  # the money rule again, at the first number we saw
     for r in graded:
         start = datetime.fromisoformat(r["start"])
         while gi < len(games) and games[gi][0] < start:
@@ -169,21 +170,35 @@ def run(root="data") -> dict:
             arm = "in_sample" if r["start"] < half else "blind"
             recs.setdefault((side, variant), {"in_sample": Record(), "blind": Record()})[arm].add(
                 price[side], 1.0 if r["result"] == side else 0.0)
+        # Review of Dec 28: we post at the first number, the study grades at the last one. Same rule, first number.
+        try:
+            opened, actual = float(r["open_line"]), float(r["actual"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if got[0] - opened <= -THRESHOLDS[0] and clean_under(got[1], book.starter_rate(r["player"])):
+            first["in_sample" if r["start"] < half else "blind"].add(
+                price["under"], 1.0 if actual < opened else 0.0 if actual > opened else 0.5)
     rows = []
     for (side, variant), rec in sorted(recs.items()):
         v = verdict(rec, variant)
         rows.append({"study": "NBA usage (points props)", "sport": "nba", "market": side, "variant": variant,
                      "verdict": v or ("collecting" if rec["blind"].bets < 60 else "no edge"),
                      **{a: rec[a].to_dict() for a in rec}})
-    return {"props": len(graded), "split": half, "rows": rows}
+    return {"props": len(graded), "split": half, "rows": rows,
+            "clean_under_at_first_line": {"verdict": verdict(first), **{a: x.to_dict() for a, x in first.items()}}}
 
 
 def report(res: dict) -> str:
     lines = [f"NBA usage on points props: {res['props']} graded lines (blind from {res['split'][:10] or '-'})."]
+    f = lambda x: "  -  " if x["flat_roi"] is None else f"{x['flat_roi']:+.1%}"  # noqa: E731
     for row in res["rows"]:
         t, b = row["in_sample"], row["blind"]
-        f = lambda x: "  -  " if x["flat_roi"] is None else f"{x['flat_roi']:+.1%}"  # noqa: E731
         lines.append(f"  {row['variant']:<58} tune {t['bets']:>4} {f(t)}  blind {b['bets']:>4} {f(b)} {row['verdict']}")
+    c = res.get("clean_under_at_first_line")
+    if c:
+        t, b = c["in_sample"], c["blind"]
+        lines.append(f"  the money rule at the first line we saw (where we bet): tune {t['bets']} {f(t)}  "
+                     f"blind {b['bets']} {f(b)} {c['verdict']}")
     return "\n".join(lines)
 
 

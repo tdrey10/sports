@@ -177,7 +177,7 @@ def run_cycle(
     cards = [c for c in cards if not past_dog_cap(c.pick.market, c.pick.american, c.tier)]
     out.published = len(ledger.publish(cards, now))
     if not held:
-        daily_lock_dog(ledger, now)
+        daily_lock_dog(ledger, now, d5_root)
         for t in ("lock", "dog"):
             try:  # a log line only: it never stops the board
                 if f := lock_funnel(ledger, now, t):
@@ -358,13 +358,28 @@ def off_slot(cards: list) -> list:
     return moved
 
 
-def daily_lock_dog(ledger: Ledger, now: datetime) -> list:
+def _small_conference(pool, root: str) -> set[str]:
+    """Event ids of the pool's small-conference college hoops games. The study never stops a run."""
+    from . import smallconfstudy
+
+    hoops = [e for e in pool if e.sport == "ncaab"]
+    try:
+        small = smallconfstudy.small_games("ncaab", [(e.home, e.away) for e in hoops], root)
+    except Exception as exc:
+        log.warning("small-conference check failed: %s", exc)
+        return set()
+    return {e.event_id for e in hoops if (e.home, e.away) in small}
+
+
+def daily_lock_dog(ledger: Ledger, now: datetime, root: str = "data") -> list:
     """Owner, Nov 12 ("do both": a Lock and Dog every day, no money unless proven). When today has no
     Lock (or Dog) yet, the best open lean moneyline on today's games becomes it, at 0u: a favorite from
     -120 to -170, or a dog from +100 to +220, where our number beats the market's by the most and still
     beats the price's break-even (withdraw pulls a Lock / Dog lean that doesn't). The board posts its best
     live dog as a lean when no posted lean can be the Dog (tiers.live_dog_pick). It keeps the Lock / Dog
     record; units still come only from proven spots.
+    Dec 28: the Lock takes a small-conference college hoops favorite only when nothing else qualifies. At the
+    Lock's price those lost 10.7% (751 bets, tuning) and 7.5% (1,070, blind), and lost in all nine seasons.
     Picks from the posted leans (a game is posted once, so a run's new cards miss the morning's leans)."""
     from .ledger import break_even
 
@@ -381,7 +396,8 @@ def daily_lock_dog(ledger: Ledger, now: datetime) -> list:
                 and e.win_prob - e.market_prob >= MIN_GAP and _fits_slot(tier, e)]
         if not pool:
             continue
-        e = max(pool, key=lambda x: (x.win_prob - x.market_prob, x.win_prob))
+        small = _small_conference(pool, root) if tier == "lock" and len(pool) > 1 else set()
+        e = max(pool, key=lambda x: (x.event_id not in small, x.win_prob - x.market_prob, x.win_prob))
         name = "Lock" if tier == "lock" else "Dog"
         e.tier, e.day, e.best_rank = tier, today, None
         e.headline = f"{name} of the Day, no money: {e.headline}"
