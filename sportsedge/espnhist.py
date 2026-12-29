@@ -3,7 +3,7 @@
 Source: the public archive at github.com/D503therapper/autonomous-crypto-engine
 (data/sports/games/<sport>/<month>.csv), one row per ESPN game since 2016, with the
 closing moneyline, spread and total from 2018 on and the opening moneyline from 2023
-(MLB from 2019). Checked against our own ESPN closing lines on the 2025-26 games both
+(MLB's 2019-21 "openers" are copies of the close: copied_openers drops them). Checked against our own ESPN closing lines on the 2025-26 games both
 archives hold: the same games, prices within 3 points of win chance on 97%+ of them,
 and the favorites won as often as the prices said (closing lines, not post-game ones).
 
@@ -172,13 +172,34 @@ def build(src: Path, out: Path, sport: str, own_games: Path | None = None) -> in
     return sum(len(v) for v in rows_by_season.values())
 
 
+COPIED_MIN, COPIED_SHARE = 50, 0.9  # a season's openers are fake when 90%+ of 50+ games "open" exactly at the close
+
+
+def copied_openers(rows) -> set[int]:
+    """Seasons whose opening moneylines are just the closing ones copied over, from (season, open pair, close pair).
+
+    Bug fixed Dec 29: every MLB opener the source holds for 2019-21 equals the close (5,158 of 5,158 games; from 2023
+    on it is 1-2%), so MLB's "bet the opener" test was tuned on closing prices: +4.7% that beat the close 0% of the time.
+    """
+    n, same = defaultdict(int), defaultdict(int)
+    for season, opened, closed in rows:
+        if None not in opened and None not in closed:
+            n[season] += 1
+            same[season] += tuple(opened) == tuple(closed)
+    return {s for s in n if n[s] >= COPIED_MIN and same[s] >= COPIED_SHARE * n[s]}
+
+
 def extras(folder: Path) -> dict[str, dict[str, float | None]]:
-    out = {}
+    """Opening moneylines by game id (None where the season's openers are only copies of the close)."""
+    out, rows, season_of = {}, [], {}
     for f in sorted(Path(folder).glob("*.csv.gz")):
         with gzip.open(f, "rt", newline="") as fh:
             for r in csv.DictReader(fh):
-                out[r["game_id"]] = {k: _f(r.get(k)) for k in ("open_home_ml", "open_away_ml")}
-    return out
+                o = {k: _f(r.get(k)) for k in ("open_home_ml", "open_away_ml")}
+                out[r["game_id"]], season_of[r["game_id"]] = o, int(r["season"])
+                rows.append((int(r["season"]), tuple(o.values()), (_f(r.get("home_moneyline")), _f(r.get("away_moneyline")))))
+    fake = copied_openers(rows)
+    return {gid: dict.fromkeys(o) if season_of[gid] in fake else o for gid, o in out.items()}
 
 
 # --------------------------------------------------------------------- spots

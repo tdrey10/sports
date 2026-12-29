@@ -85,11 +85,18 @@ def _load(path: Path) -> dict:
         return {}
 
 
+# Study of Dec 29 (softopenstudy.py): the archive's NFL "openers" are preseason lookahead lines. They sit 4 points of win
+# chance from the close in week 1 and 16-18 by the last two weeks. College football's widens a bit (mostly bowls); the daily sports' stays flat.
+PRESEASON_OPENERS = ("nfl",)
+
+
 def _timing(root) -> dict:
     """(sport, market, spot) -> a 'bet it early' line, where the spot paid more at the opening price than at the
     close (spotstudy.py; owner, Oct 31: "be better, more efficient")."""
     out = {}
     for sport, res in _load(Path(root) / "spot_study.json").items():
+        if sport in PRESEASON_OPENERS:
+            continue  # nobody could bet the summer price on a spot that only showed up in November
         for t in res.get("timing", []):
             o, c = (t.get("open") or {}).get("roi"), (t.get("close") or {}).get("roi")
             if t.get("bets", 0) >= 80 and o is not None and c is not None and o - c >= 0.03:

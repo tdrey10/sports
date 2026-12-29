@@ -13,7 +13,7 @@ team in prime time (7pm+ Eastern), and against a public team whose price moved T
 opener (no-vig win chance up 1.5+ points: the "public money" move). Bets: +100..+220 dog ML,
 -170..-120 lock-price favorite ML, spread (football and hoops), over/under with a public team.
 Closing lines 2018+: seasons through TUNE_LAST tune, later ones are blind; opener spots use
-OPEN_TUNE_LAST (openers start 2023, MLB 2019). Luck control: random tenths of all bets, same bar.
+OPEN_TUNE_LAST (openers start 2023). Luck control: random tenths of all bets, same bar.
 Data: data/lines/espn/<sport>/<season>.csv.gz.
 """
 

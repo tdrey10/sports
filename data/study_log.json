@@ -1103,5 +1103,21 @@
   "blind": "second half of the dates (Nov 22 on), 100 variants. Same season, so weaker evidence than an unseen season.",
   "luck_control": "400 random tenths of the games (40 per market and side) through the same bar: 6 passed (0 strong), so luck alone gives ~1.5 passes across 100 tries. We got 4, all of them line moves.",
   "verdict": "dead, nothing wired. 0 of the 80 game-situation variants passed: blowouts, close games, totals, back-to-backs and line size don't make a prop soft (points unders on a back-to-back: -2.8% / -9.3%). The 4 passes are all 'bet against the line move' (assists over after the line fell +29.7% / +27.7%, assists under after it rose +19.5% / +15.7%, rebounds and threes unders after a rise) and they aren't real: the lines jump a whole number, and the over hit 58% at the first assists number but 38% at the last, so the fair number sits between and the book puts the difference in a price we can't see. Marked UNPRICED, never for money. Every over loses blind (-5% to -12.5%); every under too (-0.5% to -7.9%). Check on the bet that does carry money (points unders, a starter with nobody out, 1.5+ under the line): graded at the first line we saw instead of the last, it still holds, +11.7% tuning (256) / +12.8% blind (179) vs +11.1% / +19.7% at the last line. Now saved every morning in prop_usage.json."
+ },
+ {
+  "date": "2026-12-29",
+  "idea": "Soft openers: does the first price disagree with the market's own earlier closes, and is that worth betting before the line moves? Each team gets a market rating learned only from earlier closing moneylines (jumpstudy's settings, unchanged; only games 2+ days earlier, 8+ in college football); the gap is what those ratings say minus what today's opener says. Bet at the OPENING moneyline, +100 to +220 dogs and -170 to -120 favorites: opener cheap (top quarter of gaps), very cheap (top tenth), dear (bottom quarter). Judged on profit and on closing line value. The Nov 17 study faded jumps at the close; nobody had looked at the open.",
+  "sports": [
+   "ncaaf",
+   "nba",
+   "ncaab",
+   "mlb",
+   "nhl"
+  ],
+  "data": "ESPN archive data/lines/espn/<sport> opening and closing moneylines, via sportsedge/softopenstudy.py. NFL left out: its archive openers are preseason lines (4 points of win chance off the close in week 1, 16 to 18 by the last two weeks), so in-season ratings would be looking into the future. That leaky version showed NFL dogs +39% blind on 133 bets. Not real.",
+  "tuning": "2023 only (first season with real openers; also sets the cutoffs)",
+  "blind": "2024-2026 seasons, 30 gap variants plus 10 no-signal baselines",
+  "luck_control": "500 random tenths of the same bets (50 per sport and bet kind) through the same bar: 4 passed (0 strong), so luck alone gives ~0.2 passes across the 30 variants. We got 0. The one row that passed is a baseline, every college football favorite at the opener (+1.7% on 83 tuning, +4.9% on 439 blind, z 1.2), with no signal in it and a losing CLV (-1.9%): not wired.",
+  "verdict": "dead as a money bet, nothing wired: 0 of 30 passed. The gap does read where the price is going, though. Pooled over the five sports, cheap openers beat the close 34% of the time on dogs (CLV -3.1%) against 15% for dear ones (CLV -10.1%), and 48% vs 22% on favorites. Dear sides lose more than the vig in both arms: dogs -15.8% / -6.2% (2,513 blind), favorites -6.2% / -7.7% (2,422). Cheap dogs came out +2.5% / +1.7% (3,999 blind, se 1.9%), inside the noise. Closest: NHL cheap dogs +13.5% tuning (284) / +4.0% blind (823, se 4.2%). The pooled lines were read after the fact, so they're a hint, not proof. Next step, not done: check on fresh games whether a no-unit early pick should wait when its opener is dear. Found on the way: MLB's 2019-21 openers in the archive are the closing prices copied over, so the MLB opener tests were tuned on closes (+4.7% that beat the close 0% of the time). Fixed today; those seasons now count as having no opener."
  }
 ]
