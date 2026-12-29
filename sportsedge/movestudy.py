@@ -4,7 +4,7 @@ Idea: when the moneyline moves between the opener and the close, does the side t
 moved toward win more than its closing price says? Dogs (+100 to +220 closing) whose implied
 chance rose 1, 2, 3+ points (steam toward the dog), dogs whose chance fell 1, 2+ points
 (drifting out), and favorites (-170 to -110) whose chance rose 2, 3+ points.
-Opening lines start 2023 (MLB 2019): seasons through OPEN_TUNE_LAST tune, later ones are blind.
+Opening lines start 2023: seasons through OPEN_TUNE_LAST tune, later ones are blind.
 Luck control: random tenths of all +100..+220 dogs through the same bar.
 Data: data/lines/espn/<sport>/<season>.csv.gz.
 """

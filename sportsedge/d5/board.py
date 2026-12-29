@@ -73,6 +73,8 @@ PROVEN_EVIDENCE = {
                       "text": "We replayed this pick on every day of 2022-26: 107 picks, 71-36, made about $15 for every $100, "
                               "and made money every season.",
                       "risk": "Only one version of it has been checked, so keep the bet small."},
+    # Dec 29: don't lean on the NFL row. The archive's NFL openers are preseason lines (proven.PRESEASON_OPENERS), so this
+    # replay bet summer prices with in-season ratings. It carries no money; the text stays so old picks still match it.
     ("nfl", "early"): {"kind": "CLV", "blind_bets": 39, "blind_roi": 0.356, "blind_se": 0.213,
                        "why": "After we bet, the odds moved our way 64% of the time (a random early dog: 45%). Not enough wins and losses yet to judge on those.",
                        "text": "Early NFL dogs, 2023-26: 39 picks, 21-18, made about $36 for every $100; the odds moved our way 64% of the time."},

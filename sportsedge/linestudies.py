@@ -25,11 +25,12 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
+from .espnhist import copied_openers
 from .nflhist import PROVEN_BETS, Record
 from .odds import no_vig
 
 TUNE_LAST = 2021  # closing lines start 2018: tune 2018-2021, blind 2022 on
-OPEN_TUNE_LAST = 2023  # opening lines start 2023 (MLB 2019): tune 2023, blind 2024 on
+OPEN_TUNE_LAST = 2023  # real opening lines start 2023 in every sport: tune 2023, blind 2024 on
 DOG = (100, 300)
 SMALL_DOG = (100, 220)
 MAX_FAV = -170
@@ -116,6 +117,10 @@ def load(folder: Path, sport: str) -> list[G]:
                     r.get("stype") or "", pair("h1_ml_home", "h1_ml_away"), _f(r.get("h1_spread_home")),
                     pair("h1_spread_home_odds", "h1_spread_away_odds"), {"home": _f(r.get("h1_home")), "away": _f(r.get("h1_away"))},
                 ))
+    fake = copied_openers((g.season, tuple(g.open_ml.values()), tuple(g.ml.values())) for g in out)
+    for g in out:
+        if g.season in fake:  # MLB 2019-21: the "opener" is the close copied over
+            g.open_ml = {"home": None, "away": None}
     return sorted(out, key=lambda g: (g.start, g.gid))
 
 
@@ -144,7 +149,8 @@ def annotate(games: list[G]) -> None:
         for side, t in teams.items():
             prev = last.get(t)
             starts = list(starters[t])
-            usual = max(set(starts), key=starts.count) if len(starts) >= 5 else None
+            # dict, not set (Dec 29): a tie went to whichever name Python hashed first, so the study changed run to run.
+            usual = max(dict.fromkeys(reversed(starts)), key=starts.count) if len(starts) >= 5 else None
             g.ctx[side] = {
                 "last_margin": prev[0] if prev else None,
                 "last_upset": prev[1] if prev else False,
@@ -220,7 +226,7 @@ def margin_sd(games: list[G]) -> float:
 
 def run_studies(games: list[G], sport: str, book: Book) -> None:
     sd = margin_sd(games) if sport in SPREAD_SPORTS else None
-    open_blind = TUNE_LAST + 1 if sport == "mlb" else OPEN_TUNE_LAST + 1
+    open_blind = OPEN_TUNE_LAST + 1
     totals = [g.total for g in games if g.total]
     hi_total = sorted(totals)[int(len(totals) * 0.8)] if totals else None
     lo_total = sorted(totals)[int(len(totals) * 0.2)] if totals else None

@@ -53,7 +53,7 @@ def spots(g: G) -> list[tuple[str, str]]:
 
 def study(games: list[G], sport: str, recs: dict, control: dict, n_random: int = 100, seed: int = 31) -> None:
     rng = random.Random(f"{seed}:{sport}")
-    cut = OPEN_TUNE_LAST  # MLB's 2019-21 openers equal the close (no move), so 2023 is its first tuning year
+    cut = OPEN_TUNE_LAST  # MLB's 2019-21 openers are copies of the close (linestudies.load drops them)
 
     def put(book, key, g, price, res):
         arm = "blind" if g.season > cut else "in_sample"
