@@ -234,5 +234,30 @@
     "proven": false
    }
   }
- ]
+ ],
+ "clean_under_at_first_line": {
+  "verdict": "STRONG",
+  "in_sample": {
+   "bets": 256,
+   "won": 153,
+   "lost": 103,
+   "push": 0,
+   "units": 30.04,
+   "roi": 0.1173573369565219,
+   "flat_roi": 0.11735733695652166,
+   "se": 0.057410970944459405,
+   "proven": true
+  },
+  "blind": {
+   "bets": 179,
+   "won": 108,
+   "lost": 71,
+   "push": 0,
+   "units": 22.91,
+   "roi": 0.12800582948749104,
+   "flat_roi": 0.1280058294874908,
+   "se": 0.06855176476254994,
+   "proven": true
+  }
+ }
 }
