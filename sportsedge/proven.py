@@ -58,10 +58,32 @@ def questionable_teammates(book, ctx, team: str, player: str) -> list[str]:
     return sorted(p for p in names if p in rotation and p != player)
 
 
+# Bug fix, Dec 30: prop lines are only graded since Oct 20, 2026, but every no-money prop card said "from 2018 to 2026
+# this spot came up 742 times ... so it's not luck" (207 cards since Nov). Same counts and money, true dates.
+PROPS_DATES = [
+    ("for every $1 bet in this spot since 2018 (", "for every $1 bet in this spot since Oct 20, 2026 ("),
+    ("from 2018 to 2026 this spot came up", "since Oct 20, 2026 this spot came up"),
+    ("games from 2022 on, which we never used", "newest of those, which we never used"),
+    (", so it's not luck.", ", but that's only a few weeks of lines, at an assumed -115."),
+]
+ONLY_PROVEN = "We only put money on spots that already made money in the past. This one did."
+
+
+def prop_dates(text: str) -> str:
+    """A prop card's record with the dates its lines really cover."""
+    for old, new in PROPS_DATES:
+        text = text.replace(old, new)
+    return text
+
+
 def no_money(card, why: str = PROPS_PAUSED) -> None:
     """Turn a props money card into a tracked lean."""
     card.units, card.tier, card.best_rank = 0.0, "lean", None
-    card.reasons = [why] + [r for r in card.reasons if not r.startswith("✅ Money play")]
+    card.headline = prop_dates(card.headline)
+    card.reasons = [why] + [prop_dates(r) for r in card.reasons
+                            if not r.startswith("✅ Money play") and r != ONLY_PROVEN]
+    if card.evidence and card.evidence.get("text"):
+        card.evidence = {**card.evidence, "text": prop_dates(card.evidence["text"])}
 
 
 UNITS = {"STRONG": 1.0, "PROVEN": 0.5, "CLV": 0.5}  # CLV: beats the close blind (the "or edge" proof)
@@ -210,7 +232,7 @@ def _card(sport_name: str, ctx, pick: Pick, row: dict, label: str) -> Card:
         _track_record(b, t, word),
         ("Small bet: this spot made money on old games and on games the system never saw, but not by enough yet to "
          "rule out luck." if row.get("watch") else
-         "We only put money on spots that already made money in the past. This one did."),
+         ONLY_PROVEN),
     ] + ([row["bet_early"]] if row.get("bet_early") else [])
     if pick.market == "h2h" and pick.american < TESTED_FAV:
         reasons[2:3] = [PAST_TESTED]  # not "this one made money": it never has at this price
