@@ -1119,5 +1119,19 @@
   "blind": "2024-2026 seasons, 30 gap variants plus 10 no-signal baselines",
   "luck_control": "500 random tenths of the same bets (50 per sport and bet kind) through the same bar: 4 passed (0 strong), so luck alone gives ~0.2 passes across the 30 variants. We got 0. The one row that passed is a baseline, every college football favorite at the opener (+1.7% on 83 tuning, +4.9% on 439 blind, z 1.2), with no signal in it and a losing CLV (-1.9%): not wired.",
   "verdict": "dead as a money bet, nothing wired: 0 of 30 passed. The gap does read where the price is going, though. Pooled over the five sports, cheap openers beat the close 34% of the time on dogs (CLV -3.1%) against 15% for dear ones (CLV -10.1%), and 48% vs 22% on favorites. Dear sides lose more than the vig in both arms: dogs -15.8% / -6.2% (2,513 blind), favorites -6.2% / -7.7% (2,422). Cheap dogs came out +2.5% / +1.7% (3,999 blind, se 1.9%), inside the noise. Closest: NHL cheap dogs +13.5% tuning (284) / +4.0% blind (823, se 4.2%). The pooled lines were read after the fact, so they're a hint, not proof. Next step, not done: check on fresh games whether a no-unit early pick should wait when its opener is dear. Found on the way: MLB's 2019-21 openers in the archive are the closing prices copied over, so the MLB opener tests were tuned on closes (+4.7% that beat the close 0% of the time). Fixed today; those seasons now count as having no opener."
+ },
+ {
+  "date": "2026-12-30",
+  "idea": "Dog weather: does bad weather hand underdogs wins the price doesn't show? Wind, rain and cold cut scoring, and fewer points mean the better team's edge has less room to add up. Fixed up front (the Oct 11 weather cuts, not re-tuned), outdoor games only: wind 15+ mph, rain 1+ mm, 40F or colder, 85F or hotter, and rough (two or more of wind, rain, cold). +100..+220 dog ML, -170..-120 favorite ML, and both spread sides in football. Earlier weather studies only bet totals (Oct 11) or dome and warm-weather visitors (Nov 16).",
+  "sports": [
+   "nfl",
+   "ncaaf",
+   "mlb"
+  ],
+  "data": "ESPN archive data/lines/espn/<sport> closing prices and game weather, via sportsedge/dogweatherstudy.py. The weather is what was measured, not the forecast, so even a pass would have needed a forecast check first.",
+  "tuning": "seasons through 2021",
+  "blind": "2022-2026 seasons, 50 weather variants plus 10 no-signal baselines",
+  "luck_control": "500 random tenths of the same outdoor bets (50 per sport and bet kind) through the same bar: 10 passed (0 strong), so luck alone gives ~1 pass across the 50 variants. We got 1.",
+  "verdict": "dead, nothing wired: 1 of 50 passed, what luck gives. The pass is MLB favorites -170 to -120 at 85F or hotter: +3.0% on 59 tuning bets, +9.4% on 103 blind (z 1.15), and it's the thinnest baseball spot tested. Dogs in bad weather: MLB dogs in the cold looked great in tuning (+19.9% on 102) and faded blind (+1.8% on 100); rough MLB days +7.6% then -4.0% (499); windy dogs lost blind in all three sports (NFL -8.1%, college football -10.5%, MLB -3.2% on 1,221). Rain is where dogs do least badly, about break-even blind everywhere (MLB +0.4% on 2,259, NFL +0.2% on 203, college football +3.0% on 349), but tuning was negative in all three, so no bet. Rainy favorites are a stay-away hint, read after the fact: MLB -2.1% / -7.7% (1,569 blind), college football spread favorites -6.4% / -8.9% (977)."
  }
 ]

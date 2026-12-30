@@ -104,6 +104,10 @@ def test_a_clean_under_bets_half_a_unit_and_says_where_the_proof_comes_from(tmp_
         g["starter"] = False
     [c] = one("Holiday", 13.5)  # projects 10, but comes off the bench
     assert c.units == 0 and c.reasons[0].startswith("No money: props only bet a starter")
+    # Bug fix, Dec 30: the no-money card claimed "from 2018 to 2026 ... it's not luck" on lines graded since Oct 20.
+    words = " ".join([c.headline, *c.reasons, c.evidence["text"]])
+    assert "2018" not in words and "2022" not in words and "not luck" not in words and proven.ONLY_PROVEN not in words
+    assert "since Oct 20, 2026 (240 bets)" in c.headline and "since Oct 20, 2026 this spot came up 240 times" in c.reasons[1]
     assert propusage.clean_under(0.0, 0.6) and not propusage.clean_under(0.1, 1.0) and not propusage.clean_under(0.0, 0.2)
 
 

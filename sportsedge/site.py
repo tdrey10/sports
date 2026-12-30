@@ -66,6 +66,8 @@ def build_data(
     for d in entries:  # college picks posted before the fix said "goals" (insights.UNIT had no college keys)
         if d.get("sport") in ("ncaaf", "ncaab"):
             d["reasons"] = [r.replace(" goals a game", " points a game") for r in d.get("reasons") or []]
+        if d.get("player"):  # prop cards posted before Dec 30 claimed a 2018-2026 record (lines start Oct 20, 2026)
+            d.update({k: _prop_dates(d.get(k)) for k in ("headline", "reasons", "scorecard")})
     # Owner, Nov 7: every lean reads like the hockey card (what backs it, what to watch out for, what to stay off).
     from .pickcard import annotate, stay_off
 
@@ -250,6 +252,18 @@ def _plain(text: str) -> str:
     for pat, rep in PLAIN:
         text = re.sub(pat, rep, text)
     return text
+
+
+def _prop_dates(obj):
+    from .proven import prop_dates
+
+    if isinstance(obj, str):
+        return prop_dates(obj)
+    if isinstance(obj, list):
+        return [_prop_dates(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: _prop_dates(v) for k, v in obj.items()}
+    return obj
 
 
 def _scrub(obj):
