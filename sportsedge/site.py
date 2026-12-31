@@ -68,6 +68,7 @@ def build_data(
             d["reasons"] = [r.replace(" goals a game", " points a game") for r in d.get("reasons") or []]
         if d.get("player"):  # prop cards posted before Dec 30 claimed a 2018-2026 record (lines start Oct 20, 2026)
             d.update({k: _prop_dates(d.get(k)) for k in ("headline", "reasons", "scorecard")})
+        d["reasons"] = _slot_label(d.get("reasons"), d.get("tier"))
     # Owner, Nov 7: every lean reads like the hockey card (what backs it, what to watch out for, what to stay off).
     from .pickcard import annotate, stay_off
 
@@ -252,6 +253,13 @@ def _plain(text: str) -> str:
     for pat, rep in PLAIN:
         text = re.sub(pat, rep, text)
     return text
+
+
+def _slot_label(reasons: list | None, tier: str | None) -> list:
+    """Only the day's real Lock or Dog wears the label. Bug fix, Dec 31: a no-money Lock or Dog posts as a lean
+    (tiers.gate) but kept its label line, so on Dec 30 four different dogs on the page said "Dog of the Day"."""
+    swap = {f"{name} of the Day · no units": "Lean · no units" for name in ("Lock", "Dog")} if tier == "lean" else {}
+    return [swap.get(r, r) for r in reasons or []]
 
 
 def _prop_dates(obj):
