@@ -57,7 +57,7 @@
   "tuning": "2020-2022",
   "blind": "2023+",
   "luck_control": "0/96 random spots",
-  "verdict": "promising, not proven: 24h at 2%+ made +40% blind in both sports but on 28 and 58 bets; NCAAF 6h 2%+ blind 61 bets +20.7% (\u00b120.5) but lost in tuning. Reruns daily (shopstudy)."
+  "verdict": "promising, not proven: 24h at 2%+ made +40% blind in both sports but on 28 and 58 bets; NCAAF 6h 2%+ blind 61 bets +20.7% (±20.5) but lost in tuning. Reruns daily (shopstudy)."
  },
  {
   "date": "2026-10-14",
@@ -114,7 +114,7 @@
   "tuning": "2018-2021 set the 15% cut points and the tuning record",
   "blind": "2022 on, 48 variants (6 sports x 8)",
   "luck_control": "100 random tenths of all games betting over or under through the same bar: 0 of 100 passed",
-  "verdict": "none proven: the market already prices recent scoring. Best looks (under-streaks then over) were +4-6% blind with \u00b15-8% error and lost or barely made money in tuning (NFL -6.5%, NCAAF -6.9%). Dropped. Code: sportsedge/scoringstudy.py (rerunnable, not in the daily run)."
+  "verdict": "none proven: the market already prices recent scoring. Best looks (under-streaks then over) were +4-6% blind with ±5-8% error and lost or barely made money in tuning (NFL -6.5%, NCAAF -6.9%). Dropped. Code: sportsedge/scoringstudy.py (rerunnable, not in the daily run)."
  },
  {
   "date": "2026-10-16",
@@ -1133,5 +1133,22 @@
   "blind": "2022-2026 seasons, 50 weather variants plus 10 no-signal baselines",
   "luck_control": "500 random tenths of the same outdoor bets (50 per sport and bet kind) through the same bar: 10 passed (0 strong), so luck alone gives ~1 pass across the 50 variants. We got 1.",
   "verdict": "dead, nothing wired: 1 of 50 passed, what luck gives. The pass is MLB favorites -170 to -120 at 85F or hotter: +3.0% on 59 tuning bets, +9.4% on 103 blind (z 1.15), and it's the thinnest baseball spot tested. Dogs in bad weather: MLB dogs in the cold looked great in tuning (+19.9% on 102) and faded blind (+1.8% on 100); rough MLB days +7.6% then -4.0% (499); windy dogs lost blind in all three sports (NFL -8.1%, college football -10.5%, MLB -3.2% on 1,221). Rain is where dogs do least badly, about break-even blind everywhere (MLB +0.4% on 2,259, NFL +0.2% on 203, college football +3.0% on 349), but tuning was negative in all three, so no bet. Rainy favorites are a stay-away hint, read after the fact: MLB -2.1% / -7.7% (1,569 blind), college football spread favorites -6.4% / -8.9% (977)."
+ },
+ {
+  "date": "2026-12-31",
+  "idea": "Holiday games: do prices go soft around the big holidays? The road team is away from family, routines are off and casual money floods the big TV slots. Windows fixed up front, never tuned (Eastern dates): Thanksgiving Wednesday-Sunday, Christmas Dec 22-27, New Year's Dec 31-Jan 2; baseball Memorial Day and Labor Day weekends (Friday-Monday) and July 3-5. Bets at the closing price: home and road +100..+220 dog ML, home and road -170..-120 favorite ML, over, under. Month, games played, weekday, primetime and playoffs were tested before; the holidays themselves never were.",
+  "sports": [
+   "nfl",
+   "ncaaf",
+   "nba",
+   "ncaab",
+   "nhl",
+   "mlb"
+  ],
+  "data": "ESPN archive data/lines/espn/<sport> closing prices, via sportsedge/holidaystudy.py. Neutral-site games count for totals only.",
+  "tuning": "seasons through 2021",
+  "blind": "2022-2026 seasons, 101 holiday variants, 49 of them with the 60+ blind bets needed to pass",
+  "luck_control": "Fake holidays: every window slid 2 to 13 whole weeks either way (same length, same weekdays, real holidays skipped) through the same bar. 22 of 847 with 60+ blind bets passed (2 strong), so luck alone gives ~1.3 passes across our 49. We got 1.",
+  "verdict": "dead, nothing wired: 1 of 101 passed, what luck gives. The pass is NBA road dogs at Christmas: +16.8% on 45 tuning bets, +30.5% on 77 blind (se 14.7%, z 2.08). The same bet at New Year's lost 37.8% blind (32 bets) and at Thanksgiving made 9.0% (57, se 16.7%), so it isn't a holiday pattern. For tonight's board, New Year's has nothing: NBA unders +17.5% blind (87) but -1.2% in tuning, college hoops overs -2.6% / -10.3% (323), hockey overs +16.5% (65) / +5.6% (89, se 10.0%), inside the noise. Read after the fact, so hints only: college football Thanksgiving week went over (unders -6.9% / -21.5% on 289 blind), but overs lost 1.9% in tuning and failed the bar; MLB favorites -170 to -120 on Memorial Day and July 4 made money in tuning at home and got crushed blind (-25.4% on 90, -37.3% on 60)."
  }
 ]
