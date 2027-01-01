@@ -186021,16 +186021,12 @@
    "close_odds": -120.0,
    "close_fair": 0.5232290461512686,
    "close_point": null,
-   "status": "live",
-   "live": {
-    "home": 68.0,
-    "away": 70.0,
-    "detail": "0:39 - OT"
-   },
-   "final": null,
+   "status": "lost",
+   "live": null,
+   "final": "Cal Poly Mustangs 73 @ UC Riverside Highlanders 70",
    "result_value": null,
-   "profit": null,
-   "graded_at": null,
+   "profit": -1.0,
+   "graded_at": "2027-01-01T01:02:31.084079+00:00",
    "grade": "NO BET",
    "scorecard": {
     "grade": "NO BET",
@@ -186148,9 +186144,9 @@
    "close_point": null,
    "status": "live",
    "live": {
-    "home": 43.0,
-    "away": 41.0,
-    "detail": "9:41 - 2nd"
+    "home": 56.0,
+    "away": 63.0,
+    "detail": "0:12 - 2nd"
    },
    "final": null,
    "result_value": null,
@@ -186253,9 +186249,9 @@
    "close_point": 8.5,
    "status": "live",
    "live": {
-    "home": 59.0,
-    "away": 75.0,
-    "detail": "7:59 - 3rd"
+    "home": 86.0,
+    "away": 104.0,
+    "detail": "9:05 - 4th"
    },
    "final": null,
    "result_value": null,
@@ -186367,9 +186363,9 @@
    "close_point": null,
    "status": "live",
    "live": {
-    "home": 53.0,
-    "away": 53.0,
-    "detail": "11:37 - 2nd"
+    "home": 70.0,
+    "away": 67.0,
+    "detail": "3:19 - 2nd"
    },
    "final": null,
    "result_value": null,
@@ -186478,9 +186474,9 @@
    "close_point": null,
    "status": "live",
    "live": {
-    "home": 59.0,
-    "away": 75.0,
-    "detail": "7:59 - 3rd"
+    "home": 86.0,
+    "away": 104.0,
+    "detail": "9:05 - 4th"
    },
    "final": null,
    "result_value": null,
@@ -186581,9 +186577,9 @@
    "close_point": 14.5,
    "status": "live",
    "live": {
-    "home": 59.0,
-    "away": 75.0,
-    "detail": "7:59 - 3rd"
+    "home": 86.0,
+    "away": 104.0,
+    "detail": "9:05 - 4th"
    },
    "final": null,
    "result_value": null,
@@ -186683,9 +186679,9 @@
    "close_point": 9.5,
    "status": "live",
    "live": {
-    "home": 59.0,
-    "away": 75.0,
-    "detail": "7:59 - 3rd"
+    "home": 86.0,
+    "away": 104.0,
+    "detail": "9:05 - 4th"
    },
    "final": null,
    "result_value": null,
@@ -186812,8 +186808,12 @@
    "close_odds": -175.0,
    "close_fair": 0.6165932442962809,
    "close_point": null,
-   "status": "pending",
-   "live": null,
+   "status": "live",
+   "live": {
+    "home": 7.0,
+    "away": 0.0,
+    "detail": "3:08 - 1st"
+   },
    "final": null,
    "result_value": null,
    "profit": null,
@@ -187461,6 +187461,103 @@
     "factors": [
      "The proof: NBA points lines we've graded since Oct 20, 2026. Starters with nobody out under their line went 256 bets +12% on the first half and 194 bets +17% on the second half. It's only a few weeks of lines, so it bets half a unit. ESPN doesn't show prop prices, so the test assumes -115: take it at -115 or better.",
      "We only put money on spots that already made money in the past. This one did."
+    ],
+    "risks": [
+     "Odds move. Only bet it at the minimum price or better."
+    ]
+   },
+   "proven": "NBA usage (points props) \u00b7 usage: points 1.5+ under the line"
+  },
+  {
+   "id": "5d8b64ec83e58ca0",
+   "created_at": "2027-01-01T01:03:03.683537+00:00",
+   "day": "2026-12-31",
+   "tier": "lean",
+   "units": 0.0,
+   "sport": "nba",
+   "sport_name": "NBA",
+   "event_id": "401910234",
+   "commence_time": "2027-01-01T02:00:00+00:00",
+   "home": "Phoenix Suns",
+   "away": "New York Knicks",
+   "matchup": "New York Knicks @ Phoenix Suns",
+   "market": "player_points",
+   "market_label": "Points",
+   "side": "under",
+   "point": 7.5,
+   "player": "Jose Alvarado",
+   "selection": "Jose Alvarado Under 7.5 Points",
+   "headline": "Jose Alvarado Under 7.5 Points at -115: Jose Alvarado projects 5.4 points vs a 7.5 line. Made 9\u00a2 for every $1 bet in this spot since Oct 20, 2026 (752 bets).",
+   "reasons": [
+    "No money: props only bet a starter with no teammate out. A bench guy's minutes swing, and with a teammate out he gets more shots, so those unders lost. Tracked only.",
+    "The proof: since Oct 20, 2026 this spot came up 752 times and made about $9 for every $100 bet. And on the 317 newest of those, which we never used to build it, it made $11 per $100, but that's only a few weeks of lines, at an assumed -115.",
+    "\ud83d\udcca Averaging 4.7 points over the last 10 games (4.7 on the season, 25 games).",
+    "\ud83d\udcca Went under 7.5 in 7 of the last 10.",
+    "\ud83d\udcca Last 3 games: 2, 7, 9 points (most recent first).",
+    "\ud83d\udcca Playing 19.6 minutes a game over the last 5 (12.9 on the season).",
+    "\ud83d\udcca Started 0 of the last 10.",
+    "\ud83d\udcca Range over the last 10: 0 to 10 points."
+   ],
+   "book": "draftkings_est",
+   "odds": -115.0,
+   "model_prob": 0.5686129856827096,
+   "win_prob": 0.5686129856827096,
+   "ev": 0.06305906018941343,
+   "market_prob": 0.5,
+   "best_rank": null,
+   "score": null,
+   "spots": [],
+   "current_odds": -115.0,
+   "current_point": 7.5,
+   "current_book": "draftkings_est",
+   "history": [
+    [
+     "2027-01-01T01:03:03.683537+00:00",
+     -115.0,
+     7.5
+    ]
+   ],
+   "close_odds": -115.0,
+   "close_fair": 0.5,
+   "close_point": 7.5,
+   "status": "pending",
+   "live": null,
+   "final": null,
+   "result_value": null,
+   "profit": null,
+   "graded_at": null,
+   "grade": "C",
+   "scorecard": {
+    "grade": "C",
+    "why": "Our numbers like it, but this kind of bet hasn't proven it makes money. Just a lean, no money.",
+    "score": {
+     "total": 89,
+     "projection": 30,
+     "ev": 19,
+     "market": 15,
+     "data": 15,
+     "risk": 10
+    },
+    "checked_at": "2027-01-01T01:03:26.012299+00:00",
+    "book": "draftkings_est",
+    "odds": -115.0,
+    "model_prob": 0.5686,
+    "engine_prob": 0.5686,
+    "implied_prob": 0.5349,
+    "fair_market_prob": 0.5,
+    "fair_odds": -132,
+    "edge_pts": 6.9,
+    "ev_pct": 6.3,
+    "range": [
+     0.5686,
+     0.6238
+    ],
+    "range_how": "based on how this spot did in past games",
+    "min_odds": -132,
+    "validation": "The proof: since Oct 20, 2026 this spot came up 752 times and made about $9 for every $100 bet. And on the 317 newest of those, which we never used to build it, it made $11 per $100, but that's only a few weeks of lines, at an assumed -115.",
+    "factors": [
+     "No money: props only bet a starter with no teammate out. A bench guy's minutes swing, and with a teammate out he gets more shots, so those unders lost. Tracked only.",
+     "The proof: since Oct 20, 2026 this spot came up 752 times and made about $9 for every $100 bet. And on the 317 newest of those, which we never used to build it, it made $11 per $100, but that's only a few weeks of lines, at an assumed -115."
     ],
     "risks": [
      "Odds move. Only bet it at the minimum price or better."
@@ -194941,6 +195038,25 @@
    "extra": {}
   },
   {
+   "id": "3bda87591b561139",
+   "day": "2026-12-31",
+   "created_at": "2027-01-01T01:03:03.683537+00:00",
+   "size": 2,
+   "legs": [
+    "a32be4002d8e2996",
+    "5dcc3ed71d6a1674"
+   ],
+   "leg_odds": [
+    101.0,
+    -135.0
+   ],
+   "units": 0.0,
+   "decimal": 3.4989,
+   "hit_prob": 0.3326,
+   "kind": "dabble",
+   "extra": {}
+  },
+  {
    "id": "a9cb45d919379c69",
    "day": "2026-12-31",
    "created_at": "2026-12-31T08:31:11.012731+00:00",
@@ -195096,106 +195212,6 @@
   }
  ],
  "forecasts": [
-  {
-   "id": "ncaab:401909691",
-   "sport": "ncaab",
-   "sport_name": "College Basketball",
-   "event_id": "401909691",
-   "commence_time": "2026-12-18T01:00:00+00:00",
-   "home": "Duke Blue Devils",
-   "away": "Grambling Tigers",
-   "home_score": 86.9,
-   "away_score": 64.6,
-   "p_home": 0.8651,
-   "p_away": 0.1349,
-   "p_draw": 0.0,
-   "winner": "home",
-   "model_home": 0.8651,
-   "market_home": null,
-   "facts": [],
-   "updated_at": "2026-12-18T00:51:42.834833+00:00",
-   "status": "final",
-   "final_home": 99.0,
-   "final_away": 64.0,
-   "live": null,
-   "correct": true,
-   "graded_at": "2026-12-18T03:26:47.671209+00:00"
-  },
-  {
-   "id": "ncaab:401921163",
-   "sport": "ncaab",
-   "sport_name": "College Basketball",
-   "event_id": "401921163",
-   "commence_time": "2026-12-18T01:00:00+00:00",
-   "home": "Howard Bison",
-   "away": "North Carolina A&T Aggies",
-   "home_score": 75.6,
-   "away_score": 68.1,
-   "p_home": 0.7423,
-   "p_away": 0.2577,
-   "p_draw": 0.0,
-   "winner": "home",
-   "model_home": 0.6777,
-   "market_home": 0.7423,
-   "facts": [],
-   "updated_at": "2026-12-18T00:51:42.834833+00:00",
-   "status": "final",
-   "final_home": 82.0,
-   "final_away": 56.0,
-   "live": null,
-   "correct": true,
-   "graded_at": "2026-12-18T03:26:47.671209+00:00"
-  },
-  {
-   "id": "ncaab:401928809",
-   "sport": "ncaab",
-   "sport_name": "College Basketball",
-   "event_id": "401928809",
-   "commence_time": "2026-12-18T01:00:00+00:00",
-   "home": "North Dakota Fighting Hawks",
-   "away": "Green Bay Phoenix",
-   "home_score": 76.5,
-   "away_score": 75.0,
-   "p_home": 0.5163,
-   "p_away": 0.4837,
-   "p_draw": 0.0,
-   "winner": "home",
-   "model_home": 0.7167,
-   "market_home": 0.5163,
-   "facts": [],
-   "updated_at": "2026-12-18T00:51:42.834833+00:00",
-   "status": "final",
-   "final_home": 87.0,
-   "final_away": 80.0,
-   "live": null,
-   "correct": true,
-   "graded_at": "2026-12-18T03:26:47.671209+00:00"
-  },
-  {
-   "id": "nhl:401892952",
-   "sport": "nhl",
-   "sport_name": "NHL",
-   "event_id": "401892952",
-   "commence_time": "2026-12-18T01:00:00+00:00",
-   "home": "Edmonton Oilers",
-   "away": "Dallas Stars",
-   "home_score": 2.8,
-   "away_score": 2.9,
-   "p_home": 0.4884,
-   "p_away": 0.5116,
-   "p_draw": 0.0,
-   "winner": "away",
-   "model_home": 0.483,
-   "market_home": 0.4884,
-   "facts": [],
-   "updated_at": "2026-12-18T00:51:42.834833+00:00",
-   "status": "final",
-   "final_home": 5.0,
-   "final_away": 1.0,
-   "live": null,
-   "correct": false,
-   "graded_at": "2026-12-18T03:56:54.551997+00:00"
-  },
   {
    "id": "nfl:401873124",
    "sport": "nfl",
@@ -213712,31 +213728,14 @@
    "winner": "home",
    "model_home": 0.7214,
    "market_home": 0.5232,
-   "facts": [
-    "Vegas: UC Riverside Highlanders -1.5 \u00b7 O/U 162.5 (our ratings have UC Riverside Highlanders 10.1 better than the spread; our ratings have 6.3 fewer points than the total).",
-    "Market win chance: Cal Poly Mustangs 48% \u00b7 UC Riverside Highlanders 52%.",
-    "Our ratings alone: Cal Poly Mustangs 72.3 @ UC Riverside Highlanders 83.9, UC Riverside Highlanders 72% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
-    "Backed by 18,284 blind-tested games (2022-2026): this method picked 72.9% of winners (Vegas alone 72.9%, our ratings alone 68.7%) and missed the total by 12.99 points on average (ratings alone 13.77).",
-    "Upset watch: Cal Poly Mustangs wins it outright 48% of the time on this prediction.",
-    "Cal Poly Mustangs (3-8) @ UC Riverside Highlanders (4-8).",
-    "UC Riverside Highlanders coming off a 50-82 loss to UCLA Bruins (Tue 12/22).",
-    "Season points per game: Cal Poly Mustangs 75.7 scored / 84.0 allowed; UC Riverside Highlanders 75.9 scored / 74.0 allowed.",
-    "Last 5: Cal Poly Mustangs 0-5 (avg margin -8.8); UC Riverside Highlanders 0-5 (avg margin -14.8).",
-    "Splits: UC Riverside Highlanders 3-3 at home; Cal Poly Mustangs 1-7 on the road.",
-    "Power rank: Cal Poly Mustangs #244 vs UC Riverside Highlanders #267 (of 379).",
-    "Best number: -120 at DraftKings (checked 1 books)."
-   ],
+   "facts": [],
    "updated_at": "2026-12-31T21:36:33.306292+00:00",
-   "status": "live",
-   "final_home": null,
-   "final_away": null,
-   "live": {
-    "home": 68.0,
-    "away": 70.0,
-    "detail": "0:39 - OT"
-   },
-   "correct": null,
-   "graded_at": null
+   "status": "final",
+   "final_home": 70.0,
+   "final_away": 73.0,
+   "live": null,
+   "correct": false,
+   "graded_at": "2027-01-01T01:02:31.084079+00:00"
   },
   {
    "id": "ncaab:401917387",
@@ -213823,9 +213822,9 @@
    "final_home": null,
    "final_away": null,
    "live": {
-    "home": 59.0,
-    "away": 75.0,
-    "detail": "7:59 - 3rd"
+    "home": 86.0,
+    "away": 104.0,
+    "detail": "9:05 - 4th"
    },
    "correct": null,
    "graded_at": null
@@ -213865,9 +213864,9 @@
    "final_home": null,
    "final_away": null,
    "live": {
-    "home": 43.0,
-    "away": 41.0,
-    "detail": "9:41 - 2nd"
+    "home": 56.0,
+    "away": 63.0,
+    "detail": "0:12 - 2nd"
    },
    "correct": null,
    "graded_at": null
@@ -213888,31 +213887,14 @@
    "winner": "home",
    "model_home": 0.7667,
    "market_home": 0.684,
-   "facts": [
-    "Vegas: Montana Grizzlies -5.5 \u00b7 O/U 143.5 (our ratings have Montana Grizzlies 8.9 better than the spread).",
-    "Market win chance: Northern Colorado Bears 32% \u00b7 Montana Grizzlies 68%.",
-    "Our ratings alone: Northern Colorado Bears 64.4 @ Montana Grizzlies 78.9, Montana Grizzlies 75% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
-    "Backed by 18,284 blind-tested games (2022-2026): this method picked 72.9% of winners (Vegas alone 72.9%, our ratings alone 68.7%) and missed the total by 12.99 points on average (ratings alone 13.77).",
-    "Upset watch: Northern Colorado Bears wins it outright 32% of the time on this prediction.",
-    "Northern Colorado Bears (7-7) @ Montana Grizzlies (6-7).",
-    "Montana Grizzlies fresh off a 97-52 blowout of Providence (MT) Argonauts (Mon 12/21).",
-    "Season points per game: Northern Colorado Bears 78.6 scored / 74.4 allowed; Montana Grizzlies 69.5 scored / 67.7 allowed.",
-    "Last 5: Northern Colorado Bears 3-2 (avg margin +8.0); Montana Grizzlies 2-3 (avg margin -3.6).",
-    "Splits: Montana Grizzlies 3-2 at home; Northern Colorado Bears 1-5 on the road.",
-    "Power rank: Northern Colorado Bears #229 vs Montana Grizzlies #179 (of 379).",
-    "Best number: -236 at DraftKings (checked 1 books)."
-   ],
+   "facts": [],
    "updated_at": "2026-12-31T22:32:42.856433+00:00",
-   "status": "live",
-   "final_home": null,
-   "final_away": null,
-   "live": {
-    "home": 66.0,
-    "away": 52.0,
-    "detail": "7:37 - 2nd"
-   },
-   "correct": null,
-   "graded_at": null
+   "status": "final",
+   "final_home": 80.0,
+   "final_away": 71.0,
+   "live": null,
+   "correct": true,
+   "graded_at": "2027-01-01T01:02:31.084079+00:00"
   },
   {
    "id": "ncaab:401917388",
@@ -213930,31 +213912,14 @@
    "winner": "away",
    "model_home": 0.6308,
    "market_home": 0.1657,
-   "facts": [
-    "Vegas: UC Irvine Anteaters -9.5 \u00b7 O/U 142.5 (our ratings have Long Beach State Beach 16.1 better than the spread; our ratings have 9.0 more points than the total).",
-    "Market win chance: UC Irvine Anteaters 83% \u00b7 Long Beach State Beach 17%.",
-    "Our ratings alone: UC Irvine Anteaters 72.4 @ Long Beach State Beach 79.1, Long Beach State Beach 63% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
-    "Backed by 18,284 blind-tested games (2022-2026): this method picked 72.9% of winners (Vegas alone 72.9%, our ratings alone 68.7%) and missed the total by 12.99 points on average (ratings alone 13.77).",
-    "Upset watch: Long Beach State Beach wins it outright 17% of the time on this prediction.",
-    "UC Irvine Anteaters (10-3) @ Long Beach State Beach (4-8).",
-    "UC Irvine Anteaters fresh off a 94-48 blowout of Fresno State Bulldogs (Tue 12/29).",
-    "Rest edge: Long Beach State Beach (9 days vs 2).",
-    "Season points per game: UC Irvine Anteaters 81.2 scored / 67.7 allowed; Long Beach State Beach 71.1 scored / 79.6 allowed.",
-    "Last 5: UC Irvine Anteaters 5-0 (avg margin +17.4); Long Beach State Beach 2-3 (avg margin -4.4).",
-    "Splits: Long Beach State Beach 3-2 at home; UC Irvine Anteaters 2-1 on the road.",
-    "Power rank: UC Irvine Anteaters #121 vs Long Beach State Beach #283 (of 379)."
-   ],
+   "facts": [],
    "updated_at": "2026-12-31T22:32:42.856433+00:00",
-   "status": "live",
-   "final_home": null,
-   "final_away": null,
-   "live": {
-    "home": 34.0,
-    "away": 54.0,
-    "detail": "7:42 - 2nd"
-   },
-   "correct": null,
-   "graded_at": null
+   "status": "final",
+   "final_home": 51.0,
+   "final_away": 59.0,
+   "live": null,
+   "correct": true,
+   "graded_at": "2027-01-01T01:02:31.084079+00:00"
   },
   {
    "id": "ncaab:401927752",
@@ -213991,9 +213956,9 @@
    "final_home": null,
    "final_away": null,
    "live": {
-    "home": 53.0,
-    "away": 53.0,
-    "detail": "11:37 - 2nd"
+    "home": 70.0,
+    "away": 67.0,
+    "detail": "3:19 - 2nd"
    },
    "correct": null,
    "graded_at": null
@@ -214034,8 +213999,8 @@
    "final_away": null,
    "live": {
     "home": 0.0,
-    "away": 0.0,
-    "detail": "15:53 - 2nd"
+    "away": 1.0,
+    "detail": "0:26 - 2nd"
    },
    "correct": null,
    "graded_at": null
@@ -214075,9 +214040,9 @@
    "final_home": null,
    "final_away": null,
    "live": {
-    "home": 16.0,
-    "away": 15.0,
-    "detail": "11:18 - 1st"
+    "home": 24.0,
+    "away": 35.0,
+    "detail": "Halftime"
    },
    "correct": null,
    "graded_at": null
@@ -214239,10 +214204,14 @@
     "Missouri Tigers missing: G. Hoffman, J. Brady, C. Green, A. Hardy."
    ],
    "updated_at": "2027-01-01T00:03:15.287936+00:00",
-   "status": "pending",
+   "status": "live",
    "final_home": null,
    "final_away": null,
-   "live": null,
+   "live": {
+    "home": 7.0,
+    "away": 0.0,
+    "detail": "3:08 - 1st"
+   },
    "correct": null,
    "graded_at": null
   },
@@ -214449,7 +214418,7 @@
     "Too few matches on one player to rate them: the market's read stands in.",
     "Our tennis ratings trail the market blind (log loss 0.624 vs 0.592): a read, not a bet."
    ],
-   "updated_at": "2027-01-01T00:34:19.371906+00:00",
+   "updated_at": "2027-01-01T01:04:04.528739+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -214481,7 +214450,7 @@
     "How we got here: we start from Vegas and lean toward our ratings (Oleksandra Oliynykova 63%) only as much as they've earned in the blind test (0%).",
     "Our tennis ratings trail the market blind (log loss 0.624 vs 0.592): a read, not a bet."
    ],
-   "updated_at": "2027-01-01T00:34:19.371906+00:00",
+   "updated_at": "2027-01-01T01:04:04.528739+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -214513,7 +214482,7 @@
     "How we got here: we start from Vegas and lean toward our ratings (Polina Kudermetova 55%) only as much as they've earned in the blind test (0%).",
     "Our tennis ratings trail the market blind (log loss 0.624 vs 0.592): a read, not a bet."
    ],
-   "updated_at": "2027-01-01T00:34:19.371906+00:00",
+   "updated_at": "2027-01-01T01:04:04.528739+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -214545,7 +214514,7 @@
     "Too few matches on one player to rate them: the market's read stands in.",
     "Our tennis ratings trail the market blind (log loss 0.624 vs 0.592): a read, not a bet."
    ],
-   "updated_at": "2027-01-01T00:34:19.371906+00:00",
+   "updated_at": "2027-01-01T01:04:04.528739+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -214561,16 +214530,16 @@
    "commence_time": "2027-01-01T01:15:00+00:00",
    "home": "Cincinnati Bengals",
    "away": "Baltimore Ravens",
-   "home_score": 31.0,
+   "home_score": 32.0,
    "away_score": 20.5,
-   "p_home": 0.8429,
-   "p_away": 0.1571,
+   "p_home": 0.8421,
+   "p_away": 0.1579,
    "p_draw": 0.0,
    "winner": "home",
    "model_home": 0.7689,
-   "market_home": 0.8429,
+   "market_home": 0.8421,
    "facts": [
-    "Vegas: Cincinnati Bengals -10.5 \u00b7 O/U 51.5 (our ratings have 1.3 fewer points than the total).",
+    "Vegas: Cincinnati Bengals -11.5 \u00b7 O/U 52.5 (our ratings have Baltimore Ravens 1.9 better than the spread; our ratings have 2.3 fewer points than the total).",
     "Market win chance: Baltimore Ravens 16% \u00b7 Cincinnati Bengals 84%.",
     "Wind forecast 2 mph at an outdoor stadium.",
     "Our ratings alone: Baltimore Ravens 20.3 @ Cincinnati Bengals 29.9, Cincinnati Bengals 77% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
@@ -214583,7 +214552,7 @@
     "Splits: Cincinnati Bengals 5-1 at home; Baltimore Ravens 3-4-1 on the road.",
     "Head to head this season: Cincinnati Bengals 1-0 (last: Cincinnati Bengals 35 - Baltimore Ravens 13, 10/25)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -214605,10 +214574,10 @@
    "p_away": 0.7972,
    "p_draw": 0.0,
    "winner": "away",
-   "model_home": 0.6263,
+   "model_home": 0.6258,
    "market_home": 0.2028,
    "facts": [
-    "Vegas: Tennessee State Tigers -9.5 \u00b7 O/U 150.5 (our ratings have Southern Indiana Screaming Eagles 15.9 better than the spread; our ratings have 5.1 more points than the total).",
+    "Vegas: Tennessee State Tigers -9.5 \u00b7 O/U 150.5 (our ratings have Southern Indiana Screaming Eagles 15.9 better than the spread; our ratings have 5.0 more points than the total).",
     "Market win chance: Tennessee State Tigers 80% \u00b7 Southern Indiana Screaming Eagles 20%.",
     "Our ratings alone: Tennessee State Tigers 74.6 @ Southern Indiana Screaming Eagles 81.0, Southern Indiana Screaming Eagles 63% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
     "Backed by 18,284 blind-tested games (2022-2026): this method picked 72.9% of winners (Vegas alone 72.9%, our ratings alone 68.7%) and missed the total by 12.99 points on average (ratings alone 13.77).",
@@ -214619,9 +214588,9 @@
     "Season points per game: Tennessee State Tigers 86.9 scored / 71.4 allowed; Southern Indiana Screaming Eagles 75.8 scored / 73.7 allowed.",
     "Last 5: Tennessee State Tigers 5-0 (avg margin +26.2); Southern Indiana Screaming Eagles 4-1 (avg margin +11.8).",
     "Splits: Southern Indiana Screaming Eagles 5-2 at home; Tennessee State Tigers 2-3 on the road.",
-    "Power rank: Tennessee State Tigers #52 vs Southern Indiana Screaming Eagles #207 (of 379)."
+    "Power rank: Tennessee State Tigers #53 vs Southern Indiana Screaming Eagles #207 (of 379)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -214659,7 +214628,7 @@
     "Power rank: New York Knicks #12 vs Phoenix Suns #20 (of 30).",
     "Best number: -119 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -214681,12 +214650,12 @@
    "p_away": 0.2975,
    "p_draw": 0.0,
    "winner": "home",
-   "model_home": 0.7951,
+   "model_home": 0.7967,
    "market_home": 0.7025,
    "facts": [
-    "Vegas: Idaho Vandals -6.5 \u00b7 O/U 155.5 (our ratings have Idaho Vandals 9.9 better than the spread; our ratings have 4.5 more points than the total).",
+    "Vegas: Idaho Vandals -6.5 \u00b7 O/U 155.5 (our ratings have Idaho Vandals 10.0 better than the spread; our ratings have 4.5 more points than the total).",
     "Market win chance: Utah Tech Trailblazers 30% \u00b7 Idaho Vandals 70%.",
-    "Our ratings alone: Utah Tech Trailblazers 71.8 @ Idaho Vandals 88.2, Idaho Vandals 80% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
+    "Our ratings alone: Utah Tech Trailblazers 71.8 @ Idaho Vandals 88.3, Idaho Vandals 80% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
     "Backed by 18,284 blind-tested games (2022-2026): this method picked 72.9% of winners (Vegas alone 72.9%, our ratings alone 68.7%) and missed the total by 12.99 points on average (ratings alone 13.77).",
     "Upset watch: Utah Tech Trailblazers wins it outright 30% of the time on this prediction.",
     "Utah Tech Trailblazers (7-7) @ Idaho Vandals (6-8).",
@@ -214695,9 +214664,9 @@
     "Season points per game: Utah Tech Trailblazers 84.0 scored / 81.1 allowed; Idaho Vandals 81.6 scored / 72.4 allowed.",
     "Last 5: Utah Tech Trailblazers 4-1 (avg margin +6.8); Idaho Vandals 2-3 (avg margin +10.2).",
     "Splits: Idaho Vandals 6-1 at home; Utah Tech Trailblazers 1-6 on the road.",
-    "Power rank: Utah Tech Trailblazers #231 vs Idaho Vandals #121 (of 379)."
+    "Power rank: Utah Tech Trailblazers #235 vs Idaho Vandals #120 (of 379)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -214719,12 +214688,12 @@
    "p_away": 0.8176,
    "p_draw": 0.0,
    "winner": "away",
-   "model_home": 0.515,
+   "model_home": 0.5117,
    "market_home": 0.1824,
    "facts": [
-    "Vegas: UC Santa Barbara Gauchos -9.5 \u00b7 O/U 140.5 (our ratings have California Baptist Lancers 10.2 better than the spread; our ratings have 3.3 more points than the total).",
+    "Vegas: UC Santa Barbara Gauchos -9.5 \u00b7 O/U 140.5 (our ratings have California Baptist Lancers 10.1 better than the spread; our ratings have 3.3 more points than the total).",
     "Market win chance: UC Santa Barbara Gauchos 82% \u00b7 California Baptist Lancers 18%.",
-    "Our ratings alone: UC Santa Barbara Gauchos 71.5 @ California Baptist Lancers 72.3, California Baptist Lancers 51% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
+    "Our ratings alone: UC Santa Barbara Gauchos 71.6 @ California Baptist Lancers 72.2, California Baptist Lancers 51% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
     "Backed by 18,284 blind-tested games (2022-2026): this method picked 72.9% of winners (Vegas alone 72.9%, our ratings alone 68.7%) and missed the total by 12.99 points on average (ratings alone 13.77).",
     "Upset watch: California Baptist Lancers wins it outright 18% of the time on this prediction.",
     "UC Santa Barbara Gauchos (10-2) @ California Baptist Lancers (5-7).",
@@ -214732,10 +214701,10 @@
     "Season points per game: UC Santa Barbara Gauchos 79.5 scored / 62.2 allowed; California Baptist Lancers 69.3 scored / 78.1 allowed.",
     "Last 5: UC Santa Barbara Gauchos 3-2 (avg margin +6.4); California Baptist Lancers 3-2 (avg margin -7.2).",
     "Splits: California Baptist Lancers 2-4 at home; UC Santa Barbara Gauchos 1-2 on the road.",
-    "Power rank: UC Santa Barbara Gauchos #67 vs California Baptist Lancers #336 (of 379).",
+    "Power rank: UC Santa Barbara Gauchos #65 vs California Baptist Lancers #336 (of 379).",
     "Best number: -490 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -214773,7 +214742,7 @@
     "Splits: Dallas Stars 13-7 at home; New York Rangers 7-12 on the road.",
     "Power rank: New York Rangers #23 vs Dallas Stars #11 (of 32)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -214805,7 +214774,7 @@
     "How we got here: we start from Vegas and lean toward our ratings (Jil Teichmann 53%) only as much as they've earned in the blind test (0%).",
     "Our tennis ratings trail the market blind (log loss 0.624 vs 0.592): a read, not a bet."
    ],
-   "updated_at": "2027-01-01T00:34:19.371906+00:00",
+   "updated_at": "2027-01-01T01:04:04.528739+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -214837,7 +214806,7 @@
     "How we got here: we start from Vegas and lean toward our ratings (Maria Timofeeva 62%) only as much as they've earned in the blind test (0%).",
     "Our tennis ratings trail the market blind (log loss 0.624 vs 0.592): a read, not a bet."
    ],
-   "updated_at": "2027-01-01T00:34:19.371906+00:00",
+   "updated_at": "2027-01-01T01:04:04.528739+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -214869,7 +214838,7 @@
     "Too few matches on one player to rate them: the market's read stands in.",
     "Our tennis ratings trail the market blind (log loss 0.624 vs 0.592): a read, not a bet."
    ],
-   "updated_at": "2027-01-01T00:34:19.371906+00:00",
+   "updated_at": "2027-01-01T01:04:04.528739+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -214900,7 +214869,7 @@
     "Too few matches on one player to rate them: the market's read stands in.",
     "Our tennis ratings trail the market blind (log loss 0.624 vs 0.592): a read, not a bet."
    ],
-   "updated_at": "2027-01-01T00:34:19.371906+00:00",
+   "updated_at": "2027-01-01T01:04:04.528739+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -214938,7 +214907,7 @@
     "Best number: -395 at DraftKings (checked 1 books).",
     "Notre Dame Fighting Irish missing: B. Hebert, Q. Porter."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -214960,7 +214929,7 @@
    "p_away": 0.1374,
    "p_draw": 0.0,
    "winner": "home",
-   "model_home": 0.8585,
+   "model_home": 0.8582,
    "market_home": 0.8626,
    "facts": [
     "Vegas: Marist Red Foxes -11.5 \u00b7 O/U 131.5 (our ratings have Marist Red Foxes 9.8 better than the spread).",
@@ -214974,9 +214943,9 @@
     "Season points per game: Canisius Golden Griffins 65.1 scored / 78.5 allowed; Marist Red Foxes 60.3 scored / 65.5 allowed.",
     "Last 5: Canisius Golden Griffins 0-5 (avg margin -25.2); Marist Red Foxes 1-4 (avg margin -5.2).",
     "Splits: Marist Red Foxes 3-2 at home; Canisius Golden Griffins 1-6 on the road.",
-    "Power rank: Canisius Golden Griffins #364 vs Marist Red Foxes #299 (of 379)."
+    "Power rank: Canisius Golden Griffins #364 vs Marist Red Foxes #298 (of 379)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -214998,12 +214967,12 @@
    "p_away": 0.6017,
    "p_draw": 0.0,
    "winner": "away",
-   "model_home": 0.7327,
+   "model_home": 0.7323,
    "market_home": 0.3983,
    "facts": [
     "Vegas: Merrimack Warriors -3.5 \u00b7 O/U 134.5 (our ratings have Manhattan Jaspers 15.8 better than the spread; our ratings have 5.1 more points than the total).",
     "Market win chance: Merrimack Warriors 60% \u00b7 Manhattan Jaspers 40%.",
-    "Our ratings alone: Merrimack Warriors 63.6 @ Manhattan Jaspers 76.0, Manhattan Jaspers 73% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
+    "Our ratings alone: Merrimack Warriors 63.6 @ Manhattan Jaspers 75.9, Manhattan Jaspers 73% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
     "Backed by 18,284 blind-tested games (2022-2026): this method picked 72.9% of winners (Vegas alone 72.9%, our ratings alone 68.7%) and missed the total by 12.99 points on average (ratings alone 13.77).",
     "Upset watch: Manhattan Jaspers wins it outright 40% of the time on this prediction.",
     "Merrimack Warriors (6-8) @ Manhattan Jaspers (7-7).",
@@ -215014,7 +214983,7 @@
     "Splits: Manhattan Jaspers 2-3 at home; Merrimack Warriors 4-5 on the road.",
     "Power rank: Merrimack Warriors #250 vs Manhattan Jaspers #251 (of 379)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -215036,10 +215005,10 @@
    "p_away": 0.3561,
    "p_draw": 0.0,
    "winner": "home",
-   "model_home": 0.7556,
+   "model_home": 0.7553,
    "market_home": 0.6439,
    "facts": [
-    "Vegas: Sacred Heart Pioneers -4.5 \u00b7 O/U 154.5 (our ratings have Sacred Heart Pioneers 9.3 better than the spread; our ratings have 9.2 more points than the total).",
+    "Vegas: Sacred Heart Pioneers -4.5 \u00b7 O/U 154.5 (our ratings have Sacred Heart Pioneers 9.2 better than the spread; our ratings have 9.2 more points than the total).",
     "Market win chance: Niagara Purple Eagles 36% \u00b7 Sacred Heart Pioneers 64%.",
     "Our ratings alone: Niagara Purple Eagles 75.0 @ Sacred Heart Pioneers 88.7, Sacred Heart Pioneers 76% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
     "Backed by 18,284 blind-tested games (2022-2026): this method picked 72.9% of winners (Vegas alone 72.9%, our ratings alone 68.7%) and missed the total by 12.99 points on average (ratings alone 13.77).",
@@ -215052,7 +215021,7 @@
     "Power rank: Niagara Purple Eagles #331 vs Sacred Heart Pioneers #314 (of 379).",
     "Best number: -197 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -215074,10 +215043,10 @@
    "p_away": 0.3943,
    "p_draw": 0.0,
    "winner": "home",
-   "model_home": 0.6919,
+   "model_home": 0.6913,
    "market_home": 0.6057,
    "facts": [
-    "Vegas: Quinnipiac Bobcats -3.5 \u00b7 O/U 132.5 (our ratings have Quinnipiac Bobcats 6.5 better than the spread; our ratings have 4.0 more points than the total).",
+    "Vegas: Quinnipiac Bobcats -3.5 \u00b7 O/U 132.5 (our ratings have Quinnipiac Bobcats 6.4 better than the spread; our ratings have 4.0 more points than the total).",
     "Market win chance: Saint Peter's Peacocks 39% \u00b7 Quinnipiac Bobcats 61%.",
     "Our ratings alone: Saint Peter's Peacocks 63.3 @ Quinnipiac Bobcats 73.2, Quinnipiac Bobcats 67% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
     "Backed by 18,284 blind-tested games (2022-2026): this method picked 72.9% of winners (Vegas alone 72.9%, our ratings alone 68.7%) and missed the total by 12.99 points on average (ratings alone 13.77).",
@@ -215088,9 +215057,9 @@
     "Season points per game: Saint Peter's Peacocks 60.2 scored / 67.5 allowed; Quinnipiac Bobcats 68.1 scored / 76.7 allowed.",
     "Last 5: Saint Peter's Peacocks 3-2 (avg margin +5.8); Quinnipiac Bobcats 2-3 (avg margin -20.4).",
     "Splits: Quinnipiac Bobcats 3-3 at home; Saint Peter's Peacocks 1-6 on the road.",
-    "Power rank: Saint Peter's Peacocks #305 vs Quinnipiac Bobcats #338 (of 379)."
+    "Power rank: Saint Peter's Peacocks #304 vs Quinnipiac Bobcats #338 (of 379)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -215128,7 +215097,7 @@
     "Splits: Nashville Predators 9-10 at home; Florida Panthers 11-11 on the road.",
     "Head to head this season: Nashville Predators 0-1 (last: Nashville Predators 2 - Florida Panthers 3, 12/28)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -215166,7 +215135,7 @@
     "Power rank: Everton #16 vs Leeds United #6 (of 23).",
     "Best number: -120 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -215188,10 +215157,10 @@
    "p_away": 0.247,
    "p_draw": 0.0,
    "winner": "home",
-   "model_home": 0.8237,
+   "model_home": 0.8234,
    "market_home": 0.753,
    "facts": [
-    "Vegas: Siena Saints -8.5 \u00b7 O/U 162.5 (our ratings have Siena Saints 10.0 better than the spread; our ratings have 2.4 fewer points than the total).",
+    "Vegas: Siena Saints -8.5 \u00b7 O/U 162.5 (our ratings have Siena Saints 9.9 better than the spread; our ratings have 2.4 fewer points than the total).",
     "Market win chance: Iona Gaels 25% \u00b7 Siena Saints 75%.",
     "Our ratings alone: Iona Gaels 70.8 @ Siena Saints 89.3, Siena Saints 82% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
     "Backed by 18,284 blind-tested games (2022-2026): this method picked 72.9% of winners (Vegas alone 72.9%, our ratings alone 68.7%) and missed the total by 12.99 points on average (ratings alone 13.77).",
@@ -215201,10 +215170,10 @@
     "Season points per game: Iona Gaels 66.0 scored / 68.8 allowed; Siena Saints 86.6 scored / 84.2 allowed.",
     "Last 5: Iona Gaels 2-3 (avg margin -0.2); Siena Saints 4-1 (avg margin +4.4).",
     "Splits: Siena Saints 5-0 at home; Iona Gaels 0-8 on the road.",
-    "Power rank: Iona Gaels #279 vs Siena Saints #116 (of 379).",
+    "Power rank: Iona Gaels #278 vs Siena Saints #118 (of 379).",
     "Best number: -332 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -215242,7 +215211,7 @@
     "Splits: Chicago Blackhawks 9-11 at home; Boston Bruins 8-8 on the road.",
     "Head to head this season: Chicago Blackhawks 0-1 (last: Chicago Blackhawks 4 - Boston Bruins 5, 10/31)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -215264,12 +215233,12 @@
    "p_away": 0.055,
    "p_draw": 0.0,
    "winner": "home",
-   "model_home": 0.873,
+   "model_home": 0.8728,
    "market_home": 0.945,
    "facts": [
-    "Vegas: Murray State Racers -16.5 \u00b7 O/U 153.5 (our ratings have Murray State Racers 6.2 better than the spread; our ratings have 3.0 more points than the total).",
+    "Vegas: Murray State Racers -16.5 \u00b7 O/U 153.5 (our ratings have Murray State Racers 6.1 better than the spread; our ratings have 3.0 more points than the total).",
     "Market win chance: Drake Bulldogs 6% \u00b7 Murray State Racers 94%.",
-    "Our ratings alone: Drake Bulldogs 66.9 @ Murray State Racers 89.6, Murray State Racers 87% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
+    "Our ratings alone: Drake Bulldogs 67.0 @ Murray State Racers 89.6, Murray State Racers 87% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
     "Backed by 18,284 blind-tested games (2022-2026): this method picked 72.9% of winners (Vegas alone 72.9%, our ratings alone 68.7%) and missed the total by 12.99 points on average (ratings alone 13.77).",
     "Upset watch: Drake Bulldogs wins it outright 6% of the time on this prediction.",
     "Drake Bulldogs (8-7) @ Murray State Racers (14-1).",
@@ -215277,10 +215246,10 @@
     "Season points per game: Drake Bulldogs 73.9 scored / 69.7 allowed; Murray State Racers 90.0 scored / 68.1 allowed.",
     "Last 5: Drake Bulldogs 3-2 (avg margin +2.6); Murray State Racers 5-0 (avg margin +29.0).",
     "Splits: Murray State Racers 11-0 at home; Drake Bulldogs 2-5 on the road.",
-    "Power rank: Drake Bulldogs #225 vs Murray State Racers #18 (of 379).",
+    "Power rank: Drake Bulldogs #227 vs Murray State Racers #18 (of 379).",
     "Best number: -1960 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -215318,7 +215287,7 @@
     "Best number: -900 at DraftKings (checked 1 books).",
     "Georgia Bulldogs missing: I. Canion, D. Dowdell."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -215356,7 +215325,7 @@
     "Splits: Anaheim Ducks 10-10 at home; New Jersey Devils 11-8 on the road.",
     "Head to head this season: Anaheim Ducks 0-1 (last: Anaheim Ducks 1 - New Jersey Devils 4, 10/22)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -215394,7 +215363,7 @@
     "Splits: San Jose Sharks 11-8 at home; Philadelphia Flyers 6-15 on the road.",
     "Power rank: Philadelphia Flyers #22 vs San Jose Sharks #29 (of 32)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -215416,10 +215385,10 @@
    "p_away": 0.507,
    "p_draw": 0.0,
    "winner": "away",
-   "model_home": 0.7186,
+   "model_home": 0.7182,
    "market_home": 0.493,
    "facts": [
-    "Vegas: UIC Flames -1.5 \u00b7 O/U 136.5 (our ratings have Belmont Bruins 13.0 better than the spread; our ratings have 1.3 more points than the total).",
+    "Vegas: UIC Flames -1.5 \u00b7 O/U 136.5 (our ratings have Belmont Bruins 13.0 better than the spread; our ratings have 1.2 more points than the total).",
     "Market win chance: UIC Flames 51% \u00b7 Belmont Bruins 49%.",
     "Our ratings alone: UIC Flames 63.1 @ Belmont Bruins 74.6, Belmont Bruins 72% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
     "Backed by 18,284 blind-tested games (2022-2026): this method picked 72.9% of winners (Vegas alone 72.9%, our ratings alone 68.7%) and missed the total by 12.99 points on average (ratings alone 13.77).",
@@ -215432,7 +215401,7 @@
     "Power rank: UIC Flames #168 vs Belmont Bruins #189 (of 379).",
     "Best number: -113 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -215470,7 +215439,7 @@
     "Last 5: Minnesota Wild 2-3 (avg margin -1.2); Pittsburgh Penguins 1-4 (avg margin -2.4).",
     "Splits: Pittsburgh Penguins 9-12 at home; Minnesota Wild 14-8 on the road."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -215492,7 +215461,7 @@
    "p_away": 0.8,
    "p_draw": 0.0,
    "winner": "away",
-   "model_home": 0.6264,
+   "model_home": 0.6258,
    "market_home": 0.2,
    "facts": [
     "Vegas: Fairfield Stags -9.5 \u00b7 O/U 139.5 (our ratings have Rider Broncs 15.9 better than the spread; our ratings have 1.9 more points than the total).",
@@ -215505,10 +215474,10 @@
     "Season points per game: Fairfield Stags 69.1 scored / 68.8 allowed; Rider Broncs 64.1 scored / 79.7 allowed.",
     "Last 5: Fairfield Stags 2-3 (avg margin -7.0); Rider Broncs 1-4 (avg margin -17.8).",
     "Splits: Rider Broncs 2-2 at home; Fairfield Stags 3-3 on the road.",
-    "Power rank: Fairfield Stags #300 vs Rider Broncs #357 (of 379).",
+    "Power rank: Fairfield Stags #299 vs Rider Broncs #357 (of 379).",
     "Best number: -437 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -215546,7 +215515,7 @@
     "Best number: -175 at DraftKings (checked 1 books).",
     "Texas Longhorns missing: T. Goosby."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -215564,14 +215533,14 @@
    "away": "Dallas Mavericks",
    "home_score": 119.5,
    "away_score": 103.0,
-   "p_home": 0.9101,
-   "p_away": 0.0899,
+   "p_home": 0.9115,
+   "p_away": 0.0885,
    "p_draw": 0.0,
    "winner": "home",
    "model_home": 0.6063,
-   "market_home": 0.9101,
+   "market_home": 0.9115,
    "facts": [
-    "Vegas: Houston Rockets -16.5 \u00b7 O/U 222.5 (our ratings have Dallas Mavericks 12.8 better than the spread; our ratings have 4.4 more points than the total).",
+    "Vegas: Houston Rockets -16.5 \u00b7 O/U 222.5 (our ratings have Dallas Mavericks 12.8 better than the spread; our ratings have 4.5 more points than the total).",
     "Market win chance: Dallas Mavericks 9% \u00b7 Houston Rockets 91%.",
     "Our ratings alone: Dallas Mavericks 111.6 @ Houston Rockets 115.3, Houston Rockets 61% to win. The prediction gives them 0% of the say on the total and 0% on the winner, the weight they earned in testing.",
     "Backed by 5,782 blind-tested games (2022-2026): this method picked 67.9% of winners (Vegas alone 67.9%, our ratings alone 65.5%) and missed the total by 14.17 points on average (ratings alone 14.99).",
@@ -215584,7 +215553,7 @@
     "Head to head this season: Houston Rockets 1-1 (last: Houston Rockets 111 - Dallas Mavericks 116, 10/30).",
     "Power rank: Dallas Mavericks #7 vs Houston Rockets #3 (of 30)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -215622,7 +215591,7 @@
     "Power rank: Genoa #16 vs Cagliari #17 (of 23).",
     "Best number: +170 at bet365 (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -215660,7 +215629,7 @@
     "Power rank: Manchester United #12 vs Brighton & Hove Albion #2 (of 23).",
     "Best number: -120 at bet365 (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -215698,7 +215667,7 @@
     "Power rank: Atl\u00e9tico Madrid #3 vs Rayo Vallecano #15 (of 23).",
     "Best number: -145 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -215736,7 +215705,7 @@
     "Power rank: Lazio #4 vs Fiorentina #14 (of 23).",
     "Best number: -110 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -215774,7 +215743,7 @@
     "Power rank: Venezia #22 vs Torino #12 (of 23).",
     "Best number: +120 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -215812,7 +215781,7 @@
     "Power rank: Hull City #11 vs Sunderland #17 (of 23).",
     "Upset case: home field."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -215850,7 +215819,7 @@
     "Power rank: Fulham #18 vs Nottingham Forest #13 (of 23).",
     "Best number: -111 at bet365 (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -215888,7 +215857,7 @@
     "Power rank: Coventry City #22 vs Liverpool #5 (of 23).",
     "Best number: -400 at bet365 (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -215910,7 +215879,7 @@
    "p_away": 0.1833,
    "p_draw": 0.2098,
    "winner": "home",
-   "model_home": 0.6491,
+   "model_home": 0.649,
    "market_home": 0.6069,
    "facts": [
     "Vegas: Brentford -0.5 \u00b7 O/U 3.5 (our ratings agree).",
@@ -215926,7 +215895,7 @@
     "Power rank: Crystal Palace #19 vs Brentford #4 (of 23).",
     "Best number: -165 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -215964,7 +215933,7 @@
     "Power rank: Ipswich Town #23 vs Arsenal #1 (of 23).",
     "Best number: -575 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216002,7 +215971,7 @@
     "Power rank: Valencia #14 vs Levante #18 (of 23).",
     "Best number: +165 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216040,7 +216009,7 @@
     "Power rank: Marseille #2 vs Brest #10 (of 20).",
     "Best number: +145 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216078,7 +216047,7 @@
     "Best number: -135 at DraftKings (checked 1 books).",
     "Wisconsin Badgers missing: D. O'Neil."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216100,7 +216069,7 @@
    "p_away": 0.1631,
    "p_draw": 0.1631,
    "winner": "home",
-   "model_home": 0.658,
+   "model_home": 0.6579,
    "market_home": 0.6738,
    "facts": [
     "Vegas: AS Roma -1.5 \u00b7 O/U 4.5 (our ratings agree).",
@@ -216116,7 +216085,7 @@
     "Power rank: Frosinone #10 vs AS Roma #2 (of 23).",
     "Best number: -222 at bet365 (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216154,7 +216123,7 @@
     "Power rank: Aston Villa #7 vs AFC Bournemouth #9 (of 23).",
     "Best number: +130 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216192,7 +216161,7 @@
     "Power rank: Osasuna #19 vs Real Sociedad #12 (of 23).",
     "Best number: -155 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216230,7 +216199,7 @@
     "Power rank: AC Milan #5 vs Monza #11 (of 23).",
     "Best number: -133 at bet365 (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216268,7 +216237,7 @@
     "Power rank: Barcelona #1 vs Espanyol #9 (of 23).",
     "Best number: -600 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216306,7 +216275,7 @@
     "Power rank: Stade Rennais #9 vs Troyes #16 (of 20).",
     "Best number: +100 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216344,7 +216313,7 @@
     "Power rank: Angers #20 vs Toulouse #11 (of 20).",
     "Best number: -200 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216382,7 +216351,7 @@
     "Power rank: Nice #12 vs AS Monaco #8 (of 20).",
     "Best number: -105 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216420,7 +216389,7 @@
     "Power rank: AJ Auxerre #17 vs Lorient #7 (of 20).",
     "Best number: -140 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216458,7 +216427,7 @@
     "Best number: -425 at DraftKings (checked 1 books).",
     "Louisiana Tech Bulldogs missing: D. Brooks, D. Benedix."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216496,7 +216465,7 @@
     "Best number: -395 at DraftKings (checked 1 books).",
     "North Dakota State Bison missing: D. Scott, N. Punni, B. Toliver, D. Schlosser +2 more."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216534,7 +216503,7 @@
     "Splits: Jacksonville Jaguars 6-1 at home; Washington Commanders 3-4 on the road.",
     "Power rank: Washington Commanders #21 vs Jacksonville Jaguars #1 (of 32)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216572,7 +216541,7 @@
     "Best number: -278 at DraftKings (checked 1 books).",
     "LSU Tigers missing: P. Wright III, D. Spears."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216610,7 +216579,7 @@
     "Head to head this season: Los Angeles Chargers 0-1 (last: Los Angeles Chargers 6 - Kansas City Chiefs 22, 10/18).",
     "Power rank: Kansas City Chiefs #5 vs Los Angeles Chargers #28 (of 32)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216648,7 +216617,7 @@
     "Power rank: Sassuolo #13 vs Internazionale #1 (of 23).",
     "Best number: -450 at bet365 (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216686,7 +216655,7 @@
     "Power rank: Sevilla #7 vs Villarreal #4 (of 23).",
     "Best number: -110 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216724,7 +216693,7 @@
     "Power rank: Newcastle United #10 vs Chelsea #8 (of 23).",
     "Best number: -130 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216762,7 +216731,7 @@
     "Power rank: Lyon #5 vs Le Mans #14 (of 20).",
     "Best number: +100 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216800,7 +216769,7 @@
     "Power rank: Atalanta #8 vs Udinese #15 (of 23).",
     "Best number: +110 at bet365 (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216838,7 +216807,7 @@
     "Power rank: Lecce #21 vs Como #3 (of 23).",
     "Best number: -400 at bet365 (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216876,7 +216845,7 @@
     "Power rank: Getafe #22 vs Real Madrid #2 (of 23).",
     "Best number: -1200 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216914,7 +216883,7 @@
     "Power rank: Le Havre AC #18 vs Paris FC #4 (of 20).",
     "Best number: -290 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216952,7 +216921,7 @@
     "Power rank: Strasbourg #13 vs Lille #6 (of 20).",
     "Best number: -105 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -216990,7 +216959,7 @@
     "Power rank: Tottenham Hotspur #14 vs Manchester City #3 (of 23).",
     "Best number: -145 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -217028,7 +216997,7 @@
     "Power rank: Napoli #7 vs Parma #20 (of 23).",
     "Best number: -250 at bet365 (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -217066,7 +217035,7 @@
     "Power rank: Athletic Club #6 vs Racing Santander #20 (of 23).",
     "Best number: -140 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -217104,7 +217073,7 @@
     "Power rank: Elche #17 vs M\u00e1laga #23 (of 23).",
     "Upset case: home field."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -217142,7 +217111,7 @@
     "Splits: Tampa Bay Buccaneers 2-6 at home; Los Angeles Rams 4-3 on the road.",
     "Power rank: Los Angeles Rams #8 vs Tampa Bay Buccaneers #16 (of 32)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -217160,12 +217129,12 @@
    "away": "Buffalo Bills",
    "home_score": 14.0,
    "away_score": 30.5,
-   "p_home": 0.0703,
-   "p_away": 0.9297,
+   "p_home": 0.0675,
+   "p_away": 0.9325,
    "p_draw": 0.0,
    "winner": "away",
    "model_home": 0.1345,
-   "market_home": 0.0703,
+   "market_home": 0.0675,
    "facts": [
     "Vegas: Buffalo Bills -16.5 \u00b7 O/U 44.5 (our ratings have Miami Dolphins 2.0 better than the spread).",
     "Market win chance: Buffalo Bills 93% \u00b7 Miami Dolphins 7%.",
@@ -217180,7 +217149,7 @@
     "Splits: Miami Dolphins 0-7 at home; Buffalo Bills 7-1 on the road.",
     "Head to head this season: Miami Dolphins 0-1 (last: Miami Dolphins 9 - Buffalo Bills 26, 11/22)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -217218,7 +217187,7 @@
     "Splits: Cleveland Browns 6-1 at home; Indianapolis Colts 2-6 on the road.",
     "Power rank: Indianapolis Colts #27 vs Cleveland Browns #19 (of 32)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -217240,7 +217209,7 @@
    "p_away": 0.6426,
    "p_draw": 0.0,
    "winner": "away",
-   "model_home": 0.4573,
+   "model_home": 0.4574,
    "market_home": 0.3574,
    "facts": [
     "Vegas: Minnesota Vikings -3.5 \u00b7 O/U 38.5 (our ratings have New York Jets 2.1 better than the spread; our ratings have 2.6 fewer points than the total).",
@@ -217256,7 +217225,7 @@
     "Splits: New York Jets 2-5 at home; Minnesota Vikings 5-2 on the road.",
     "Power rank: Minnesota Vikings #12 vs New York Jets #18 (of 32)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -217294,7 +217263,7 @@
     "Head to head this season: Atlanta Falcons 1-0 (last: Atlanta Falcons 45 - New Orleans Saints 24, 10/5).",
     "Power rank: New Orleans Saints #23 vs Atlanta Falcons #26 (of 32)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -217332,7 +217301,7 @@
     "Head to head this season: Dallas Cowboys 0-1 (last: Dallas Cowboys 20 - New York Giants 28, 9/13).",
     "Power rank: New York Giants #20 vs Dallas Cowboys #22 (of 32)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -217370,7 +217339,7 @@
     "Splits: Tennessee Titans 2-5 at home; Pittsburgh Steelers 2-5 on the road.",
     "Power rank: Pittsburgh Steelers #17 vs Tennessee Titans #30 (of 32)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -217388,12 +217357,12 @@
    "away": "Seattle Seahawks",
    "home_score": 21.0,
    "away_score": 24.5,
-   "p_home": 0.3634,
-   "p_away": 0.6366,
+   "p_home": 0.3627,
+   "p_away": 0.6373,
    "p_draw": 0.0,
    "winner": "away",
    "model_home": 0.4571,
-   "market_home": 0.3634,
+   "market_home": 0.3627,
    "facts": [
     "Vegas: Seattle Seahawks -3.5 \u00b7 O/U 45.5 (our ratings have Carolina Panthers 2.1 better than the spread).",
     "Market win chance: Seattle Seahawks 64% \u00b7 Carolina Panthers 36%.",
@@ -217408,7 +217377,7 @@
     "Splits: Carolina Panthers 4-3 at home; Seattle Seahawks 3-3 on the road.",
     "Power rank: Seattle Seahawks #4 vs Carolina Panthers #11 (of 32)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -217430,7 +217399,7 @@
    "p_away": 0.6087,
    "p_draw": 0.2021,
    "winner": "away",
-   "model_home": 0.2797,
+   "model_home": 0.2798,
    "market_home": 0.1892,
    "facts": [
     "Vegas: Paris Saint-Germain -0.5 \u00b7 O/U 3.5 (our ratings agree).",
@@ -217446,7 +217415,7 @@
     "Power rank: Paris Saint-Germain #1 vs Lens #3 (of 20).",
     "Best number: -165 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -217484,7 +217453,7 @@
     "Power rank: Juventus #6 vs Bologna #9 (of 23).",
     "Best number: -105 at DraftKings (checked 2 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -217522,7 +217491,7 @@
     "Power rank: Deportivo #16 vs Celta Vigo #11 (of 23).",
     "Best number: -105 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -217560,7 +217529,7 @@
     "Power rank: Las Vegas Raiders #25 vs Arizona Cardinals #32 (of 32).",
     "Best number: -239 at DraftKings (checked 1 books)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -217598,7 +217567,7 @@
     "Last 5: Detroit Lions 4-1 (avg margin +4.2); Chicago Bears 4-1 (avg margin +4.8).",
     "Splits: Chicago Bears 7-1 at home; Detroit Lions 4-2 on the road."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
@@ -217636,7 +217605,7 @@
     "Splits: San Francisco 49ers 8-0 at home; Philadelphia Eagles 2-4 on the road.",
     "Power rank: Philadelphia Eagles #29 vs San Francisco 49ers #3 (of 32)."
    ],
-   "updated_at": "2027-01-01T00:33:12.050566+00:00",
+   "updated_at": "2027-01-01T01:03:03.683537+00:00",
    "status": "pending",
    "final_home": null,
    "final_away": null,
