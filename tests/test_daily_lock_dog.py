@@ -248,3 +248,40 @@ def test_the_lock_passes_over_a_small_conference_favorite_when_it_has_a_choice(m
     monkeypatch.setattr(smallconfstudy, "small_games", broken)
     small, other = _lean("small", -140, 0.64, 0.56, 0.06, sport="ncaab"), _lean("other", -130, 0.60, 0.56, 0.05)
     assert [e.event_id for e in daily_lock_dog(_ledger(small, other), NOW)] == ["small"]  # a failed check changes nothing
+
+
+def test_price_shopping_out_of_the_lock_range_drops_the_label(monkeypatch):
+    """Bug fix, Jan 1: Memphis took the Lock slot at the board's -123 (Dec 27), then price shopping found -117 and it
+    posted as a -117 Lock. The slot is checked again at the price we post: same stake, a regular play."""
+    from dataclasses import replace
+
+    from sportsedge import proven, shop
+    from sportsedge.edge import Settings
+    from sportsedge.data.sample import SampleProvider
+    from sportsedge.runner import run_cycle
+    from sportsedge.sports import resolve
+
+    def post(shopped):
+        provider = SampleProvider(seed=5)
+        start = provider.now + timedelta(minutes=10)
+        c = card(replace(make_pick(market="h2h", point=None, american=-123, event_id="mem", sport="nba", win_prob=0.60),
+                         commence_time=start), tier="value", units=0.25)
+        c.proven = "WATCH: NBA game factors · back: off a blowout win (20+)"
+
+        def better_price(cards, **kw):
+            for x in cards:
+                if x.pick.event_id == "mem":
+                    assert x.tier == "lock"  # it took the slot at the board's price
+                    x.pick = replace(x.pick, american=shopped)
+            return 1
+
+        monkeypatch.setattr(proven, "find", lambda *a, **k: [c])
+        monkeypatch.setattr(shop, "shop", better_price)
+        led = Ledger()
+        run_cycle(provider, resolve("nba"), led, Settings(), provider.now)
+        return next(e for e in led.entries.values() if e.event_id == "mem")
+
+    e = post(-117)
+    assert e.tier == "value" and e.units == 0.25 and e.odds == -117
+    assert e.reasons[0].startswith("Not today's Lock: at -117")
+    assert post(-121).tier == "lock"  # still a real favorite: still the Lock

@@ -173,6 +173,9 @@ def run_cycle(
     # Owner, Oct 23/25: a Lock or Dog always carries units; one the old board would post at 0u
     # ("Lean Dog", "best live dog... no units") is not posted at all. Leans stay leans.
     cards = [c for c in cards if not (c.tier in ("lock", "dog") and c.units <= 0)]
+    # Bug fix, Jan 1: the slot was only checked at the board's price. Price shopping then moved Memphis from -123 to
+    # -117 (Dec 27), past the Lock's -120. Checked again at the price we post: same stake, only the label goes.
+    off_slot(cards)
     # Owner's rule on every board: no pregame dog above +300 (the D503 board's own caps run to +350).
     cards = [c for c in cards if not past_dog_cap(c.pick.market, c.pick.american, c.tier)]
     out.published = len(ledger.publish(cards, now))
