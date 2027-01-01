@@ -169,3 +169,22 @@ def test_grims_daily_pick_needs_a_real_edge_or_there_is_none():
     real = N(start=day, status="pending", player=None, units=0.0, tier="lean", odds=120, win_prob=0.50, market_prob=0.45)
     led.entries["b"] = real
     assert rivalry.grim_picks(led) == [real]
+
+
+def test_an_old_inbox_pick_never_lands_on_a_game_weeks_later(tmp_path):
+    """Jan 1: the inbox is re-filed every run; once a pick's own game rolled out of the saved snapshots,
+    it latched onto that team's next game a month later. A pick only counts on a game near when it was sent."""
+    snapshots(tmp_path)
+    later = START + timedelta(days=30)
+    with (tmp_path / "odds" / "nba" / "2026-10.csv").open("a", newline="") as f:
+        csv.writer(f).writerow([NOW.isoformat(), "g9", later.isoformat(), "Los Angeles Lakers", "Miami Heat", "h2h",
+                                "home", "", "draftkings", -130])
+    assert rivalry.add(tmp_path, "nba", "Lakers", -120, NOW).startswith("Saved: Los Angeles Lakers ML")
+    gone = NOW + timedelta(days=3)  # the first game is over; the next one is weeks after the pick was sent
+    try:
+        rivalry.add(tmp_path, "nba", "Heat", -120, gone - timedelta(days=3))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("a pick sent Oct 30 must not land on a game a month later")
+    assert [e.event_id for e in Ledger.load(rivalry.path(tmp_path)).entries.values()] == ["g1"]

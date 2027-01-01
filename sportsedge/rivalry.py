@@ -37,18 +37,29 @@ def path(root) -> Path:
     return Path(root) / FILE
 
 
+SEND_WINDOW = timedelta(days=8)  # a pick is on a game within about a week of when it was sent
+
+
 def _game(root, sport: str, team: str, now: datetime):
-    """(event_id, start, home, away) of the next game for this team, from our saved line snapshots."""
+    """(event_id, start, home, away) of the next game for this team, from our saved line snapshots.
+
+    Only games starting within SEND_WINDOW of `now` count. The inbox is re-filed every run with each row's
+    own send time. It used to read only the last two months of snapshots, so an old pick whose game had
+    rolled out of those files latched onto that team's next game weeks later (Jan 1: 135 October and
+    November picks landed on December games). Now it reads the months around the send time."""
     import csv
 
     rows = []
-    for f in sorted((Path(root) / "odds" / sport).glob("*.csv"))[-2:]:
+    months = {now.strftime("%Y-%m"), (now + SEND_WINDOW).strftime("%Y-%m")}  # the files around when it was sent
+    for f in sorted((Path(root) / "odds" / sport).glob("*.csv")):
+        if f.stem not in months:
+            continue
         with f.open() as fh:
             rows.extend(csv.DictReader(fh))
     games = {}
     for r in rows:
         start = datetime.fromisoformat(r["start"])
-        if start > now - timedelta(hours=1):
+        if now - timedelta(hours=1) < start <= now + SEND_WINDOW:
             games[r["event_id"]] = (start, r["home"], r["away"])
     m = NameMatcher({t for _, h, a in games.values() for t in (h, a)})
     name = m.match(team)
