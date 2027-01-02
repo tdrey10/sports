@@ -122,9 +122,26 @@ def build(card, now: datetime) -> dict:
 A_MAX_UNITS = 0.5  # owner, Nov 14 ("ya do it"): A plays went 1-7 while A+ went 13-3, so an A bets half
 
 
+A_PLUS_ONLY = "Lean · no units: money goes on A+ plays only (owner, Jan 2)."
+
+
 def attach(card, now: datetime):
     card.scorecard = build(card, now)
     card.grade = card.scorecard["grade"]
+    # Owner, Jan 2: "take anything out that's not A+ ... Leans are fine ... The record is positive overall"
+    # (A+ 72-53 +11.07u; A 69-71 -4.31u; B 14-15 -0.14u). An A or B still posts, as a lean with no money.
+    if card.grade in ("A", "B") and card.units > 0 and (card.evidence or {}).get("kind"):  # every live money play carries its proof
+        from .tiers import clear_stake_text
+
+        card.units, card.best_rank = 0.0, None
+        if card.tier in ("lock", "dog"):
+            card.tier = "lean"
+        card.reasons = clear_stake_text([r for r in card.reasons if not str(r).startswith("✅ Money play")], 0.0)
+        if A_PLUS_ONLY not in card.reasons:
+            card.reasons.insert(0, A_PLUS_ONLY)
+        card.scorecard = build(card, now)
+        card.grade = card.scorecard["grade"]
+        return card
     if card.grade == "A" and card.units > A_MAX_UNITS:
         was = card.units
         card.units = A_MAX_UNITS

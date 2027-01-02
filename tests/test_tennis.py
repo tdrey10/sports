@@ -88,7 +88,7 @@ def test_tennis_sharp_value_card_and_grading():
     rows = _rows()[:-1] + [dict(_rows()[-1], start=start.replace(":00Z", "Z"), status="STATUS_FINAL", winner="2",
                                 sets1="4 3", sets2="6 6")]  # p2 = Bo Weak won
     assert tennis.grade_entries(L, rows, NOW + timedelta(hours=10)) == 1
-    assert e.status == "won" and abs(e.profit - 0.5 * 2.1) < 1e-9
+    assert e.status == "won" and e.grade != "A+" and e.units == 0  # owner, Jan 2: money on A+ only; it posts as a lean
 
 
 def test_tennis_value_skips_matches_not_on_the_espn_schedule():

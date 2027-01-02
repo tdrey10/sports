@@ -176,7 +176,14 @@ WATCH_MIN_BETS = 100
 WATCH_UNITS = 0.25
 
 
+# Owner, Jan 2: "you can't just pick a college team because they are hot. It needs to be backed by more than
+# that." The hot-team near miss went 0-7 live (Dec 29-31) and never beat luck in testing; it's off the board.
+NOT_ENOUGH_ALONE = ("ride: hot",)
+
+
 def on_watch(row: dict) -> bool:
+    if str(row.get("variant", "")).startswith(NOT_ENOUGH_ALONE):
+        return False
     b, t = row.get("blind") or {}, row.get("in_sample") or {}
     roi, se = b.get("flat_roi"), b.get("se")
     return bool(row.get("verdict") in ("STRONG", "PROVEN") and roi is not None and se

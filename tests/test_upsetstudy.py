@@ -92,3 +92,13 @@ def test_near_miss_needs_both_halves_and_100_bets():
     assert not proven.on_watch({**base, "in_sample": {"bets": 170, "flat_roi": -0.01}})  # lost on the tuning years
     assert not proven.on_watch({**base, "blind": {"bets": 90, "flat_roi": 0.108, "se": 0.093}})  # too few blind bets
     assert not proven.on_watch(ROW)  # beats luck: a full stake, not a near miss
+
+
+def test_a_hot_streak_alone_is_never_a_near_miss_spot():
+    """Owner, Jan 2: "you can't just pick a college team because they are hot"."""
+    from sportsedge import proven
+
+    row = {"variant": "ride: hot (last 5 games 10+ pts over its season)", "verdict": "STRONG",
+           "blind": {"flat_roi": 0.05, "se": 0.04, "bets": 300}, "in_sample": {"flat_roi": 0.03}}
+    assert not proven.on_watch(row)
+    assert proven.on_watch(dict(row, variant="fade a favorite on a 3+ game losing streak"))

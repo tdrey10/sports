@@ -2,7 +2,7 @@
 
 from datetime import datetime, timezone
 
-from sportsedge.scorecard import build
+from sportsedge.scorecard import A_PLUS_ONLY, build
 from sportsedge.tiers import Card, gate
 from tests.test_ledger import make_pick
 
@@ -50,8 +50,11 @@ def test_the_100_point_score_reads_the_parts_and_a_no_bet_is_zero():
     assert build(card(proven="", units=0.0, win=0.50, market=0.53), NOW)["score"]["total"] == 0
 
 
-def test_an_a_play_bets_half_a_unit_and_says_so():
-    """Owner, Nov 14 ("ya do it"): A plays went 1-7 while A+ went 13-3."""
+def test_only_an_a_plus_play_gets_money():
+    """Owner, Jan 2: "take anything out that's not A+ ... Leans are fine" (A+ 72-53 +11u; A and B under even).
+    An A or B still posts, as a lean with no money and no money-play line."""
     a = gate(card(evidence=dict(STRONG, kind="PROVEN"), reasons=("✅ Money play · 1u: a spot.", "why")))
-    assert (a.grade, a.units) == ("A", 0.5) and a.reasons[0].startswith("✅ Money play · 0.5u (an A bets half)")
+    assert a.units == 0 and a.reasons[0] == A_PLUS_ONLY and not any(r.startswith("✅") for r in a.reasons)
+    b = gate(card(evidence=dict(STRONG, kind="WATCH"), reasons=("✅ Money play · 0.25u: a spot.", "why")))
+    assert b.units == 0 and b.reasons[0] == A_PLUS_ONLY
     assert gate(card(evidence=STRONG)).units == 1.0  # A+ keeps its unit
