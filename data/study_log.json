@@ -1165,5 +1165,22 @@
   "blind": "2022-2026 seasons, 80 variants, 72 of them with the 60+ blind bets needed to pass",
   "luck_control": "Random fifths of the same bets, per sport and bet kind, through the same bar: 5 of 800 passed (1 strong), so luck alone gives ~0.5 passes across our 72. We got 0.",
   "verdict": "dead, nothing wired: 0 of 80 passed. The market already knows what each team scores. Closest: NBA dogs asked for far more than they average, +11.4% blind (207 bets, z 1.36) but -1.5% in tuning; college hoops favorites -170 to -120 expected to barely score, +13.4% blind (115, z 1.76) but -3.4% in tuning. Both fail the tuning half, so no bet. Avoid list, both arms: NBA spreads on a side asked for far less than it averages lost 7.9% / 5.8% (2,937 blind), college hoops spreads on a side expected to score a lot lost 6.7% / 4.4% (12,240), NBA unders with a side asked for far more than it averages lost 8.6% / 7.9% (1,631). Football flip-flops (college spreads asked for far more: +5.6%, then -11.7%). Also read today from our own graded record, so a hint and not a test: favorites -170 to -120 that we said beat their price won 47.0% (83 picks; we said 59.1%, the market 56.2%), and no other way of picking the daily Lock from them (highest win chance, the market's favorite, smallest gap) did better over 52 days. Our gap over the market isn't a reason to trust a Lock."
+ },
+ {
+  "date": "2027-01-02",
+  "idea": "Stacked signals: do all the weak spots TOGETHER beat the close? Every earlier study bet one spot at a time. This one puts them in a single model per sport and market that starts from the closing line's own no-vig chance and may only nudge it (ridge logistic). Winner and spread: season margin, last-5 form, last result, profit vs the market, covers, rest, schedule density, streak, upset last game, time zone, venue split, backup starter, neutral site, price level, moneyline vs spread gap. Totals: misses vs earlier totals, projection minus line, level, rest, schedule, travel, weather, altitude, backup starters. Bets where the model sees 0%+, 2%+ or 4%+ at the closing price: +100..+220 dog ML, -170..-120 favorite ML, spread, over, under.",
+  "sports": [
+   "nfl",
+   "ncaaf",
+   "nba",
+   "ncaab",
+   "mlb",
+   "nhl"
+  ],
+  "data": "ESPN archive data/lines/espn/<sport> closing prices, via sportsedge/stackstudy.py. Earlier games this season only.",
+  "tuning": "seasons through 2021, called out of fold (each season by a model that never saw it); the penalty is picked there too",
+  "blind": "2022-2026 seasons, 64 variants, 31 of them with the 60+ blind bets needed to pass",
+  "luck_control": "The same model fed shuffled signals, 20 times per sport and market: 13 of 386 passed (4 strong), so luck alone gives ~1 across our 31. We got 4, and 3 of those are one spot we already bet (see verdict).",
+  "verdict": "dead, nothing wired: 4 of 64 passed, none of them new. College hoops overs passed at all three edges (2%+: +7.5% on 921 tuning, +6.2% on 625 blind, z 1.63), but it's the altitude over we already bet: split after the fact, the 2%+ overs at altitude made 15.0% blind (307) and the rest lost 2.3% (318). Rerun without altitude games: 0 of 12 passed, the 2%+ overs lost 13.2% blind (198). The fourth, NFL unders at 0%+ (+7.5% on 171, z 1.04), is what luck gives. On blind log loss the stack never beat the close by more than 0.0002 on a winner or 0.00003 on a spread, and did worse on NFL winners (+0.0071) and college hoops totals (+0.0013). Small gains on NFL totals (-0.0020, 1,052 games) and NBA totals (-0.0007, 4,978) didn't turn into a bet that passed both halves. NFL dogs are the warning: +26.4% in tuning (182), -9.0% blind (244). Good news: betting every college hoops over at altitude made 15.9% blind (455, se 4.4%) in this cut. Also checked today: this season every lined college game at 1,400m+ that isn't neutral got our over, none missed."
  }
 ]
