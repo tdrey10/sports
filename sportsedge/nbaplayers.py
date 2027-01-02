@@ -290,8 +290,16 @@ def build(now: datetime, root: Path | str = "data", injuries: dict | None = None
         c = pos_count.get(("", name))
         return c.most_common(1)[0][0] if c else ""
 
+    # Owner, Jan 2 ("Aaron Gordon is not on the nuggets anymore"): a traded player lives on his latest team
+    # only. His old team's rows stay in `this` for its with/without history, but never on its roster,
+    # lineup, form notes or "next man up".
+    def here(team: str, name: str) -> bool:
+        return team_of.get(name) == team
+
     players = []
     for (team, name), line in this.items():
+        if not here(team, name):
+            continue
         b = base.get(("", name))
         if b is not None and b.g < MIN_BASE_GAMES:
             b = None
@@ -340,7 +348,7 @@ def build(now: datetime, root: Path | str = "data", injuries: dict | None = None
     due = _team_due(root, season, now)
     inj = injuries or {}
     for team in sorted(set(t for t, _ in this) | set(due) | set(inj)):
-        lineup = _lineup(team, starts.get(team, []), this, pos_of)
+        lineup = _lineup(team, [st for st in starts.get(team, []) if here(team, st[1])], this, pos_of)
         t_inj = inj.get(team, {})
         out_names = {n for n, _ in t_inj.get("out", [])}
         q_names = {n for n, _ in t_inj.get("questionable", [])}
@@ -366,7 +374,7 @@ def build(now: datetime, root: Path | str = "data", injuries: dict | None = None
                                and p["name"] not in lineup.values() and p["name"] not in out_names), key=lambda p: -p["mpg"])
                 holes.append({"slot": slot, "starter": n, "status": "out" if n in out_names else "questionable",
                               "next": subs[0]["name"] if subs else None})
-        roster = _roster(team, this, pos_of, ww_by_team.setdefault(team, with_without(appear, dates, margin, team)),
+        roster = _roster(team, {k: v for k, v in this.items() if here(*k)}, pos_of, ww_by_team.setdefault(team, with_without(appear, dates, margin, team)),
                          by_name, out_names, q_names, set(lineup.values()))
         lost = sum(p["share"] for p in roster if p["status"] == "out")
         teams[team] = {"lineup": lineup, "hurt": hurt, "holes": holes, "roster": roster, "production_out": round(lost, 3),
