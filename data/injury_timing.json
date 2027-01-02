@@ -1,10 +1,10 @@
 {
  "nfl": {
   "sport": "nfl",
-  "news": 168,
+  "news": 169,
   "key_news": 41,
   "questionable": {
-   "n": 108,
+   "n": 109,
    "clv_in_sample": {
     "bets": 54,
     "beat_close": 0.204,
@@ -12,18 +12,18 @@
     "avg_clv": -0.0205
    },
    "clv_blind": {
-    "bets": 54,
-    "beat_close": 0.167,
-    "se": 0.051,
+    "bets": 55,
+    "beat_close": 0.164,
+    "se": 0.05,
     "avg_clv": -0.0242
    },
    "verdict": "HOLD"
   },
   "all": {
-   "n": 168,
+   "n": 169,
    "avg_news_move": -0.0007,
    "avg_drift": 0.0003,
-   "drift_same_way": 0.417,
+   "drift_same_way": 0.42,
    "graded": 157,
    "in_sample": {
     "bets": 78,
@@ -53,18 +53,18 @@
     "avg_clv": -0.0246
    },
    "clv_blind": {
-    "bets": 84,
-    "beat_close": 0.179,
-    "se": 0.042,
-    "avg_clv": -0.02
+    "bets": 85,
+    "beat_close": 0.176,
+    "se": 0.041,
+    "avg_clv": -0.0201
    },
    "verdict": "no edge"
   },
   "key": {
    "n": 41,
    "avg_news_move": -0.0016,
-   "avg_drift": -0.004,
-   "drift_same_way": 0.537,
+   "avg_drift": -0.0041,
+   "drift_same_way": 0.561,
    "graded": 39,
    "in_sample": {
     "bets": 19,
@@ -97,7 +97,7 @@
     "bets": 21,
     "beat_close": 0.238,
     "se": 0.093,
-    "avg_clv": -0.016
+    "avg_clv": -0.0159
    },
    "verdict": "collecting"
   }
@@ -128,47 +128,47 @@
   "news": 178,
   "key_news": 59,
   "questionable": {
-   "n": 94,
+   "n": 97,
    "clv_in_sample": {
-    "bets": 47,
-    "beat_close": 0.255,
-    "se": 0.064,
+    "bets": 48,
+    "beat_close": 0.25,
+    "se": 0.062,
     "avg_clv": -0.0293
    },
    "clv_blind": {
-    "bets": 47,
-    "beat_close": 0.319,
-    "se": 0.068,
-    "avg_clv": -0.0236
+    "bets": 49,
+    "beat_close": 0.306,
+    "se": 0.066,
+    "avg_clv": -0.0242
    },
    "verdict": "collecting"
   },
   "all": {
    "n": 178,
    "avg_news_move": -0.0113,
-   "avg_drift": 0.0017,
+   "avg_drift": 0.0018,
    "drift_same_way": 0.315,
-   "graded": 177,
+   "graded": 178,
    "in_sample": {
-    "bets": 88,
-    "wins": 34,
-    "flat_roi": -0.0956,
-    "se": 0.1306,
-    "beat_close": 0.068
+    "bets": 89,
+    "wins": 35,
+    "flat_roi": -0.0883,
+    "se": 0.1293,
+    "beat_close": 0.067
    },
    "blind": {
     "bets": 89,
-    "wins": 46,
-    "flat_roi": 0.0436,
-    "se": 0.1144,
+    "wins": 45,
+    "flat_roi": 0.0262,
+    "se": 0.1149,
     "beat_close": 0.157
    },
    "all_bets": {
-    "bets": 177,
+    "bets": 178,
     "wins": 80,
-    "flat_roi": -0.0256,
-    "se": 0.0867,
-    "beat_close": 0.113
+    "flat_roi": -0.0311,
+    "se": 0.0863,
+    "beat_close": 0.112
    },
    "clv_in_sample": {
     "bets": 89,
@@ -180,16 +180,16 @@
     "bets": 89,
     "beat_close": 0.157,
     "se": 0.039,
-    "avg_clv": -0.0227
+    "avg_clv": -0.023
    },
    "verdict": "no edge"
   },
   "key": {
    "n": 59,
    "avg_news_move": -0.0231,
-   "avg_drift": 0.0029,
+   "avg_drift": 0.0033,
    "drift_same_way": 0.305,
-   "graded": 58,
+   "graded": 59,
    "in_sample": {
     "bets": 29,
     "wins": 12,
@@ -198,18 +198,18 @@
     "beat_close": 0.069
    },
    "blind": {
-    "bets": 29,
+    "bets": 30,
     "wins": 8,
-    "flat_roi": -0.3783,
-    "se": 0.2013,
-    "beat_close": 0.069
+    "flat_roi": -0.399,
+    "se": 0.1955,
+    "beat_close": 0.067
    },
    "all_bets": {
-    "bets": 58,
+    "bets": 59,
     "wins": 20,
-    "flat_roi": -0.1989,
-    "se": 0.1566,
-    "beat_close": 0.069
+    "flat_roi": -0.2125,
+    "se": 0.1545,
+    "beat_close": 0.068
    },
    "clv_in_sample": {
     "bets": 29,
@@ -221,69 +221,69 @@
     "bets": 30,
     "beat_close": 0.067,
     "se": 0.046,
-    "avg_clv": -0.0265
+    "avg_clv": -0.0273
    },
    "verdict": "collecting"
   }
  },
  "nhl": {
   "sport": "nhl",
-  "news": 308,
+  "news": 313,
   "key_news": 33,
   "questionable": {
-   "n": 48,
+   "n": 50,
    "clv_in_sample": {
-    "bets": 24,
-    "beat_close": 0.083,
-    "se": 0.056,
-    "avg_clv": -0.0365
+    "bets": 25,
+    "beat_close": 0.08,
+    "se": 0.054,
+    "avg_clv": -0.0377
    },
    "clv_blind": {
-    "bets": 24,
-    "beat_close": 0.125,
-    "se": 0.068,
-    "avg_clv": -0.0314
+    "bets": 25,
+    "beat_close": 0.12,
+    "se": 0.065,
+    "avg_clv": -0.0296
    },
    "verdict": "collecting"
   },
   "all": {
-   "n": 308,
-   "avg_news_move": -0.0014,
-   "avg_drift": -0.0021,
-   "drift_same_way": 0.351,
-   "graded": 301,
+   "n": 313,
+   "avg_news_move": -0.0013,
+   "avg_drift": -0.0019,
+   "drift_same_way": 0.348,
+   "graded": 304,
    "in_sample": {
-    "bets": 150,
-    "wins": 75,
-    "flat_roi": -0.0196,
-    "se": 0.0839,
-    "beat_close": 0.113
+    "bets": 152,
+    "wins": 77,
+    "flat_roi": -0.009,
+    "se": 0.0831,
+    "beat_close": 0.118
    },
    "blind": {
-    "bets": 151,
+    "bets": 152,
     "wins": 75,
-    "flat_roi": -0.0632,
-    "se": 0.0791,
-    "beat_close": 0.146
+    "flat_roi": -0.0693,
+    "se": 0.0789,
+    "beat_close": 0.145
    },
    "all_bets": {
-    "bets": 301,
-    "wins": 150,
-    "flat_roi": -0.0415,
-    "se": 0.0576,
-    "beat_close": 0.13
+    "bets": 304,
+    "wins": 152,
+    "flat_roi": -0.0392,
+    "se": 0.0572,
+    "beat_close": 0.132
    },
    "clv_in_sample": {
-    "bets": 154,
-    "beat_close": 0.117,
+    "bets": 156,
+    "beat_close": 0.122,
     "se": 0.026,
-    "avg_clv": -0.0191
+    "avg_clv": -0.0189
    },
    "clv_blind": {
-    "bets": 154,
-    "beat_close": 0.143,
+    "bets": 157,
+    "beat_close": 0.14,
     "se": 0.028,
-    "avg_clv": -0.0205
+    "avg_clv": -0.0209
    },
    "verdict": "no edge"
   },
